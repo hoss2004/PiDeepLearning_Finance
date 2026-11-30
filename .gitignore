@@ -1,0 +1,14 @@
+# Données : produites par les notebooks sur Kaggle (voir README, « Données »)
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Outils et secrets locaux
+.claude/
+.env
+kaggle.json
+access_token
+shots/
