@@ -1,0 +1,62 @@
+[
+  {
+    "demande": "Je veux placer 50 000 DT avec peu de risque, pas de banques.",
+    "parametres": {
+      "montant": 50000.0,
+      "profil": "prudent",
+      "objectif": "equilibre",
+      "exclure_secteurs": [
+        "Banques"
+      ],
+      "exclure_societes": [],
+      "inclure_societes": [],
+      "horizon": 3
+    },
+    "reponse": "Ce portefeuille d'actions est conçu pour un profil prudent avec comme objectif atteindre un équilibre financier. Il a été constitué avec 49 830 DT, couvrant 20 actions de différentes sociétés tunisiennes. Le rendement attendu du portefeuille est de 10,9 %, dont 6,0 % proviennent des dividendes.\n\nLe rendement des dividendes est prévu à 7,3 % pour SFBT, 10,1 % pour CIL, 3,0 % pour POULINA GP HOLDING, 4,1 % pour TPR, 6,9 % pour UNIMED, 8,0 % pour SPDIT - SICAF et 3,8 % pour DELICE HOLDING. Pour CITY CARS, le rendement est prévu à 6,5 %. \n\nLes dividendes votés pour 2025 sont respectivement de 0,88 DT pour SFBT, 2,4 DT pour CIL, 0,67 DT pour POULINA GP HOLDING, 0,45 DT pour TPR, 0,625 DT pour UNIMED, 1,0 DT pour SPDIT - SICAF et 0,55 DT pour DELICE HOLDING. Pour CITY CARS, c'est 1,25 DT.\n\nIl est important de noter que les dividendes pour 2026 sont encore prévus, mais non encore votés. Les tendances prévues pour les dividendes sont variées, avec des perspectives de hausse pour CIL et SPDIT - SICAF, une baisse pour POULINA GP HOLDING et DELICE HOLDING, et des tendances stables pour SFBT, TPR, UNIMED et CITY CARS.\n\nCependant, il est crucial de rappeler que ce n'est pas un conseil en invest",
+    "duree_s": 28.77212278500008,
+    "fidelite": 1.0,
+    "non_verifies": [],
+    "cite_source": false,
+    "nb_extraits": 3
+  },
+  {
+    "demande": "J'ai 100 mille dinars, je cherche des revenus réguliers.",
+    "parametres": {
+      "montant": 100000.0,
+      "profil": "equilibre",
+      "objectif": "dividendes",
+      "exclure_secteurs": [],
+      "exclure_societes": [],
+      "inclure_societes": [],
+      "horizon": 3
+    },
+    "reponse": "Ce portefeuille d'actions est composé de huit entreprises tunisiennes, avec un investissement total de 99 738 DT dans un budget initial de 100 000 DT. Il vise principalement les dividendes, avec un rendement attendu global de 8,9 %, dont 7,3 % provenant des dividendes.\n\nLe CIL (Leasing) représente 13,6 % du portefeuille et a un dividende voté de 2,4 DT pour 2025, avec un dividende prévu de 2,843 DT pour 2026. Le rendement de dividende prévu est de 10,1 %. \n\nLe SPDIT - SICAF (Sociétés d'investissement) est représenté par 10,1 % du portefeuille, avec un dividende voté de 1,0 DT pour 2025 et un dividende prévu de 1,021 DT pour 2026, offrant un rendement de dividende prévu de 8,0 %. \n\nLa SFBT (Agroalimentaire) est présente avec 9,2 % du portefeuille, divisant 0,88 DT pour 2025 et 0,923 DT pour 2026, avec un rendement de dividende prévu de 7,3 %. \n\nAMEN BANK (Banques) est investi à 8,4 %, versant 3,6 DT pour 2025 et 4,207 DT pour 2026, avec un rendement de dividende prévu de 8,4 %. \n\nASSU MAGHREBIA VIE (Assurances) est représentée par 6,5 % du portefeuille, distribuant 0,421 DT pour 2025 et 0",
+    "duree_s": 28.138591711000004,
+    "fidelite": 1.0,
+    "non_verifies": [],
+    "cite_source": false,
+    "nb_extraits": 3
+  },
+  {
+    "demande": "60 000 DT, je veux absolument SFBT, BIAT et Poulina",
+    "parametres": {
+      "montant": 60000.0,
+      "profil": "equilibre",
+      "objectif": "equilibre",
+      "exclure_secteurs": [],
+      "exclure_societes": [],
+      "inclure_societes": [
+        "BIAT",
+        "POULINA GP HOLDING",
+        "SFBT"
+      ],
+      "horizon": 3
+    },
+    "reponse": "Ce portefeuille d'investissement comprend trois actions de la Bourse de Tunis, chacune représentant environ un tiers du total. Le rendement attendu est de 10,5% par an, dont 5,0% sont attendus sous forme de dividendes. Les risques sont estimés à 10% par an.\n\nLe premier actif, SFBT (Agroalimentaire), a reçu un dividende voté de 0,88 DT par action pour 2025, avec un dividende prévu de 0,923 DT pour 2026. Selon les tendances prévues, il est estimé que le cours pourrait augmenter.\n\nLe deuxième actif, POULINA GP HOLDING (Agroalimentaire), a reçu un dividende voté de 0,67 DT pour 2025, mais un dividende prévu de seulement 0,547 DT pour 2026. On prévoit une baisse de son cours.\n\nEnfin, le troisième actif, BIAT (Banques), a reçu un dividende voté de 6,0 DT pour 2025, mais un dividende prévu de 5,08 DT pour 2026. Il est également prévu une baisse de son cours.\n\nIl est important de noter que ces prévisions sont basées sur des tendances et des projections, et non sur des statistiques historiques ou des analyses de performance passées. Ce n'est pas un conseil en investissement.",
+    "duree_s": 23.118681725999977,
+    "fidelite": 1.0,
+    "non_verifies": [],
+    "cite_source": false,
+    "nb_extraits": 3
+  }
+]

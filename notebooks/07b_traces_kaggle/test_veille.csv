@@ -1,0 +1,18 @@
+societe,evenement,niveau,llm_niveau_brut,citation_existe,preuve_coherente,resume,citation,source,duree_s
+AMEN BANK,aucun,rien de notable,rien de notable,,,Le bulletin ne contient pas d'information sur une augmentation de capital ou une baisse du résultat.,,,3.7
+BNA,aucun,rien de notable,rien de notable,,,Le communiqué concerne des informations ESG et les obligations d'information sur les faits susceptibles de mettre en péril les intérêts des sociétés ou des investisseurs.,,16/04/2026 p.1,5.0
+CIL,augmentation de capital,non vérifié,à surveiller,True,False,Le bilan consolidé montre une augmentation des capitaux propres et passifs.,"(bulletin du 07/04/2026, page 315)
+TOTAL DES CAPITAUX PROPRES ET DES PASSIFS 735 447 299 725 479 977
+ETATS FINANCIERS CONSOLIDES BILAN CONSOLIDE AU 31 DECEMBRE 2025 (exprimé en dinar tunisien)
+AVIS DE",07/04/2026 p.315,10.6
+SFBT,aucun,rien de notable,rien de notable,,,L'assemblée générale ordinaire approuve les états financiers et donne quitus au Conseil d'Administration.,,09/07/2026 p.38,3.9
+SPDIT - SICAF,aucun,rien de notable,rien de notable,,,"Le document contient des informations financières mais n'inclut aucune information sur augmentation de capital, baisse du résultat, retard de publication, pertes, réserves des commissaires aux comptes, litige, report de l'assemblée ou suspension de cotation.",,,6.0
+UNIMED,aucun,rien de notable,rien de notable,,,Le rapport comporte des informations sur l'audit des états financiers et les questions clés de l'audit.,,,3.5
+POULINA GP HOLDING,augmentation de capital,à surveiller,à surveiller,True,True,La société a annoncé une augmentation de capital.,2) Augmentation du capital par incorporation de réserves et attribution d’actions gratuites.,,3.9
+ENNAKL AUTOMOBILES,aucun,rien de notable,rien de notable,,,Le communiqué concerne des nominations de dirigeants et des informations ESG.,,23/06/2026 p.1,3.3
+CITY CARS,aucun,rien de notable,rien de notable,,,Le bulletin comporte des informations financières et des résolutions de l'Assemblée Générale Ordinaire sans mentionner d'événement spécifique.,,01/06/2026 p.19,4.2
+TPR,aucun,rien de notable,rien de notable,,,Le bulletin comporte des approbations des états financiers et des résolutions de l'Assemblée Générale.,"(bulletin du 29/06/2026, page 20)",29/06/2026 p.20,5.0
+EURO-CYCLES,aucun,rien de notable,rien de notable,,,"Le document contient des informations sur les obligations d'information ESG et les états financiers, mais aucun événement majeur n'est mentionné.",,,4.3
+SOTUMAG,aucun,rien de notable,rien de notable,,,Les extraits ne mentionnent aucun événement spécifique.,,,2.6
+TUNIS RE,aucun,rien de notable,rien de notable,,,Le rapport comporte des chiffres en hausse pour plusieurs indicateurs.,,27/03/2025 p.4,3.0
+BT,,réponse rejetée,,,,,,,13.3

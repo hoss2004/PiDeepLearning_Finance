@@ -22,6 +22,7 @@ python -m uvicorn serveur:app --app-dir site --port 8600
 | Fiche action | modèle du 06d (prévision 1 à 5 ans + fourchette), dividendes lus par le RAG (06c), liquidité 2025 | « Ajouter au portefeuille », « Demander à l'assistant » |
 | Opportunités | les 44 prévisions, classées par rendement prévu vs TMM | la fiche de l'action (clic sur une ligne) |
 | Portefeuille | votre sélection (≥ 3 actions) ou les actions liquides, Black-Litterman du 07 | revenus de dividendes prévus par année |
+| Portefeuille + LLM (07b) | « Décrivez votre objectif » → paramètres compris par le LLM et vérifiés par des règles ; « Expliquer » → explication sourcée, chiffres vérifiés ; « Veille des risques » → événements des bulletins récents, prouvés par citation | — |
 | Assistant | RAG sur 33 637 extraits du CMF + Qwen local | sources affichées à côté |
 | Méthode | contrôle honnête du modèle (prédictions faites sans connaître l'année) | — |
 

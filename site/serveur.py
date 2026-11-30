@@ -8,6 +8,7 @@ Puis ouvrir http://127.0.0.1:8600
 from __future__ import annotations
 
 import json
+import re
 import sys
 import threading
 import warnings
@@ -23,6 +24,7 @@ warnings.filterwarnings("ignore")
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent / "demo"))
 import moteur as m  # noqa: E402
+import portefeuille_llm as pl  # noqa: E402
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -234,21 +236,42 @@ def explications(l, traj, base, c):
 
 @app.post("/api/portefeuille")
 def api_portefeuille(montant: float = Body(100_000), profil: str = Body("equilibre"),
-                     panier: list[str] = Body(default=[]), horizon: int = Body(3)):
+                     panier: list[str] = Body(default=[]), horizon: int = Body(3), objectif: str = Body("equilibre"),
+                     exclure_secteurs: list[str] = Body(default=[]), exclure_societes: list[str] = Body(default=[]),
+                     inclure_societes: list[str] = Body(default=[])):
+    return calculer_portefeuille(montant, profil, panier, horizon, objectif, exclure_secteurs, exclure_societes,
+                                 inclure_societes)
+
+
+def calculer_portefeuille(montant=100_000, profil="equilibre", panier=(), horizon=3, objectif="equilibre",
+                          exclure_secteurs=(), exclure_societes=(), inclure_societes=()):
     reg = PROFILS.get(profil, PROFILS["equilibre"])
     pred = futur()[["societe", "dpa_predit", "confiance", "proba_max"]].copy()
+    noms = pred["societe"]
+    impose = [i for i in pred.index if noms[i] in set(inclure_societes)]
+    panier = list(dict.fromkeys(list(panier) + impose))
+    exclus = [i for i in pred.index if pl.secteur(noms[i]) in set(exclure_secteurs) or noms[i] in set(exclure_societes)]
+    pred = pred.drop(index=exclus)
     if len(panier) >= 3:                           # l'investisseur a choisi ses actions
         pred = pred.loc[[i for i in panier if i in pred.index]]
         univ, _ = MK().univers(pred, 0, 0.0)
     else:
         univ, _ = MK().univers(pred, 20_000, 0.5)
+        manquants = [i for i in panier if i in pred.index and i not in univ.index]
+        if manquants:                              # sociétés imposées mais peu liquides : on les garde quand même
+            u2, _ = MK().univers(pred.loc[manquants], 0, 0.0)
+            univ = pd.concat([univ, u2])
     if len(univ) < 3:
-        raise HTTPException(400, "Il faut au moins 3 actions avec un cours et un dividende prévu.")
+        raise HTTPException(400, "Il faut au moins 3 actions avec un cours et un dividende prévu "
+                                 "(trop d'exclusions ?).")
     isins = list(univ.index)
     sigma, _ = MK().covariance(isins)
     BL = m.black_litterman(univ, sigma, reg["aversion"], 0.05, TMM)
-    w = m.optimiser(BL["rendement_BL"].values, sigma, "utilite", reg["poids_max"], aversion=reg["aversion"],
-                    taux_sans_risque=TMM)
+    if objectif == "dividendes":                   # le plus de dividendes, sans dépasser le risque à poids égaux
+        w = m.optimiser(univ["rendement_dividende"].values, sigma, "dividende_max", reg["poids_max"])
+    else:
+        w = m.optimiser(BL["rendement_BL"].values, sigma, "utilite", reg["poids_max"], aversion=reg["aversion"],
+                        taux_sans_risque=TMM)
     car = m.caracteristiques(w, BL["rendement_BL"].values, sigma, univ["rendement_dividende"].values, TMM)
     lignes, revenus = [], np.zeros(horizon)
     base_f = P().base_futur().set_index("isin")
@@ -258,17 +281,90 @@ def api_portefeuille(montant: float = Body(100_000), profil: str = Body("equilib
         nb = int(np.floor(montant * wi / univ.loc[isin, "cours"]))
         traj = P().trajectoires(base_f.loc[[isin]].reset_index(), horizon=horizon, n=1)["central"].values
         revenus += nb * traj
+        f = futur().loc[isin]
         lignes.append({"isin": isin, "nom": univ.loc[isin, "nom"], "poids": _num(wi, 4),
-                       "cours": _num(univ.loc[isin, "cours"], 2), "actions": nb,
+                       "secteur": pl.secteur(f["societe"]), "cours": _num(univ.loc[isin, "cours"], 2), "actions": nb,
                        "investi": _num(nb * univ.loc[isin, "cours"], 0), "dividende_prevu": _num(univ.loc[isin, "dpa_predit"]),
-                       "rendement": _num(univ.loc[isin, "rendement_dividende"], 4)})
+                       "dernier_dividende": _num(f["dpa_prec"]), "tendance": f["classe_predite"],
+                       "confiance": _num(f["proba_max"], 3), "rendement": _num(univ.loc[isin, "rendement_dividende"], 4)})
     lignes.sort(key=lambda x: -x["poids"])
     investi = sum(x["investi"] for x in lignes)
     N = P().dernier_exercice
-    return {"profil": profil, "montant": montant, "investi": investi, "reste": _num(montant - investi, 0),
+    return {"profil": profil, "objectif": objectif, "montant": montant, "investi": investi,
+            "reste": _num(montant - investi, 0), "exclusions": list(exclure_secteurs) + list(exclure_societes),
+            "secteurs": {s: _num(sum(l["poids"] for l in lignes if l["secteur"] == s), 4)
+                         for s in sorted({l["secteur"] for l in lignes})},
             "rendement_attendu": _num(car["rendement attendu"], 4), "risque": _num(car["risque (volatilité)"], 4),
             "dont_dividendes": _num(car["dont dividendes"], 4), "nb_actions": len(lignes), "lignes": lignes,
             "revenus": [{"exercice": N + 1 + k, "dividendes": _num(v, 0)} for k, v in enumerate(revenus)]}
+
+
+# --------------------------------------------------------------------------- #
+# Portefeuille + LLM + RAG (logique du notebook 07b)
+# --------------------------------------------------------------------------- #
+def _llm():
+    qw = m.modeles_qwen_ollama()
+    if not qw:
+        raise HTTPException(503, "Ollama ne répond pas : lancez l'application Ollama.")
+    return qw[0][0]
+
+
+def _rag_pret():
+    if _rag["moteur"] is None:
+        raise HTTPException(503, _rag["erreur"] or "L'index des bulletins se charge encore (environ 1 minute).")
+    return _rag["moteur"]
+
+
+@app.post("/api/portefeuille/comprendre")
+def api_comprendre(demande: str = Body(..., embed=True)):
+    """① La phrase de l'investisseur → paramètres vérifiés (le calcul se fait ensuite par /api/portefeuille)."""
+    noms = sorted(set(MK().noms.dropna()) | set(futur()["societe"]))
+    res = pl.comprendre(_llm(), demande, noms)
+    res["llm"] = _llm()
+    return res
+
+
+@app.post("/api/portefeuille/expliquer")
+def api_expliquer(portefeuille: dict = Body(..., embed=True)):
+    """③ Explication du portefeuille calculé, avec extraits RAG et vérification des nombres (NDJSON)."""
+    llm, R, N = _llm(), _rag_pret(), P().dernier_exercice
+    extraits = pl.extraits_dividende(R, portefeuille, N)
+    faits = pl.faits(portefeuille, N, {e["nom"]: e["n"] for e in extraits})
+    ext_txt = "\n\n".join(f"[{e['n']}] ({e['societe']}, bulletin du {e['date']}, page {e['page']})\n{e['texte']}"
+                          for e in extraits)
+
+    def flux():
+        yield json.dumps({"type": "sources", "sources": extraits, "faits": faits, "llm": llm}, ensure_ascii=False) + "\n"
+        texte = ""
+        try:
+            for morceau in m.repondre_flux(llm, f"Tableau de faits :\n{faits}\n\nExtraits des bulletins :\n{ext_txt}\n\n"
+                                                "Explique ce portefeuille.", 420, systeme=pl.systeme_explication(N)):
+                texte += morceau
+                yield json.dumps({"type": "texte", "t": morceau}, ensure_ascii=False) + "\n"
+        except Exception as exc:
+            yield json.dumps({"type": "erreur", "t": str(exc)}, ensure_ascii=False) + "\n"
+            return
+        fid, non = pl.verifier(texte, faits, ext_txt)
+        yield json.dumps({"type": "controle", "fidelite": round(fid, 3), "non_verifies": non,
+                          "cite_source": bool(re.search(r"\[\d\]", texte))}) + "\n"
+
+    return StreamingResponse(flux(), media_type="application/x-ndjson")
+
+
+@app.post("/api/portefeuille/veille")
+def api_veille(societes: list[str] = Body(..., embed=True)):
+    """④ Veille des risques : une alerte par société, envoyée dès qu'elle est prête (NDJSON)."""
+    llm, R = _llm(), _rag_pret()
+
+    def flux():
+        for nom in societes[:8]:
+            try:
+                yield json.dumps({"type": "alerte", **pl.veiller(llm, R, nom)}, ensure_ascii=False) + "\n"
+            except Exception as exc:
+                yield json.dumps({"type": "alerte", "societe": nom, "niveau": "erreur", "resume": str(exc),
+                                  "sources": []}, ensure_ascii=False) + "\n"
+
+    return StreamingResponse(flux(), media_type="application/x-ndjson")
 
 
 @app.get("/api/assistant/etat")
@@ -337,4 +433,4 @@ def detecter_annee_ag(question: str):
 
 @app.get("/")
 def index():
-    return FileResponse(ICI / "index.html")
+    return FileResponse(ICI / "index.html", headers={"Cache-Control": "no-store"})   # toujours la dernière version

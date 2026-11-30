@@ -106,10 +106,10 @@ def modeles_qwen_ollama() -> list[tuple[str, float]]:
     return sorted(res, key=lambda x: -x[1])
 
 
-def repondre_flux(modele: str, prompt: str, max_jetons: int = 350):
+def repondre_flux(modele: str, prompt: str, max_jetons: int = 350, systeme: str | None = None):
     """Génère la réponse du LLM mot à mot (streaming) via Ollama, sans « réflexion » cachée."""
     import ollama
-    messages = [{"role": "system", "content": SYSTEME_ASSISTANT}, {"role": "user", "content": prompt}]
+    messages = [{"role": "system", "content": systeme or SYSTEME_ASSISTANT}, {"role": "user", "content": prompt}]
     options = {"temperature": 0, "num_predict": max_jetons, "num_ctx": NUM_CTX}
     try:
         flux = ollama.chat(model=modele, messages=messages, stream=True, think=False, options=options,

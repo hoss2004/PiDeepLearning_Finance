@@ -247,6 +247,21 @@ button.row:hover{background:rgba(139,108,255,.07)}
 .rev span{flex:none;width:100%;max-width:90px;border-radius:10px 10px 4px 4px;background:var(--accent-soft);border:1px solid rgba(139,108,255,.45);transition:height .9s var(--ease)}
 .rev b{color:#fff;font-weight:500;font-size:13.5px}
 
+.compris{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:13px}
+.compris .row2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.compris .chip{height:28px;font-size:12.5px}
+.compris .chip button{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:var(--muted)}
+.llm-block{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.llm-block .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.llm-text{font-size:14.5px;color:var(--fg2);white-space:pre-wrap;line-height:1.6}
+.badge-ok{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(62,207,142,.35);color:var(--up)}
+.badge-ko{border-color:rgba(242,184,75,.4);color:var(--warn)}
+.alerte{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:13.5px}
+.alerte .niv{font-size:12px;font-weight:500}
+.alerte .niv.important{color:var(--down)}.alerte .niv.surveiller{color:var(--warn)}.alerte .niv.rien{color:var(--up)}.alerte .niv.autre{color:var(--muted)}
+.alerte small{display:block;color:var(--dim);font-size:11.5px;margin-top:4px}
+@media (max-width:620px){.alerte{grid-template-columns:1fr}}
+
 /* ---------- Assistant ---------- */
 .chat{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
 .chat-main{padding:22px;display:flex;flex-direction:column;gap:16px;min-height:420px}
@@ -462,6 +477,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     <p class="sub reveal">Black-Litterman mélange l'équilibre du marché et les dividendes prévus, en écoutant davantage les prévisions sûres. Ajoutez vos actions depuis leur fiche, ou laissez InvestIQ choisir.</p>
     <div class="grid-pf">
       <div class="panel form">
+        <div class="field">
+          <label for="demande">Décrivez votre objectif <span class="note">— compris par le LLM, calculé par Black-Litterman</span></label>
+          <form class="ask" id="demandeForm" style="padding-left:16px">
+            <input id="demande" placeholder="Ex. : 50 000 DT, peu de risque, pas de banques" aria-label="Votre objectif en une phrase">
+            <button class="btn btn-accent btn-sm" type="submit" id="comprendreBtn">Comprendre</button>
+          </form>
+          <div class="chips" id="exDemandes" style="justify-content:flex-start;margin-top:10px"></div>
+          <div class="compris" id="compris" aria-live="polite"></div>
+        </div>
         <div class="field">
           <label for="montant">Montant à placer</label>
           <div class="money"><input id="montant" class="num" inputmode="numeric" value="100 000" aria-label="Montant en dinars"><span>DT</span></div>
@@ -794,15 +818,52 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
   $('#montant').addEventListener('input', e => { const v = e.target.value.replace(/\D/g, ''); e.target.value = v ? (+v).toLocaleString('fr-FR') : ''; });
   $('#build').addEventListener('click', construire);
 
+  /* ---- ① Comprendre la demande (LLM) ---- */
+  S.objectif = 'equilibre'; S.exclSect = []; S.exclSoc = []; S.inclSoc = [];
+  const exemples = ['50 000 DT, peu de risque, pas de banques', '100 mille dinars, je veux des revenus réguliers',
+                    '60 000 DT, je veux absolument SFBT, BIAT et Poulina'];
+  $('#exDemandes').innerHTML = exemples.map(e => `<button class="chip" type="button">${esc(e)}</button>`).join('');
+  $$('#exDemandes .chip').forEach(b => b.addEventListener('click', () => { $('#demande').value = b.textContent; comprendre(); }));
+  $('#demandeForm').addEventListener('submit', e => { e.preventDefault(); comprendre(); });
+  const objLabel = {equilibre: 'équilibre', dividendes: 'revenus (dividendes)', croissance: 'croissance'};
+
+  function renderCompris(info) {
+    const chip = (t, k, v) => `<span class="chip on">${esc(t)}${k ? `<button type="button" aria-label="Retirer ${esc(t)}" data-k="${k}" data-v="${esc(v)}">${icon.x}</button>` : ''}</span>`;
+    const L = [chip('objectif : ' + objLabel[S.objectif])]
+      .concat(S.exclSect.map(s => chip('sans ' + s, 'exclSect', s)), S.exclSoc.map(s => chip('sans ' + s, 'exclSoc', s)),
+              S.inclSoc.map(s => chip('avec ' + s, 'inclSoc', s)));
+    $('#compris').innerHTML = (info ? `<span class="note">Compris en ${info.duree_s} s par ${esc(info.llm)} · vérifié par des règles</span>` : '') +
+      `<div class="row2">${L.join('')}</div>` + (info && info.notes.length ? `<span class="note warn">${esc(info.notes.join(' · '))}</span>` : '');
+    $$('#compris .chip button').forEach(b => b.addEventListener('click', () => { S[b.dataset.k] = S[b.dataset.k].filter(x => x !== b.dataset.v); renderCompris(); }));
+  }
+  async function comprendre() {
+    const demande = $('#demande').value.trim(); if (!demande) return;
+    const btn = $('#comprendreBtn'); btn.textContent = 'Lecture…'; btn.disabled = true;
+    try {
+      const r = await fetch('/api/portefeuille/comprendre', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({demande})});
+      const R = await r.json();
+      if (!r.ok) { toast(R.detail); return; }
+      const p = R.parametres;
+      if (p.montant) $('#montant').value = Math.round(p.montant).toLocaleString('fr-FR');
+      S.profil = p.profil; $$('#profil button').forEach(x => x.classList.toggle('on', x.dataset.p === p.profil));
+      S.pfH = p.horizon >= 4 ? 5 : p.horizon >= 2 ? 3 : 1; $$('#pfHorizon button').forEach(x => x.classList.toggle('on', +x.dataset.h === S.pfH));
+      S.objectif = p.objectif; S.exclSect = p.exclure_secteurs; S.exclSoc = p.exclure_societes; S.inclSoc = p.inclure_societes;
+      renderCompris(R);
+      construire();
+    } finally { btn.textContent = 'Comprendre'; btn.disabled = false; }
+  }
+
   async function construire() {
     const montant = +$('#montant').value.replace(/\D/g, '') || 0;
     if (montant < 1000) { toast('Indiquez au moins 1 000 DT'); return; }
     const res = $('#pfRes'); res.classList.add('skeleton'); $('#build').textContent = 'Calcul en cours…';
     const r = await fetch('/api/portefeuille', {method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({montant, profil: S.profil, panier: S.panier.length >= 3 ? S.panier : [], horizon: S.pfH})});
+      body: JSON.stringify({montant, profil: S.profil, panier: S.panier.length >= 3 ? S.panier : [], horizon: S.pfH,
+                            objectif: S.objectif, exclure_secteurs: S.exclSect, exclure_societes: S.exclSoc, inclure_societes: S.inclSoc})});
     res.classList.remove('skeleton'); $('#build').textContent = 'Construire mon portefeuille';
     const P = await r.json();
     if (!r.ok) { res.innerHTML = `<div class="empty"><b>Impossible</b>${esc(P.detail)}</div>`; return; }
+    S.pf = P;
     const maxW = Math.max(...P.lignes.map(l => l.poids)), maxRev = Math.max(...P.revenus.map(x => x.dividendes), 1);
     res.innerHTML = `
       <div class="kpi-grid">
@@ -815,7 +876,66 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
         <div class="alloc" style="margin-top:14px">${P.lignes.map(l => `<div class="al"><span>${esc(l.nom)}</span><span class="t"><span style="width:${l.poids / maxW * 100}%"></span></span><em class="num">${pct(l.poids)}</em><em class="num inv">${l.actions.toLocaleString('fr-FR')} × ${fr(l.cours, 2)}</em></div>`).join('')}</div></div>
       <div><span class="eyebrow">Dividendes prévus de ce portefeuille</span>
         <div class="rev">${P.revenus.map(x => `<div><b class="num">${dt(x.dividendes)}</b><span style="height:${Math.max(6, Math.round(x.dividendes / maxRev * 84))}px"></span>${x.exercice}</div>`).join('')}</div>
-        <p class="note">Exercice ${P.revenus[0].exercice} = dividendes votés et versés au printemps ${P.revenus[0].exercice + 1}. Trajectoire centrale de chaque action.</p></div>`;
+        <p class="note">Exercice ${P.revenus[0].exercice} = dividendes votés et versés au printemps ${P.revenus[0].exercice + 1}. Trajectoire centrale de chaque action.</p></div>
+      <div class="llm-block">
+        <div class="hd"><span class="eyebrow">Pourquoi ce portefeuille ?</span><button class="btn btn-ghost btn-sm" id="explBtn" type="button">${icon.chat} Expliquer avec le LLM</button></div>
+        <div class="llm-text" id="explTxt"><span class="note">Le LLM explique la répartition à partir des chiffres ci-dessus et des bulletins du CMF. Chaque nombre qu'il écrit est vérifié.</span></div>
+        <div id="explCtl"></div>
+      </div>
+      <div class="llm-block">
+        <div class="hd"><span class="eyebrow">Veille des risques</span><button class="btn btn-ghost btn-sm" id="veilleBtn" type="button">Analyser les bulletins récents</button></div>
+        <div id="veille" style="display:flex;flex-direction:column;gap:8px"><span class="note">Le RAG cherche, pour les principales actions, les événements des 18 derniers mois (augmentation de capital, report d'assemblée, réserves des commissaires aux comptes…). Le LLM nomme l'événement et recopie la phrase qui le prouve ; une alerte n'est affichée que si cette phrase existe vraiment et prouve l'événement.</span></div>
+      </div>`;
+    $('#explBtn').addEventListener('click', expliquerPf);
+    $('#veilleBtn').addEventListener('click', veillePf);
+  }
+
+  async function lireFlux(r, surEvt) {
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+    while (true) {
+      const {value, done} = await rd.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let k; while ((k = buf.indexOf('\n')) >= 0) { const ln = buf.slice(0, k); buf = buf.slice(k + 1); if (ln.trim()) surEvt(JSON.parse(ln)); }
+    }
+  }
+  async function expliquerPf() {
+    const box = $('#explTxt'), ctl = $('#explCtl'), btn = $('#explBtn'); btn.disabled = true; btn.style.opacity = .5;
+    box.innerHTML = '<span class="cursor"></span>'; ctl.innerHTML = '';
+    const t0 = performance.now(); let txt = '', src = [];
+    try {
+      const r = await fetch('/api/portefeuille/expliquer', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({portefeuille: S.pf})});
+      if (!r.ok) { box.textContent = (await r.json()).detail; return; }
+      await lireFlux(r, ev => {
+        if (ev.type === 'sources') src = ev.sources;
+        else if (ev.type === 'texte') { txt += ev.t; box.innerHTML = esc(txt).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '<span class="cursor"></span>'; }
+        else if (ev.type === 'controle') {
+          box.innerHTML = esc(txt).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+          const ok = ev.fidelite >= .999;
+          ctl.innerHTML = `<div class="row2" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="badge-ok ${ok ? '' : 'badge-ko'}">Chiffres vérifiés : ${Math.round(ev.fidelite * 100)} %${ev.non_verifies.length ? ' · non trouvés : ' + ev.non_verifies.join(', ') : ''}</span>
+            <span class="note">${(performance.now() - t0) / 1000 | 0} s · sources : ${src.map(s => `[${s.n}] ${esc(s.societe)} ${s.date} p.${s.page}`).join(' · ') || 'aucune'}</span></div>`;
+        } else if (ev.type === 'erreur') box.textContent = 'Erreur : ' + ev.t;
+      });
+    } finally { btn.disabled = false; btn.style.opacity = 1; }
+  }
+  async function veillePf() {
+    const box = $('#veille'), btn = $('#veilleBtn'); btn.disabled = true; btn.style.opacity = .5;
+    const noms = S.pf.lignes.slice(0, 6).map(l => l.nom);
+    box.innerHTML = `<span class="note" id="veilleEtat">Analyse de ${noms.length} sociétés…</span>`;
+    const cls = n => n === 'important' ? 'important' : n === 'à surveiller' ? 'surveiller' : n === 'rien de notable' ? 'rien' : 'autre';
+    try {
+      const r = await fetch('/api/portefeuille/veille', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({societes: noms})});
+      if (!r.ok) { box.textContent = (await r.json()).detail; return; }
+      let n = 0;
+      await lireFlux(r, a => {
+        n++; $('#veilleEtat').textContent = `${n} / ${noms.length} sociétés analysées`;
+        const detail = a.niveau === 'non vérifié'
+          ? `Le LLM a signalé « ${esc(a.evenement)} », mais la phrase citée ne le prouve pas : alerte écartée.`
+          : (esc(a.resume) || '<span class="note">—</span>');
+        box.insertAdjacentHTML('beforeend', `<div class="alerte"><div><b style="font-weight:500">${esc(a.societe)}</b><div class="niv ${cls(a.niveau)}">${esc(a.niveau)}</div></div>
+          <div>${detail}${a.citation ? `<q style="display:block;color:var(--muted);font-style:italic;margin-top:6px">${esc(a.citation)}</q>` : ''}${a.sources.length ? `<small>Preuve : bulletin du ${a.sources.map(s => `${s.date}, p.${s.page}`).join(' · ')}</small>` : ''}</div></div>`);
+      });
+    } finally { btn.disabled = false; btn.style.opacity = 1; }
   }
 
   /* ---------------- Assistant ---------------- */
