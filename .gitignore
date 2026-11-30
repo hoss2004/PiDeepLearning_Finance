@@ -1,0 +1,42 @@
+# Environment & Secrets
+.env
+.env.*
+*.secret
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter Checkpoints & Temporary Caches
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.pytest_cache/
+
+# Binary array caches & large tensors (>90MB)
+*.npy
+*.npz
+*.tar.gz
+data/gmu_dataset_cache.pt
+scratch/
+results/*_dryrun/
+
+# Data archives & transient scrapes
+*.zip
+*.pptx
+worshop/
+data/candlesticks_repo.zip
+data/candlesticks_repo/
+data/international_candle_images/
+data/farshid_candle_dataset/
+
+# OS artifacts
+.DS_Store
+Thumbs.db

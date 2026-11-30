@@ -1,0 +1,4 @@
+TITLE: Banque Centrale de Tunisie - Circulaire Taux Moyen du Marché Monétaire (TMM)
+CATEGORY: Macroeconomics / Risk-Free Benchmark
+
+Le Taux Moyen du Marché Monétaire (TMM) sert de taux sans risque de référence (Risk-Free Rate Rf) pour l'évaluation des actifs financiers en Tunisie. Se situant autour de 7.50% - 8.00%, toute stratégie d'investissement sur actions BVMT doit dégager un rendement excédentaire (Alpha) supérieur au TMM pour justifier l'exposition au risque de volatilité actions et au risque d'illiquidité.

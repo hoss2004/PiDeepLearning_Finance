@@ -1,0 +1,27 @@
+[
+  {
+    "id": "CMF_ART_20_PRICE_LIMITS",
+    "title": "CMF Règlement Général - Article 20: Seuils de Variation et Réservation",
+    "content": "Les cours des valeurs mobilières admises à la cote de la BVMT ne peuvent varier au cours d'une même séance de négociation au-delà d'une fourchette maximale fixée à ±3.0% par rapport au cours de référence pour le groupe continu, et ±6.0% après réservation. Toute tentative de franchissement entraîne une suspension dynamique des cotations (réservation) d'une durée minimale de 15 minutes afin de permettre la recomposition du carnet d'ordres."
+  },
+  {
+    "id": "BVMT_NEG_ODD_LOTS",
+    "title": "BVMT Règles de Négociation - Article 45: Titres Hors-Cote et Ordres Fractionnés",
+    "content": "Sur le marché des actions de la Bourse de Tunis, les ordres doivent porter sur des quotités standard. Les ordres portant sur des volumes marginaux (odd-lots ou rompus) ne bénéficient pas de la même liquidité immédiate et s'exécutent sur un carnet séparé avec une décote potentielle sur le bid-ask spread. Les investisseurs institutionnels doivent privilégier des ordres à cours limité pour éviter le slippage."
+  },
+  {
+    "id": "BCT_TMM_MONETARY_POLICY",
+    "title": "Banque Centrale de Tunisie - Circulaire Taux Moyen du Marché Monétaire (TMM)",
+    "content": "Le Taux Moyen du Marché Monétaire (TMM) sert de taux sans risque de référence (Risk-Free Rate Rf) pour l'évaluation des actifs financiers en Tunisie. Se situant autour de 7.50% - 8.00%, toute stratégie d'investissement sur actions BVMT doit dégager un rendement excédentaire (Alpha) supérieur au TMM pour justifier l'exposition au risque de volatilité actions et au risque d'illiquidité."
+  },
+  {
+    "id": "BIAT_CMF_FILING_Q3",
+    "title": "BIAT - Note d'Information Trimestrielle CMF (Produit Net Bancaire)",
+    "content": "La Banque Internationale Arabe de Tunisie (BIAT) a publié ses indicateurs d'activité trimestriels auprès du CMF. Le Produit Net Bancaire (PNB) enregistre une progression de 12.4% soutenu par la marge sur intérêts et les commissions nettes. Le coefficient d'exploitation s'améliore à 41.2% avec un coût du risque maîtrisé. La structure de capital reste conforme aux exigences de solvabilité Bâle III et aux ratios prudentiels de la BCT."
+  },
+  {
+    "id": "SFBT_CMF_FILING_DIVIDEND",
+    "title": "SFBT - Communiqué CMF Distribution de Dividendes et Chiffre d'Affaires",
+    "content": "La Société Frigorifique et Brasserie de Tunis (SFBT) confirme sa politique de distribution régulière de dividendes offrant un rendement moyen (Dividend Yield) supérieur à 5.5%. Le chiffre d'affaires global affiche une résilience sur le marché local malgré les pressions sur les coûts des intrants et l'inflation énergétique. Le titre est considéré comme une valeur refuge défensive à forte pondération dans l'indice Tunindex."
+  }
+]

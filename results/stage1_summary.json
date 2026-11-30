@@ -1,0 +1,38 @@
+{
+  "succeeded_count": 38,
+  "adjusted_tickers_count": 15,
+  "failed_count": 7,
+  "failed_tickers": [
+    [
+      "ADWYA",
+      33
+    ],
+    [
+      "BHASS",
+      101
+    ],
+    [
+      "GIF",
+      253
+    ],
+    [
+      "SERVI",
+      163
+    ],
+    [
+      "SITS",
+      255
+    ],
+    [
+      "SOPAT",
+      195
+    ],
+    [
+      "TVAL",
+      0
+    ]
+  ],
+  "adjustment_status": "ADJUSTED",
+  "jump_audit_rows": 2891,
+  "total_rows": 139732
+}

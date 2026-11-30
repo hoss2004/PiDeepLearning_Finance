@@ -1,0 +1,29 @@
+# Core Deep Learning & Computer Vision
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+Pillow>=9.5.0
+
+# Scientific & Quantitative Computing
+numpy>=1.24.0
+pandas>=2.0.0
+pyarrow>=12.0.0
+scikit-learn>=1.3.0
+joblib>=1.2.0
+
+# Multimodal Retrieval & Knowledge Graphs
+faiss-cpu>=1.7.4
+networkx>=3.0
+FlagEmbedding>=1.2.0
+
+# Institutional PDF Reporting & Networking
+reportlab>=4.0.0
+matplotlib>=3.7.0
+requests>=2.31.0
+
+# Generative Multimodal VLM
+google-genai>=0.1.1
+
+# Notebook Evaluation & Orchestration
+nbformat>=5.9.0
+nbclient>=0.8.0

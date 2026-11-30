@@ -1,0 +1,363 @@
+ticker,ex_date,year,type,value,source,nature
+AB,2007-12-06,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+AB,2007-12-06,,bonus_issue,0.214286,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+AB,2009-11-20,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+AB,2009-12-28,,bonus_issue,0.081081,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+AB,2011-05-25,2010,dividend,1.4,afc,
+AB,2012-03-05,2011,dividend,0.7,afc,
+AB,2012-06-14,,nominal_split,0.5,afc,division du nominal (split)
+AB,2013-06-11,,bonus_issue,0.1,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+AB,2013-06-12,,rights_or_other,0.0,afc,aug. de cap. en numéraire sans dps
+AB,2013-06-28,2012,dividend,0.85,afc,
+AB,2014-06-19,2013,dividend,1.0,afc,
+AB,2016-08-01,,bonus_issue,0.041646,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+AB,2017-06-30,,bonus_issue,0.04,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+AB,2018-04-27,2017,dividend,1.25,afc,
+AB,2019-04-26,2018,dividend,1.35,afc,
+AB,2019-05-23,2019,dividend,1.35,sikafinance,
+AB,2021-04-27,2020,dividend,2.15,afc,
+AB,2022-04-28,2021,dividend,1.45,afc,
+AB,2023-04-27,2022,dividend,2.047,afc,
+AB,2023-10-12,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+AB,2024-04-25,2023,dividend,3.22,afc,
+AB,2024-10-28,,bonus_issue,0.153846,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+AB,2025-04-24,2024,dividend,3.3,afc,
+AB,2026-04-30,2025,dividend,3.6,afc,
+AB,2026-05-29,2026,dividend,6.0,bourso.tn,
+ARTES,2011-06-05,2010,dividend,0.86,afc,
+ARTES,2012-03-05,2011,dividend,0.55,afc,
+ARTES,2012-07-23,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+ARTES,2013-03-04,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+ARTES,2013-03-07,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+ARTES,2013-06-26,2012,dividend,0.5,afc,
+ARTES,2014-06-19,2013,dividend,0.415,afc,
+ARTES,2018-06-18,2017,dividend,0.615,afc,
+ARTES,2019-07-12,2018,dividend,0.53,afc,
+ARTES,2020-08-18,2019,dividend,0.287,afc,
+ARTES,2021-08-05,2020,dividend,0.8,afc,
+ARTES,2022-06-30,2021,dividend,0.8,afc,
+ARTES,2024-06-28,2023,dividend,0.5,afc,
+ARTES,2025-05-30,2024,dividend,0.8,afc,
+ARTES,2026-06-24,2025,dividend,0.4,afc,
+ARTES,2026-07-22,2026,dividend,0.4,bourso.tn,
+ATB,2006-07-03,,nominal_split,0.5,afc,division du nominal (split)
+ATB,2008-12-15,,bonus_issue,0.333333,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+ATB,2010-12-16,,bonus_issue,0.25,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+ATB,2011-05-21,2010,dividend,0.2,afc,
+ATB,2012-03-05,2011,dividend,0.2,afc,
+ATB,2013-04-20,2012,dividend,0.22,afc,
+ATB,2018-04-19,2017,dividend,0.23,afc,
+ATB,2019-04-30,2018,dividend,0.07,afc,
+ATB,2019-05-09,2019,dividend,0.07,sikafinance,
+BH,2007-05-28,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+BH,2007-05-28,,bonus_issue,0.2,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+BH,2012-03-05,2011,dividend,0.4,afc,
+BH,2015-07-27,,bonus_issue,0.888889,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+BH,2017-11-17,,bonus_issue,0.4,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+BH,2018-02-28,2016,dividend,0.6,afc,
+BH,2018-03-28,2017,dividend,0.6,afc,
+BH,2019-04-30,2018,dividend,0.6,afc,
+BH,2019-05-15,2019,dividend,0.6,sikafinance,
+BH,2021-04-29,2020,dividend,0.6,afc,
+BH,2022-04-29,2021,dividend,0.95,afc,
+BH,2023-04-29,2022,dividend,0.9,afc,
+BH,2024-04-27,2023,dividend,1.1,afc,
+BH,2025-04-26,2024,dividend,0.4,afc,
+BH,2026-05-12,2026,dividend,1.6,bourso.tn,
+BIAT,2007-12-25,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+BIAT,2011-06-04,2010,dividend,2.0,afc,
+BIAT,2012-03-05,2011,dividend,2.0,afc,
+BIAT,2013-06-21,2012,dividend,2.5,afc,
+BIAT,2014-05-23,2013,dividend,2.5,afc,
+BIAT,2018-04-30,2017,dividend,4.25,afc,
+BIAT,2019-04-26,2018,dividend,5.0,afc,
+BIAT,2019-05-10,2019,dividend,5.0,sikafinance,
+BIAT,2020-06-29,,bonus_issue,0.05,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BIAT,2021-04-23,2020,dividend,5.0,afc,
+BIAT,2021-05-04,,nominal_split,0.5,afc,division du nominal (split)
+BIAT,2021-06-03,,nominal_split,0.5,cmf_filing,split 2:1
+BIAT,2022-04-22,2021,dividend,5.2,afc,
+BIAT,2023-04-28,2022,dividend,5.8,afc,
+BIAT,2024-04-26,2023,dividend,6.0,afc,
+BIAT,2024-11-29,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BIAT,2025-04-25,2024,dividend,6.0,afc,
+BIAT,2026-04-24,2025,dividend,6.0,afc,
+BIAT,2026-05-12,2026,dividend,6.0,bourso.tn,
+BNA,2007-07-22,,nominal_split,0.5,afc,division du nominal (split)
+BNA,2009-05-05,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+BNA,2009-05-05,,bonus_issue,0.28,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+BNA,2011-08-13,2010,dividend,0.4,afc,
+BNA,2012-03-05,2011,dividend,0.4,afc,
+BNA,2013-07-30,2012,dividend,0.4,afc,
+BNA,2018-06-20,,bonus_issue,0.1,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BNA,2019-04-15,,bonus_issue,0.818182,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves
+BNA,2021-06-10,2020,dividend,0.5,afc,
+BNA,2022-04-29,2021,dividend,0.8,afc,
+BNA,2023-05-29,2022,dividend,0.8,afc,
+BNA,2024-04-30,2023,dividend,0.9,afc,
+BNA,2025-04-30,2024,dividend,1.0,afc,
+BNA,2026-04-30,2025,dividend,1.15,afc,
+BNA,2026-06-15,2026,dividend,1.15,sikafinance,
+BT,2006-05-23,,bonus_issue,0.5,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BT,2009-06-10,,bonus_issue,0.5,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BT,2010-05-31,,nominal_split,0.5,afc,division du nominal (split)
+BT,2011-06-01,2010,dividend,0.22,afc,
+BT,2012-03-05,2011,dividend,0.24,afc,
+BT,2013-06-13,2012,dividend,0.26,afc,
+BT,2013-06-28,,bonus_issue,0.333333,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BT,2014-06-19,2013,dividend,0.26,afc,
+BT,2016-06-03,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BT,2018-04-23,2017,dividend,0.4,afc,
+BT,2018-05-04,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BT,2019-04-23,2018,dividend,0.25,afc,
+BT,2019-05-06,2019,dividend,0.25,sikafinance,
+BT,2021-04-29,2020,dividend,0.35,afc,
+BT,2022-04-27,2021,dividend,0.28,afc,
+BT,2022-05-10,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+BT,2023-04-28,2022,dividend,0.28,afc,
+BT,2024-04-15,2023,dividend,0.29,afc,
+BT,2025-04-29,2024,dividend,0.35,afc,
+BT,2026-04-28,2025,dividend,0.35,afc,
+BT,2026-05-11,2026,dividend,0.35,bourso.tn,
+DH,2018-06-20,2017,dividend,0.41,afc,
+DH,2020-06-20,2018,dividend,0.41,afc,
+DH,2020-06-25,2019,dividend,0.333,afc,
+DH,2021-06-25,2020,dividend,0.37,afc,
+DH,2022-06-02,2021,dividend,0.37,afc,
+DH,2022-11-01,,nominal_split,0.5,overlap_audit,split 2:1
+DH,2023-06-08,2022,dividend,0.4,afc,
+DH,2024-06-13,2023,dividend,0.6,afc,
+DH,2025-05-23,2024,dividend,1.0,afc,
+DH,2025-08-01,,nominal_split,0.5,afc,division du nominal (split)
+DH,2026-06-11,2025,dividend,0.55,afc,
+DH,2026-07-13,2026,dividend,0.55,bourso.tn,
+NAKL,2011-07-02,2010,dividend,0.25,afc,
+NAKL,2012-03-05,2011,dividend,0.25,afc,
+NAKL,2013-06-13,2012,dividend,0.333,afc,
+NAKL,2014-06-24,2013,dividend,0.4,afc,
+NAKL,2018-05-15,2017,dividend,0.65,afc,
+NAKL,2019-05-14,2018,dividend,0.58,afc,
+NAKL,2020-06-24,2019,dividend,0.25,afc,
+NAKL,2021-05-17,2020,dividend,0.65,afc,
+NAKL,2022-05-09,2021,dividend,0.65,afc,
+NAKL,2023-04-26,2022,dividend,0.65,afc,
+NAKL,2024-04-19,2023,dividend,0.7,afc,
+NAKL,2025-04-25,2024,dividend,0.88,afc,
+NAKL,2026-04-29,2025,dividend,1.0,afc,
+NAKL,2026-07-13,2026,dividend,1.0,bourso.tn,
+OTH,2013-05-29,2012,dividend,0.21,afc,
+OTH,2014-05-15,2013,dividend,0.21,afc,
+OTH,2018-05-22,2017,dividend,0.3,afc,
+OTH,2019-05-27,2018,dividend,0.33,afc,
+OTH,2020-09-29,2019,dividend,0.25,afc,
+OTH,2021-05-05,2020,dividend,0.25,afc,
+OTH,2021-11-18,,bonus_issue,0.5,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+OTH,2022-05-26,2021,dividend,0.23,afc,
+OTH,2023-05-24,2022,dividend,0.175,afc,
+OTH,2024-05-16,2023,dividend,0.25,afc,
+OTH,2025-05-23,2024,dividend,0.26,afc,
+OTH,2026-06-09,2025,dividend,0.33,afc,
+OTH,2026-06-23,2026,dividend,0.33,bourso.tn,
+PGH,2008-08-18,,rights_or_other,0.0,afc,aug. de cap. en numéraire sans dps
+PGH,2011-06-11,2010,dividend,0.16,afc,
+PGH,2011-06-20,,bonus_issue,0.08,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+PGH,2012-03-05,2011,dividend,0.17,afc,
+PGH,2013-07-01,2012,dividend,0.2,afc,
+PGH,2014-06-26,2013,dividend,0.21,afc,
+PGH,2018-06-06,2017,dividend,0.335,afc,
+PGH,2019-06-12,2018,dividend,0.335,afc,
+PGH,2020-06-24,2019,dividend,0.3,afc,
+PGH,2021-06-09,2020,dividend,0.26,afc,
+PGH,2022-06-08,2021,dividend,0.3,afc,
+PGH,2023-06-14,2022,dividend,0.235,afc,
+PGH,2024-06-12,2023,dividend,0.36,afc,
+PGH,2025-06-11,2024,dividend,0.45,afc,
+PGH,2026-06-03,2025,dividend,0.67,afc,
+PGH,2026-06-18,2026,dividend,0.67,bourso.tn,
+PGH,2026-09-07,,bonus_issue,0.050005,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2014-08-05,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2014-09-05,,bonus_issue,0.05,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2015-06-23,,bonus_issue,0.199995,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2017-01-25,,bonus_issue,0.071429,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2017-07-07,,bonus_issue,0.058824,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2017-12-13,,bonus_issue,0.071428,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2018-08-01,,bonus_issue,0.071429,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2018-12-03,,bonus_issue,0.055556,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2019-08-19,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+SAH,2020-06-26,2019,dividend,0.15,afc,
+SAH,2021-06-18,2020,dividend,0.23,afc,
+SAH,2022-07-20,2021,dividend,0.205,afc,
+SAH,2022-08-22,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2023-06-22,2022,dividend,0.33,afc,
+SAH,2023-08-01,,bonus_issue,0.028574,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SAH,2024-06-28,2023,dividend,0.35,afc,
+SAH,2025-06-12,2024,dividend,0.4,afc,
+SAH,2026-06-09,2025,dividend,0.4,afc,
+SAH,2026-06-23,2026,dividend,0.4,bourso.tn,
+SFBT,2006-05-23,,bonus_issue,0.083333,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2007-05-14,,bonus_issue,0.076923,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2007-07-10,,nominal_split,0.5,afc,division du nominal (split)
+SFBT,2010-05-12,,bonus_issue,0.089286,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2011-03-30,,bonus_issue,0.081967,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2011-05-28,2010,dividend,0.6,afc,
+SFBT,2012-03-05,2011,dividend,0.6,afc,
+SFBT,2012-07-03,,bonus_issue,0.151515,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2013-04-12,2012,dividend,0.65,afc,
+SFBT,2013-05-28,,bonus_issue,0.052632,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2014-05-08,2013,dividend,0.65,afc,
+SFBT,2014-05-20,,bonus_issue,0.125,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2015-04-23,2014,dividend,0.65,afc,
+SFBT,2015-05-12,,bonus_issue,0.166667,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2016-05-04,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2017-05-04,,bonus_issue,0.1,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2018-04-11,2017,dividend,0.65,afc,
+SFBT,2018-04-30,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2019-04-24,2018,dividend,0.65,afc,
+SFBT,2019-05-13,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2020-07-06,2019,dividend,0.65,afc,
+SFBT,2020-07-20,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2021-05-27,2020,dividend,0.715,afc,
+SFBT,2022-05-17,2021,dividend,0.715,afc,
+SFBT,2023-05-16,2022,dividend,0.74,afc,
+SFBT,2024-04-24,2023,dividend,0.74,afc,
+SFBT,2024-05-28,,bonus_issue,0.083333,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SFBT,2025-05-07,2024,dividend,0.8,afc,
+SFBT,2026-05-19,2025,dividend,0.88,afc,
+SFBT,2026-06-12,2026,dividend,0.88,bourso.tn,
+SOTUV,2010-07-08,,nominal_split,0.5,afc,division du nominal (split)
+SOTUV,2011-05-28,2010,dividend,0.25,afc,
+SOTUV,2012-03-05,2011,dividend,0.25,afc,
+SOTUV,2012-04-24,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+SOTUV,2012-07-16,,bonus_issue,0.322581,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SOTUV,2013-07-11,2012,dividend,0.2,afc,
+SOTUV,2013-07-18,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SOTUV,2013-12-05,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+SOTUV,2014-06-16,2013,dividend,0.2,afc,
+SOTUV,2014-07-01,,bonus_issue,0.073171,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SOTUV,2015-07-20,,bonus_issue,0.075,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SOTUV,2017-08-23,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+SOTUV,2017-12-04,,bonus_issue,0.086946,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SOTUV,2018-06-26,2017,dividend,0.26,afc,
+SOTUV,2019-06-19,2018,dividend,0.3,afc,
+SOTUV,2020-07-23,2019,dividend,0.15,afc,
+SOTUV,2020-10-09,,bonus_issue,0.21875,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SOTUV,2021-06-23,2020,dividend,0.34,afc,
+SOTUV,2022-06-22,2021,dividend,0.4,afc,
+SOTUV,2022-07-28,,bonus_issue,0.181815,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+SOTUV,2023-06-20,2022,dividend,0.55,afc,
+SOTUV,2024-06-20,2023,dividend,0.55,afc,
+SOTUV,2025-06-20,2024,dividend,0.25,afc,
+SOTUV,2026-06-16,2025,dividend,0.25,afc,
+SOTUV,2026-07-15,2026,dividend,0.25,bourso.tn,
+STAR,2008-01-07,,rights_or_other,0.0,afc,aug. de cap. en numéraire sans dps
+STAR,2011-06-04,2010,dividend,1.8,afc,
+STAR,2012-03-05,2011,dividend,1.8,afc,
+STAR,2013-05-16,2012,dividend,1.8,afc,
+STAR,2014-05-14,2013,dividend,1.8,afc,
+STAR,2017-05-10,2016,dividend,2.7,afc,
+STAR,2018-05-14,2017,dividend,1.22,afc,
+STAR,2019-05-02,2018,dividend,3.075,afc,
+STAR,2020-06-30,2019,dividend,3.82,afc,
+STAR,2021-04-29,2020,dividend,2.84,afc,
+STAR,2022-05-12,2021,dividend,3.65,afc,
+STAR,2022-11-01,,nominal_split,0.230769,overlap_audit,split factor
+STAR,2023-05-18,2022,dividend,6.22,afc,
+STAR,2024-04-30,2023,dividend,1.483,afc,
+STAR,2025-04-22,2024,dividend,1.937,afc,
+STAR,2025-12-21,,nominal_split,0.5,afc,division du nominal (split)
+STAR,2025-12-22,,bonus_issue,1.166847,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+STAR,2026-07-21,2025,dividend,2.593,afc,
+STAR,2026-08-12,2026,dividend,2.593,bourso.tn,
+TJARI,2006-12-28,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+TJARI,2009-12-03,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+TJARI,2012-03-05,2011,dividend,0.15,afc,
+TJARI,2012-12-03,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+TJARI,2013-06-27,2012,dividend,1.34,afc,
+TJARI,2014-06-25,2013,dividend,1.34,afc,
+TJARI,2018-04-20,2017,dividend,1.2,afc,
+TJARI,2018-05-25,,bonus_issue,0.025008,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TJARI,2019-04-26,2018,dividend,2.2,afc,
+TJARI,2019-05-15,2019,dividend,2.2,sikafinance,
+TJARI,2021-04-23,2020,dividend,2.7,afc,
+TJARI,2022-04-15,2021,dividend,3.15,afc,
+TJARI,2023-04-19,2022,dividend,4.0,afc,
+TJARI,2023-12-28,,rights_or_other,0.0,afc,aug. de cap. en numéraire sans dps
+TJARI,2024-04-15,2023,dividend,4.5,afc,
+TJARI,2025-04-04,2024,dividend,5.0,afc,
+TJARI,2025-04-30,,bonus_issue,0.190476,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TJARI,2026-04-10,2025,dividend,4.2,afc,
+TJARI,2026-04-17,2026,dividend,4.2,bourso.tn,
+TLS,2006-09-04,,nominal_split,0.5,afc,division du nominal (split)
+TLS,2006-11-09,,bonus_issue,0.018182,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2006-11-09,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+TLS,2008-03-03,,bonus_issue,0.017857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2009-03-02,,bonus_issue,0.017544,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2009-10-30,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+TLS,2009-12-30,,bonus_issue,0.014706,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2010-02-01,,bonus_issue,0.014493,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2011-05-08,2010,dividend,0.85,afc,
+TLS,2012-03-05,2011,dividend,0.85,afc,
+TLS,2012-12-28,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+TLS,2013-01-31,,bonus_issue,0.0375,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2013-06-04,2012,dividend,1.0,afc,
+TLS,2014-02-10,,bonus_issue,0.036145,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2014-06-05,2013,dividend,1.0,afc,
+TLS,2015-02-02,,bonus_issue,0.046512,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2018-04-27,2017,dividend,1.0,afc,
+TLS,2018-12-21,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+TLS,2019-04-30,2018,dividend,0.65,afc,
+TLS,2019-05-17,2019,dividend,0.65,sikafinance,
+TLS,2019-07-01,,bonus_issue,0.043478,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TLS,2021-04-30,2020,dividend,0.36,afc,
+TLS,2022-04-26,2021,dividend,0.5,afc,
+TLS,2023-04-26,2022,dividend,0.85,afc,
+TLS,2024-04-29,2023,dividend,1.1,afc,
+TLS,2025-04-28,2024,dividend,1.15,afc,
+TLS,2026-04-28,2025,dividend,1.6,afc,
+TLS,2026-05-20,2026,dividend,1.6,bourso.tn,
+TPR,2008-06-20,,bonus_issue,0.073826,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TPR,2009-05-20,,bonus_issue,0.125,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TPR,2010-05-25,,bonus_issue,0.027778,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TPR,2011-05-16,2010,dividend,0.25,afc,
+TPR,2011-06-15,,bonus_issue,0.135135,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TPR,2012-03-05,2011,dividend,0.22,afc,
+TPR,2012-06-25,,bonus_issue,0.047619,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TPR,2013-06-06,2012,dividend,0.22,afc,
+TPR,2013-06-25,,bonus_issue,0.022727,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TPR,2014-06-17,2013,dividend,0.23,afc,
+TPR,2016-07-26,,bonus_issue,0.111111,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+TPR,2018-05-15,2017,dividend,0.23,afc,
+TPR,2019-06-18,2018,dividend,0.24,afc,
+TPR,2019-08-15,2019,dividend,0.24,sikafinance,
+TPR,2021-06-03,2020,dividend,0.3,afc,
+TPR,2022-06-16,2021,dividend,0.3,afc,
+TPR,2023-06-06,2022,dividend,0.35,afc,
+TPR,2024-05-28,2023,dividend,0.4,afc,
+TPR,2025-06-17,2024,dividend,0.45,afc,
+TPR,2026-06-30,2025,dividend,0.5,afc,
+TPR,2026-07-22,2026,dividend,0.5,bourso.tn,
+UIB,2008-08-29,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+UIB,2014-10-06,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps
+UIB,2018-04-20,2017,dividend,0.65,afc,
+UIB,2019-04-19,2018,dividend,0.7,afc,
+UIB,2019-12-01,2019,dividend,0.7,sikafinance,
+UIB,2021-04-16,2020,dividend,0.7,afc,
+UIB,2022-04-29,2021,dividend,0.7,afc,
+UIB,2023-04-19,2022,dividend,0.8,afc,
+UIB,2024-04-26,2023,dividend,0.85,afc,
+UIB,2025-04-30,2024,dividend,0.85,afc,
+UIB,2026-04-30,2025,dividend,1.0,afc,
+UIB,2026-06-02,2026,dividend,1.0,bourso.tn,
+UMED,2016-05-05,2015,dividend,0.31,afc,
+UMED,2016-07-26,,bonus_issue,0.149312,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+UMED,2017-05-05,2016,dividend,0.225,afc,
+UMED,2017-08-04,,bonus_issue,0.094017,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites
+UMED,2018-06-19,2017,dividend,0.235,afc,
+UMED,2019-06-24,2018,dividend,0.345,afc,
+UMED,2019-08-22,2019,dividend,0.345,sikafinance,
+UMED,2021-06-10,2020,dividend,0.469,afc,
+UMED,2022-06-28,2021,dividend,0.406,afc,
+UMED,2023-06-02,2022,dividend,0.468,afc,
+UMED,2025-08-01,2024,dividend,0.57,afc,
+UMED,2026-06-17,2025,dividend,0.625,afc,
+UMED,2026-09-09,2026,dividend,0.625,bourso.tn,

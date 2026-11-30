@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="theme-light" data-theme="light1" data-apparence="a">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Garde-fou : une page complète du site (en-tête compris) ne s'affiche jamais dans un cadre, par exemple celui
+   du Live (/live/ charge live/unifie.php?integre=1, qui n'utilise pas ce gabarit) : elle prend la fenêtre principale. */
+(function () {
+  if (window.top === window.self) return;
+  try {
+    if (window.top.location.origin !== location.origin) return;
+    document.documentElement.style.visibility = 'hidden';
+    window.top.location.replace(location.href);
+  } catch (e) { document.documentElement.style.visibility = ''; }
+})();
+</script>
+<meta name="theme-color" content="#08244E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="bourso.tn">
+<meta name="bourso-api-token" content="10a819958daf8b133fbe0d676b5ec843ca448eabb79507c964cbb4ae7d7c6a2c">
+
+<title>Dividendes des sociétés cotées à la Bourse de Tunis : montants, rendements, détachements | bourso.tn</title>
+<meta name="description" content="Dividende par action, rendement et date de détachement de chaque société cotée à la Bourse de Tunis, sur les trois derniers exercices. Historique officiel…">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://bourso.tn/dividendes">
+<link rel="alternate" hreflang="fr" href="https://bourso.tn/dividendes">
+<link rel="alternate" hreflang="x-default" href="https://bourso.tn/dividendes">
+
+<!-- Open Graph / réseaux sociaux -->
+<meta property="og:type"        content="website">
+<meta property="og:title"       content="Dividendes des sociétés cotées à la Bourse de Tunis : montants, rendements, détachements | bourso.tn">
+<meta property="og:description" content="Dividende par action, rendement et date de détachement de chaque société cotée à la Bourse de Tunis, sur les trois derniers exercices. Historique officiel…">
+<meta property="og:url"         content="https://bourso.tn/dividendes">
+<meta property="og:image"       content="https://bourso.tn/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt"   content="bourso.tn - Bourse de Tunis">
+<meta property="og:site_name"   content="bourso.tn">
+<meta property="og:locale"      content="fr_FR">
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:site"        content="@boursotn">
+<meta name="twitter:title"       content="Dividendes des sociétés cotées à la Bourse de Tunis : montants, rendements, détachements | bourso.tn">
+<meta name="twitter:description" content="Dividende par action, rendement et date de détachement de chaque société cotée à la Bourse de Tunis, sur les trois derniers exercices. Historique officiel…">
+<meta name="twitter:image"       content="https://bourso.tn/assets/img/og-default.png">
+
+<!-- Icônes et application -->
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="csrf-token" content="d3f9beed2cd6993e2cf7ef3ffd40e8a0968064ff050aedb39ddcbd6af21c3992">
+<script>window.BOURSO_LOGOS_PLEINS = {"ARTES":"#12478b","ASSAD":"#0051a4","ATL":"#b1b5ba","BIAT":"#004579","CC":"#017f7b","CIL":"#0d5cab","HL":"#8d1713","SIMPA":"#a1d0f9","TJARI":"#f7b51e","TLS":"#fcf2d5","TPR":"#1c3762","UBCI":"#49babd"};</script>
+
+<!-- Données structurées (Schema.org) -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://bourso.tn/#organisation","name":"bourso.tn","url":"https://bourso.tn/","logo":"https://bourso.tn/assets/img/icon-512.png","description":"Information financière sur la Bourse de Tunis (BVMT) : cours, indices, actualités des sociétés cotées, dividendes et simulateur CEA.","areaServed":{"@type":"Country","name":"Tunisie"},"sameAs":["https://www.facebook.com/bourso.tn","https://www.instagram.com/boursotn","https://www.linkedin.com/company/boursotn","https://twitter.com/boursotn"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://bourso.tn/contact","availableLanguage":"French"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://bourso.tn/#site","name":"bourso.tn","url":"https://bourso.tn/","inLanguage":"fr-TN","publisher":{"@id":"https://bourso.tn/#organisation"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://bourso.tn/recherche?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://bourso.tn/"},{"@type":"ListItem","position":2,"name":"Dividendes"}]}</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FB3H3V7MCV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', "G-FB3H3V7MCV");
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS (build statique, voir deploy/tailwind.config.js) -->
+<link rel="stylesheet" href="/assets/css/tailwind.css?v=1791048453">
+<script>
+window.BOURSO_API_TOKEN = "10a819958daf8b133fbe0d676b5ec843ca448eabb79507c964cbb4ae7d7c6a2c";
+window.boursoApiFetchOptions = function(options) {
+  const out = Object.assign({}, options || {});
+  const headers = new Headers(out.headers || {});
+  if (window.BOURSO_API_TOKEN && !headers.has('X-Bourso-Api-Token')) {
+    headers.set('X-Bourso-Api-Token', window.BOURSO_API_TOKEN);
+  }
+  out.headers = headers;
+  out.credentials = out.credentials || 'same-origin';
+  return out;
+};
+(function(){
+  if (!window.fetch || window.__boursoApiFetchPatched) return;
+  const nativeFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    try {
+      const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+      const parsed = url ? new URL(url, window.location.origin) : null;
+      if (parsed && parsed.origin === window.location.origin && parsed.pathname.startsWith('/api/')) {
+        init = window.boursoApiFetchOptions(init || {});
+      }
+    } catch (e) {}
+    return nativeFetch(input, init);
+  };
+  window.__boursoApiFetchPatched = true;
+})();
+</script>
+
+<!-- Styles -->
+<link rel="stylesheet" href="/assets/css/myceatn.css?v=1791415697">
+<style id="bourso-appearance-settings">
+:root, html.theme-light {
+  --main-bg: #F1F5F9;
+  --main-bg-secondary: #F8FAFC;
+  --main-card-bg: #FFFFFF;
+  --main-border-color: #E2E8F0;
+  --main-text-primary: #0F172A;
+  --main-text-secondary: #475569;
+  --main-accent-color: #00A878;
+  --main-positive-color: #059669;
+  --main-negative-color: #DC2626;
+  --main-warning-color: #B45309;
+  --main-button-color: #00A878;
+  --main-button-hover-color: #00C896;
+  --main-ticker-color: #047857;
+  --bleu-marine: var(--main-bg);
+  --bleu-ardoise: var(--main-card-bg);
+  --bleu-moyen: var(--main-bg-secondary);
+  --surface-card: var(--main-card-bg);
+  --bordure: var(--main-border-color);
+  --blanc-pur: var(--main-text-primary);
+  --blanc-casse: var(--main-text-primary);
+  --gris-texte: var(--main-text-secondary);
+  --vert-finance: var(--main-accent-color);
+  --vert-clair: var(--main-button-hover-color);
+  --rouge-corail: var(--main-negative-color);
+  --or-discret: var(--main-warning-color);
+}
+html[data-theme="dark1"], html.dark:not(.theme-light) {
+  --main-bg: #07111F;
+  --main-bg-secondary: #0B1728;
+  --main-card-bg: #111C2E;
+  --main-border-color: #22324A;
+  --main-text-primary: #F4F7FB;
+  --main-text-secondary: #A9BDD8;
+  --main-accent-color: #00D8A4;
+  --main-positive-color: #19D49A;
+  --main-negative-color: #F05A67;
+  --main-warning-color: #F0B429;
+  --main-button-color: #00B386;
+  --main-button-hover-color: #00D8A4;
+  --main-ticker-color: #00D8A4;
+  --bleu-marine: var(--main-bg);
+  --bleu-ardoise: var(--main-card-bg);
+  --bleu-moyen: var(--main-bg-secondary);
+  --surface-card: var(--main-card-bg);
+  --bordure: var(--main-border-color);
+  --blanc-pur: var(--main-text-primary);
+  --blanc-casse: var(--main-text-primary);
+  --gris-texte: var(--main-text-secondary);
+  --vert-finance: var(--main-accent-color);
+  --vert-clair: var(--main-button-hover-color);
+  --rouge-corail: var(--main-negative-color);
+  --or-discret: var(--main-warning-color);
+}</style>
+<link rel="stylesheet" href="/assets/css/bx.css?v=1792746783">
+
+<!-- Lecture des courbes au doigt (ligne fixe au-dessus du graphique sur mobile, au lieu d'une info-bulle qui le cache) -->
+<script src="/assets/js/lecture-graphe.js?v=1792370481" defer></script>
+
+<!-- Chart.js (chargé sur les pages qui en ont besoin) -->
+
+<!-- ApexCharts (graphiques cotation : courbe / chandeliers) -->
+<!-- Theme: apply before render to avoid flash (default = light) -->
+<script>
+/* Boot inline : applique tous les data-attributes (theme/banner/btn/ticker)
+   AVANT le rendu pour éviter le flash de styles. */
+(function(){
+  const themes = ["light1","dark1"];
+  const defaultTheme = "light1";
+  const stored = "light1"; // l'apparence fixe le thème
+  const legacyMap = { light: 'light1', dark: 'dark1', dark2: 'dark1', light2: 'light1', light3: 'light1' };
+  const mapped = legacyMap[stored] || stored;
+  const t = themes.includes(mapped) ? mapped : (String(mapped || '').startsWith('dark') ? 'dark1' : 'light1');
+  const html = document.documentElement;
+  html.setAttribute('data-theme', t);
+  html.removeAttribute('data-ticker-style');
+  html.setAttribute('data-banner-style', '1');
+  html.setAttribute('data-btn-style', '1');
+  html.removeAttribute('data-ticker-layout');
+  html.classList.toggle('theme-light', t.startsWith('light'));
+  html.classList.toggle('dark', t.startsWith('dark'));
+})();
+</script>
+</head>
+
+<body class="bg-marine text-white min-h-screen flex flex-col bx-body bx-app-a">
+<a class="bx-skip" href="#contenu">Aller au contenu</a>
+
+<!-- ─── EN-TÊTE ─────────────────────────────────────────────────── -->
+<header class="bx-header bx-header--a" role="banner">
+  <div class="bx-bar">
+    <div class="bx-wrap bx-bar-inner">
+      <button type="button" class="bx-burger" id="bx-burger" aria-label="Ouvrir le menu" aria-controls="bx-drawer" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="/" class="bx-logo" aria-label="bourso.tn - Accueil">
+        <img src="/assets/img/logo.png" alt="bourso.tn" width="132" height="24">
+      </a>
+            <nav class="bx-nav" aria-label="Navigation principale"><div class="bx-nav-groupe"><button type="button" class="bx-nav-link bx-nav-ouvrir is-active" aria-expanded="false" aria-controls="bx-sous-0">Marchés<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="bx-nav-sous" id="bx-sous-0"><a href="/">Vue d’ensemble</a><a href="/marches/tous">Actions</a><a href="/indices">Indices</a><a href="/devises">Devises</a><a href="/dividendes" class="is-active" aria-current="page">Dividendes</a><a href="/screener">Screener</a></div></div><a href="/actualites" class="bx-nav-link">Actualités</a><a href="/calendrier" class="bx-nav-link">Calendrier</a><div class="bx-nav-groupe"><button type="button" class="bx-nav-link bx-nav-ouvrir" aria-expanded="false" aria-controls="bx-sous-3">CEA<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="bx-nav-sous" id="bx-sous-3"><a href="/cea">Comprendre le CEA</a><a href="/simulateur">Simulateur CEA</a></div></div><div class="bx-nav-groupe"><button type="button" class="bx-nav-link bx-nav-ouvrir" aria-expanded="false" aria-controls="bx-sous-4">Apprendre<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="bx-nav-sous" id="bx-sous-4"><a href="/apprendre">Premiers pas</a><a href="/glossaire">Glossaire</a><a href="/aide">Aide</a></div></div></nav>
+            <div class="bx-spacer"></div>
+            <div id="global-search" class="bx-search" role="search">
+        <svg class="bx-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="global-value-search" class="bx-search-input" type="search" autocomplete="off"
+               placeholder="Action, ISIN, symbole…"
+               aria-label="Rechercher une valeur par nom, ISIN ou symbole" aria-controls="global-search-results">
+        <kbd class="bx-kbd">Ctrl K</kbd>
+        <div id="global-search-results" class="global-search-results bx-search-results hidden"></div>
+      </div>
+      <button type="button" class="bx-icon-btn bx-search-trigger" id="global-search-trigger" aria-label="Rechercher">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+                  <a href="/live/" class="bx-live is-open" data-bx-live         title="Séance en cours - ouvrir le Live">
+        <span class="bx-live-dot" aria-hidden="true"></span>Live
+        <span class="bx-sr">(marché ouvert)</span>
+      </a>
+            <button type="button" class="bx-icon-btn bx-install" data-pwa-install hidden title="Installer l'application bourso.tn" aria-label="Installer l'application">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        <span class="bx-install-label">Installer l'app</span>
+      </button>
+            <div class="bx-nav-groupe bx-compte">
+        <button type="button" class="bx-account bx-nav-ouvrir" aria-expanded="false" aria-controls="bx-compte-sous">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+                    <span class="bx-account-label">Mon espace</span>
+          <svg class="bx-compte-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="bx-nav-sous bx-compte-sous" id="bx-compte-sous">
+                    <div class="bx-compte-offre">
+            <div class="bx-compte-f"><span class="bx-compte-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"/></svg></span><span><b>Portefeuilles virtuels</b><small>Simulez vos placements, suivez plus-values et dividendes.</small></span></div>
+            <div class="bx-compte-f"><span class="bx-compte-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span><b>Watchlist</b><small>Vos valeurs préférées en un coup d’œil.</small></span></div>
+            <div class="bx-compte-f"><span class="bx-compte-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span><span><b>Alertes</b><small>Prévenu dès qu’un seuil est franchi.</small></span></div>
+            <div class="bx-compte-cta"><a href="/connexion?mode=inscription" class="bx-btn bx-btn--primary">Créer mon compte</a><a href="/connexion" class="bx-compte-lien">Se connecter</a></div>
+          </div>
+                  </div>
+      </div>
+    </div>
+  </div>
+  </header>
+
+<!-- ─── TIROIR (menu latéral gauche : navigation, compte, apparence, application) ── -->
+<div class="bx-drawer-backdrop" id="bx-drawer-backdrop" hidden></div>
+<aside class="bx-drawer" id="bx-drawer" aria-label="Menu" aria-hidden="true">
+  <div class="bx-drawer-head">
+    <img src="/assets/img/logo.png" alt="bourso.tn" width="132" height="24">
+    <button type="button" class="bx-icon-btn" id="bx-drawer-close" aria-label="Fermer le menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="bx-drawer-body">
+        <div class="bx-drawer-title">Votre espace</div>
+    <div class="bx-drawer-offre">
+      <div class="bx-compte-f"><span class="bx-compte-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"/></svg></span><span><b>Portefeuilles virtuels</b><small>Simulez vos placements, suivez plus-values et dividendes.</small></span></div>
+      <div class="bx-compte-f"><span class="bx-compte-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span><b>Watchlist</b><small>Vos valeurs préférées en un coup d’œil.</small></span></div>
+      <div class="bx-compte-f"><span class="bx-compte-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span><span><b>Alertes</b><small>Prévenu dès qu’un seuil est franchi.</small></span></div>
+    </div>
+    <div class="bx-drawer-cta">
+      <a href="/connexion" class="bx-btn bx-btn--primary">Se connecter</a>
+      <a href="/connexion?mode=inscription" class="bx-btn bx-btn--ghost">Créer un compte</a>
+    </div>
+    
+    <div class="bx-drawer-menu"><div class="bx-drawer-title">Suivre le marché</div><nav class="bx-drawer-nav" aria-label="Suivre le marché"><a href="/">Vue d’ensemble</a><a href="/marches/tous">Actions</a><a href="/indices">Indices</a><a href="/devises">Devises</a><a href="/live/">Live (séance en continu)</a></nav><div class="bx-drawer-title">S’informer</div><nav class="bx-drawer-nav" aria-label="S’informer"><a href="/actualites">Actualités</a><a href="/calendrier">Calendrier</a><a href="/dividendes" class="is-active" aria-current="page">Dividendes</a></nav><div class="bx-drawer-title">Investir</div><nav class="bx-drawer-nav" aria-label="Investir"><a href="/cea">Comprendre le CEA</a><a href="/simulateur">Simulateur CEA</a><a href="/screener">Screener</a></nav><div class="bx-drawer-title">Apprendre</div><nav class="bx-drawer-nav" aria-label="Apprendre"><a href="/apprendre">Premiers pas</a><a href="/glossaire">Glossaire</a><a href="/aide">Aide</a></nav></div>
+
+    <div data-pwa-install-bloc>
+      <div class="bx-drawer-title">Application</div>
+      <button type="button" class="bx-btn bx-btn--ghost bx-btn--block" data-pwa-install-always>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        Installer l'application
+      </button>
+    </div>
+      </div>
+</aside>
+
+<!-- ─── BANDEAU DES COURS ───────────────────────────────────────── -->
+<div class="bx-ticker" id="ticker-bar" aria-label="Cours des actions BVMT">
+  <div class="bx-ticker-label">
+    <span>Actions BVMT</span>
+    <small>continu + fixing</small>
+  </div>
+  <div class="bx-ticker-viewport">
+    <div class="ticker-track" id="ticker-track">
+      <span class="ticker-item"><span class="ticker-sym">Chargement des cours…</span></span>
+    </div>
+  </div>
+  <div class="bx-ticker-maj is-open" id="derniere-maj"
+       data-differe="15" title="Séance en cours · cours mis à jour à 13:57:04 (cours différés de 15 min)" aria-live="polite">
+    <span class="ticker-maj-label">Séance en cours</span>
+    <span class="ticker-maj-time">Cours de 13:57:04</span>
+  </div>
+</div>
+
+<main class="flex-1" id="contenu">
+
+<script>
+// Burger menu
+document.getElementById('menu-burger')?.addEventListener('click', () => {
+  document.getElementById('menu-mobile')?.classList.toggle('hidden');
+});
+</script>
+<script>
+function toggleTheme() {
+  if (window.BOURSO_THEMES && typeof window.applyBoursoTheme === 'function') {
+    const current = window.normalizeBoursoTheme(localStorage.getItem('theme') || 'light1');
+    const idx = Math.max(0, window.BOURSO_THEMES.indexOf(current));
+    const next = window.BOURSO_THEMES[(idx + 1) % window.BOURSO_THEMES.length];
+    window.applyBoursoTheme(next);
+  }
+}
+function updateThemeButton(t) {
+  const sun   = document.getElementById('theme-icon-sun');
+  const moon  = document.getElementById('theme-icon-moon');
+  const label = document.getElementById('theme-label');
+  const theme = (window.normalizeBoursoTheme ? window.normalizeBoursoTheme(t) : t);
+  if (String(theme).startsWith('dark')) {
+    if (sun)   sun.classList.remove('hidden');
+    if (moon)  moon.classList.add('hidden');
+    if (label) label.textContent = 'Sombre';
+  } else {
+    if (sun)   sun.classList.add('hidden');
+    if (moon)  moon.classList.remove('hidden');
+    if (label) label.textContent = 'Clair';
+  }
+}
+(function(){
+  updateThemeButton(localStorage.getItem('theme') || 'light');
+})();
+</script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   bourso.tn - Système de thèmes + cycles UI
+   ─────────────────────────────────────────────────────────────
+   • THÈMES (touche m)         : 3 thèmes - Clair 1 / Dark 1 / Dark 2
+   • BANDEAUX (touche x)       : 3 styles de bandeau homepage (data-banner-style)
+   • BOUTONS (touche b)        : 3 modèles des 6 boutons d'accueil (data-btn-style)
+   • TICKER LAYOUT (touche y)  : 5 mises en page du ticker (data-ticker-layout)
+   • TICKER COLORWAY (touche t): 29 palettes du ticker (data-ticker-style)
+   Les états sont persistés en localStorage et un indicateur discret
+   en bas-droite montre les variantes actives.
+   ───────────────────────────────────────────────────────────── */
+(function(){
+  // Helper : détecte la saisie utilisateur pour ne pas voler les frappes.
+  const editableSelector = 'input, textarea, select, [contenteditable="true"], [role="textbox"], .CodeMirror, .ql-editor';
+  function isEditing() {
+    const active = document.activeElement;
+    return !!(active && (active.matches?.(editableSelector) || active.closest?.(editableSelector)));
+  }
+  window.__bourso_isEditing = isEditing;
+
+  /* ── THÈMES GLOBAUX (3) ─────────────────────────────────────── */
+  // Ordre du cycle : Clair 1 -> Dark 1 -> Dark 2 -> Clair 1.
+  window.BOURSO_THEMES = ["light1","dark1"];
+  const themeLabels = {
+    light1: 'Clair',
+    dark1:  'Sombre'
+  };
+  function normalizeTheme(theme) {
+    const value = String(theme || '');
+    const legacyMap = { light: 'light1', dark: 'dark1', dark2: 'dark1', light2: 'light1', light3: 'light1' };
+    const mapped = legacyMap[value] || value;
+    return window.BOURSO_THEMES.includes(mapped) ? mapped : (mapped.startsWith('dark') ? 'dark1' : 'light1');
+  }
+  window.normalizeBoursoTheme = normalizeTheme;
+  window.applyBoursoTheme = function(theme) {
+    const next = normalizeTheme(theme);
+    const html = document.documentElement;
+    localStorage.setItem('theme', next);
+    html.setAttribute('data-theme', next);
+    html.classList.toggle('theme-light', next.startsWith('light'));
+    html.classList.toggle('dark', next.startsWith('dark'));
+    if (typeof window.updateThemeButton === 'function') window.updateThemeButton(next);
+    if (typeof window.updateUiBadge === 'function') window.updateUiBadge();
+  };
+  window.toggleTheme = function() {
+    const current = normalizeTheme(localStorage.getItem('theme') || 'light1');
+    const next = window.BOURSO_THEMES[(window.BOURSO_THEMES.indexOf(current) + 1) % window.BOURSO_THEMES.length];
+    window.applyBoursoTheme(next);
+  };
+  window.updateThemeButton = function(t) {
+    const theme = normalizeTheme(t);
+    const isDark = theme.startsWith('dark');
+    document.getElementById('theme-icon-sun')?.classList.toggle('hidden', !isDark);
+    document.getElementById('theme-icon-moon')?.classList.toggle('hidden', isDark);
+    const label = document.getElementById('theme-label');
+    if (label) label.textContent = themeLabels[theme] || theme;
+  };
+  window.applyBoursoTheme("light1");
+
+  /* ── BANDEAU (3 styles) ─────────────────────────────────────── */
+  window.BOURSO_BANNER_STYLES = ['1'];
+  const bannerLabels = { '1': 'Sobre' };
+  window.applyBannerStyle = function(s) {
+    const next = window.BOURSO_BANNER_STYLES.includes(String(s)) ? String(s) : '1';
+    localStorage.setItem('bourso_banner_style', next);
+    document.documentElement.setAttribute('data-banner-style', next);
+    if (typeof window.updateUiBadge === 'function') window.updateUiBadge();
+  };
+  window.cycleBannerStyle = function() {
+    const cur = String(localStorage.getItem('bourso_banner_style') || '1');
+    const idx = Math.max(0, window.BOURSO_BANNER_STYLES.indexOf(cur));
+    window.applyBannerStyle(window.BOURSO_BANNER_STYLES[(idx + 1) % window.BOURSO_BANNER_STYLES.length]);
+  };
+  window.applyBannerStyle('1');
+
+  /* ── TICKER LAYOUT (5 mises en page) ────────────────────────── */
+  // Axe distinct des 29 colorways (data-ticker-style, touche t).
+  // Cible la mise en page / structure / densité / séparateurs.
+  window.BOURSO_TICKER_LAYOUTS = ['5'];
+  const tickerLayoutLabels = {
+    '1': 'Sobre',
+    '2': 'Wall Street',
+    '3': 'Trading desk mono',
+    '4': 'Halo lumineux',
+    '5': 'Newsroom'
+  };
+  window.applyTickerLayout = function(s) {
+    const next = window.BOURSO_TICKER_LAYOUTS.includes(String(s)) ? String(s) : '5';
+    localStorage.setItem('bourso_ticker_layout', next);
+    document.documentElement.setAttribute('data-ticker-layout', next);
+    if (typeof window.updateUiBadge === 'function') window.updateUiBadge();
+  };
+  window.cycleTickerLayout = function() {
+    const cur = String(localStorage.getItem('bourso_ticker_layout') || '1');
+    const idx = Math.max(0, window.BOURSO_TICKER_LAYOUTS.indexOf(cur));
+    window.applyTickerLayout(window.BOURSO_TICKER_LAYOUTS[(idx + 1) % window.BOURSO_TICKER_LAYOUTS.length]);
+  };
+
+  /* ── BOUTONS HOME (3 modèles) ───────────────────────────────── */
+  window.BOURSO_BTN_STYLES = ['1'];
+  const btnLabels = { '1': 'Card sobre' };
+  window.applyBtnStyle = function(s) {
+    const next = window.BOURSO_BTN_STYLES.includes(String(s)) ? String(s) : '1';
+    localStorage.setItem('bourso_btn_style', next);
+    document.documentElement.setAttribute('data-btn-style', next);
+    if (typeof window.updateUiBadge === 'function') window.updateUiBadge();
+  };
+  window.cycleBtnStyle = function() {
+    const cur = String(localStorage.getItem('bourso_btn_style') || '1');
+    const idx = Math.max(0, window.BOURSO_BTN_STYLES.indexOf(cur));
+    window.applyBtnStyle(window.BOURSO_BTN_STYLES[(idx + 1) % window.BOURSO_BTN_STYLES.length]);
+  };
+  window.applyBtnStyle('1');
+
+  /* ── TICKER (29 styles, déplacé sur t) ──────────────────────── */
+  const tickerStyles = ['newsroom'];
+  window.applyTickerStyle = function(style) {
+    const next = tickerStyles.includes(style) ? style : 'newsroom';
+    localStorage.setItem('bourso_ticker_style', next);
+    document.documentElement.setAttribute('data-ticker-style', next);
+  };
+  window.cycleTickerStyle = function() {
+    const current = localStorage.getItem('bourso_ticker_style') || 'newsroom';
+    const next = tickerStyles[(Math.max(0, tickerStyles.indexOf(current)) + 1) % tickerStyles.length];
+    window.applyTickerStyle(next);
+  };
+
+  /* ── INDICATEUR VISUEL DES VARIANTES ACTIVES ────────────────── */
+  // Petit badge en bas-droite : T:thème · B:bandeau · M:modèle bouton.
+  // S'auto-cache après 2.5 s d'inactivité, réapparaît sur frappe x/b/m/t.
+  let badgeHideTimer = null;
+  function ensureBadge() {
+    let el = document.getElementById('uiVariantBadge');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'uiVariantBadge';
+    el.className = 'ui-variant-badge';
+    el.innerHTML = '<span class="uvb-row" data-axis="theme"></span>';
+    document.body.appendChild(el);
+    return el;
+  }
+  window.updateUiBadge = function() {
+    const el = ensureBadge();
+    const t = localStorage.getItem('theme') || 'light1';
+    const idxT = window.BOURSO_THEMES.indexOf(t) + 1;
+    el.querySelector('[data-axis="theme"]').innerHTML  = `Thème <b>${idxT}/${window.BOURSO_THEMES.length}</b> · ${themeLabels[t]||t}`;
+    el.classList.add('show');
+    clearTimeout(badgeHideTimer);
+    badgeHideTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  };
+
+  /* ── RACCOURCIS CLAVIER ─────────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.setAttribute('data-banner-style', '1');
+    document.documentElement.setAttribute('data-btn-style', '1');
+    document.documentElement.removeAttribute('data-ticker-layout');
+    document.documentElement.removeAttribute('data-ticker-style');
+  });
+})();
+</script>
+<style>
+.dividendes-table th.sortable { cursor: pointer; user-select: none; position: relative; }
+.dividendes-table th.sortable::after { content: "\2195"; margin-left: .35rem; color: #64748B; font-size: .72rem; }
+.dividendes-table th.sort-asc::after { content: "\2191"; color: var(--vert-finance); }
+.dividendes-table th.sort-desc::after { content: "\2193"; color: var(--rouge-corail); }
+.dividendes-table .date-passee { color: #64748B !important; }
+html.theme-light .dividendes-table .date-passee { color: #94A3B8 !important; }
+</style>
+
+<div class="max-w-screen-xl mx-auto px-4 py-6">
+    <nav class="breadcrumb mb-4">
+    <a href="/">Accueil</a><span class="breadcrumb-sep">/</span>
+    <a href="/marches">Marchés</a><span class="breadcrumb-sep">/</span>
+    <span class="text-white">Dividendes</span>
+  </nav>
+
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-white">Dividendes BVMT</h1>
+      <p class="text-gray-400 text-sm mt-1">
+        Dividendes par exercice, distribues l'annee suivante.
+                  <span class="font-mono text-gray-500">Dernière mise à jour : 10/11/2026 12:00</span>
+              </p>
+    </div>
+    <a href="/calendrier?type=detachement_dividende" class="btn btn-outline btn-sm">Voir le calendrier</a>
+  </div>
+
+  <form method="GET" action="/dividendes" class="card p-4 mb-5 flex flex-col md:flex-row gap-3 md:items-end">
+    <label class="block">
+      <span class="form-label">Exercice de reference</span>
+      <select name="annee" class="form-select">
+                <option value="2025" selected>2025</option>
+                <option value="2024" >2024</option>
+                <option value="2023" >2023</option>
+                <option value="2022" >2022</option>
+                <option value="2021" >2021</option>
+                <option value="2020" >2020</option>
+                <option value="2019" >2019</option>
+                <option value="2018" >2018</option>
+                <option value="2017" >2017</option>
+                <option value="2016" >2016</option>
+                <option value="2015" >2015</option>
+                <option value="2014" >2014</option>
+                <option value="2013" >2013</option>
+                <option value="2012" >2012</option>
+                <option value="2011" >2011</option>
+                <option value="2010" >2010</option>
+                <option value="2009" >2009</option>
+                <option value="2008" >2008</option>
+                <option value="2007" >2007</option>
+              </select>
+    </label>
+    <label class="block flex-1">
+      <span class="form-label">Recherche société</span>
+      <div class="relative">
+        <input type="search" id="dividende-search" name="q" value="" class="form-input"
+               placeholder="Nom, symbole, ticker ou mot clé..." autocomplete="off">
+        <input type="hidden" id="dividende-sym" name="sym" value="">
+        <div id="dividende-results"
+             class="hidden absolute z-50 top-full left-0 right-0 mt-1 bg-ardoise border border-gray-700 rounded-lg shadow-xl max-h-64 overflow-y-auto"></div>
+      </div>
+    </label>
+    <button class="btn btn-primary" type="submit">Filtrer</button>
+  </form>
+
+  <div id="dividende-preset-group" class="flex flex-wrap items-center gap-2 mb-4 text-xs">
+    <button type="button" class="btn btn-outline btn-sm active-filter" data-div-preset="all">Tous</button>
+    <button type="button" class="btn btn-outline btn-sm" data-div-preset="yield5">Rendement >= 5%</button>
+    <button type="button" class="btn btn-outline btn-sm" data-div-preset="upcoming">Detachement a venir</button>
+  </div>
+
+  <div class="card">
+    <table class="table-cours w-full dividendes-table" id="dividendes-table">
+      <thead>
+        <tr>
+          <th class="text-left sortable" data-sort-type="text">Valeur</th>
+          <th class="sortable" data-sort-type="number">Cours</th>
+                    <th class="sortable" data-sort-type="number">2023</th>
+                    <th class="sortable" data-sort-type="number">2024</th>
+                    <th class="sortable" data-sort-type="number">2025</th>
+                    <th class="sortable" data-sort-type="number" title="Dividende de l’exercice 2025 / cours de la veille du détachement (cours actuel s’il n’est pas encore détaché)">Rendement 2025</th>
+          <th class="hidden md:table-cell sortable" data-sort-type="date">Détachement</th>
+          <th class="text-center sortable" data-sort-type="text">Calendrier</th>
+        </tr>
+      </thead>
+      <tbody>
+                        <tr data-yield="3.8696" data-detachement="2026-08-17">
+          <td class="col-valeur" data-sort="AIR LIQUIDE TUNISIE AL">
+            <a href="/societe/AL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/AL.png" alt="Logo AIR LIQUIDE TUNISIE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">AIR LIQUIDE TUNISIE</div>
+                <span class="societe-sym">AL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="229">
+            229,000          </td>
+                    <td class="font-mono text-right" data-sort="6.3">
+            6,300 TND          </td>
+                    <td class="font-mono text-right" data-sort="7.5">
+            7,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="8.9">
+            8,900 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.8696">
+                        3,87%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-17">17/08/2026</td>
+          <td class="text-center" data-sort="8">
+                        <a href="/calendrier/?m=2026-08#event-8" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="6.3197809142616" data-detachement="2026-05-29">
+          <td class="col-valeur" data-sort="AMEN BANK AB">
+            <a href="/societe/AB" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/AB.png" alt="Logo AMEN BANK" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">AMEN BANK</div>
+                <span class="societe-sym">AB</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="94.94">
+            94,940          </td>
+                    <td class="font-mono text-right" data-sort="3.22">
+            3,220 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.3">
+            3,300 TND          </td>
+                    <td class="font-mono text-right" data-sort="6">
+            6,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="6.3197809142616">
+                        6,32%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-29">29/05/2026</td>
+          <td class="text-center" data-sort="2861">
+                        <a href="/calendrier/?m=2026-04#event-2861" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.75" data-detachement="2026-05-12">
+          <td class="col-valeur" data-sort="BIAT BIAT">
+            <a href="/societe/BIAT" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#004579"><img src="/assets/img/company-logos/BIAT.png" alt="Logo BIAT" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">BIAT</div>
+                <span class="societe-sym">BIAT</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="189">
+            189,000          </td>
+                    <td class="font-mono text-right" data-sort="6">
+            6,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="6">
+            6,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="6">
+            6,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.75">
+                        3,75%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-12">12/05/2026</td>
+          <td class="text-center" data-sort="73">
+                        <a href="/calendrier/?m=2026-05#event-73" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.6037" data-detachement="2026-04-17">
+          <td class="col-valeur" data-sort="ATTIJARI BANK TJARI">
+            <a href="/societe/TJARI" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#f7b51e"><img src="/assets/img/company-logos/TJARI.png" alt="Logo ATTIJARI BANK" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ATTIJARI BANK</div>
+                <span class="societe-sym">TJARI</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="85.9">
+            85,900          </td>
+                    <td class="font-mono text-right" data-sort="4.5">
+            4,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="5">
+            5,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="4.2">
+            4,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="5.6037">
+                        5,60%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-04-17">17/04/2026</td>
+          <td class="text-center" data-sort="203">
+                        <a href="/calendrier/?m=2026-04#event-203" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.0929" data-detachement="2026-08-27">
+          <td class="col-valeur" data-sort="ICF ICF">
+            <a href="/societe/ICF" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/ICF.png" alt="Logo ICF" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ICF</div>
+                <span class="societe-sym">ICF</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="144.9">
+            144,900          </td>
+                    <td class="font-mono text-right" data-sort="2.5">
+            2,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="7.7">
+            7,700 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.2">
+            3,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.0929">
+                        2,09%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-27">27/08/2026</td>
+          <td class="text-center" data-sort="6">
+                        <a href="/calendrier/?m=2026-08#event-6" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="7.6537" data-detachement="2026-05-12">
+          <td class="col-valeur" data-sort="PLACEMENTS DE TUNISIE PLTU">
+            <a href="/societe/PLTU" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/PLTU.png" alt="Logo PLACEMENTS DE TUNISIE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">PLACEMENTS DE TUNISIE</div>
+                <span class="societe-sym">PLTU</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="38.82">
+            38,820          </td>
+                    <td class="font-mono text-right" data-sort="2.5">
+            2,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="3">
+            3,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.2">
+            3,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="7.6537">
+                        7,65%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-12">12/05/2026</td>
+          <td class="text-center" data-sort="71">
+                        <a href="/calendrier/?m=2026-05#event-71" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="4" data-detachement="2026-07-01">
+          <td class="col-valeur" data-sort="ASTREE AST">
+            <a href="/societe/AST" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/AST.png" alt="Logo ASTREE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ASTREE</div>
+                <span class="societe-sym">AST</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="84.5">
+            84,500          </td>
+                    <td class="font-mono text-right" data-sort="2.2">
+            2,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.5">
+            2,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="3">
+            3,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="4">
+                        4,00%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-01">01/07/2026</td>
+          <td class="text-center" data-sort="52">
+                        <a href="/calendrier/?m=2026-07#event-52" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.2768" data-detachement="2026-06-08">
+          <td class="col-valeur" data-sort="ASSURANCES MAGHREBIA ASSMA">
+            <a href="/societe/ASSMA" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/ASSMA.png" alt="Logo ASSURANCES MAGHREBIA" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ASSURANCES MAGHREBIA</div>
+                <span class="societe-sym">ASSMA</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="85">
+            85,000          </td>
+                    <td class="font-mono text-right" data-sort="3.1">
+            3,100 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.15">
+            3,150 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.9">
+            2,900 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.2768">
+                        3,28%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-08">08/06/2026</td>
+          <td class="text-center" data-sort="61">
+                        <a href="/calendrier/?m=2026-06#event-61" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.9135" data-detachement="2026-08-12">
+          <td class="col-valeur" data-sort="STAR STAR">
+            <a href="/societe/STAR" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/STAR.png" alt="Logo STAR" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">STAR</div>
+                <span class="societe-sym">STAR</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="86.9">
+            86,900          </td>
+                    <td class="font-mono text-right" data-sort="6.43">
+            6,430 TND          </td>
+                    <td class="font-mono text-right" data-sort="8.4">
+            8,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.593">
+            2,593 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.9135">
+                        2,91%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-12">12/08/2026</td>
+          <td class="text-center" data-sort="12">
+                        <a href="/calendrier/?m=2026-08#event-12" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="6.6852" data-detachement="2026-04-22">
+          <td class="col-valeur" data-sort="CIL CIL">
+            <a href="/societe/CIL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#0d5cab"><img src="/assets/img/company-logos/CIL.png" alt="Logo CIL" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">CIL</div>
+                <span class="societe-sym">CIL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="41.02">
+            41,020          </td>
+                    <td class="font-mono text-right" data-sort="2">
+            2,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.2">
+            2,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.4">
+            2,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="6.6852">
+                        6,69%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-04-22">22/04/2026</td>
+          <td class="text-center" data-sort="202">
+                        <a href="/calendrier/?m=2026-04#event-202" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.641" data-detachement="2026-05-22">
+          <td class="col-valeur" data-sort="ATTIJARI LEASING TJL">
+            <a href="/societe/TJL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/TJL.png" alt="Logo ATTIJARI LEASING" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ATTIJARI LEASING</div>
+                <span class="societe-sym">TJL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="41">
+            41,000          </td>
+                    <td class="font-mono text-right" data-sort="1.5">
+            1,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="2">
+            2,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.2">
+            2,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="5.641">
+                        5,64%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-22">22/05/2026</td>
+          <td class="text-center" data-sort="67">
+                        <a href="/calendrier/?m=2026-05#event-67" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="4.4491" data-detachement="2026-07-28">
+          <td class="col-valeur" data-sort="SOTRAPIL STPIL">
+            <a href="/societe/STPIL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/STPIL.png" alt="Logo SOTRAPIL" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SOTRAPIL</div>
+                <span class="societe-sym">STPIL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="26.81">
+            26,810          </td>
+                    <td class="font-mono text-right" data-sort="1.4">
+            1,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.6">
+            1,600 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.7">
+            1,700 TND          </td>
+                    <td class="font-mono text-right" data-sort="4.4491">
+                        4,45%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-28">28/07/2026</td>
+          <td class="text-center" data-sort="14">
+                        <a href="/calendrier/?m=2026-07#event-14" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.4427" data-detachement="2026-05-12">
+          <td class="col-valeur" data-sort="BH ASSURANCE BHASS">
+            <a href="/societe/BHASS" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/BHASS.png" alt="Logo BH ASSURANCE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">BH ASSURANCE</div>
+                <span class="societe-sym">BHASS</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="68">
+            68,000          </td>
+                    <td class="font-mono text-right" data-sort="1.5">
+            1,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.5">
+            1,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.6">
+            1,600 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.4427">
+                        2,44%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-12">12/05/2026</td>
+          <td class="text-center" data-sort="72">
+                        <a href="/calendrier/?m=2026-05#event-72" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.9584" data-detachement="2026-05-20">
+          <td class="col-valeur" data-sort="TUNISIE LEASING F TLS">
+            <a href="/societe/TLS" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#fcf2d5"><img src="/assets/img/company-logos/TLS.png" alt="Logo TUNISIE LEASING F" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">TUNISIE LEASING F</div>
+                <span class="societe-sym">TLS</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="37.5">
+            37,500          </td>
+                    <td class="font-mono text-right" data-sort="1.1">
+            1,100 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.15">
+            1,150 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.6">
+            1,600 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.9584">
+                        3,96%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-20">20/05/2026</td>
+          <td class="text-center" data-sort="69">
+                        <a href="/calendrier/?m=2026-05#event-69" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.7886" data-detachement="2026-07-06">
+          <td class="col-valeur" data-sort="TUNINVEST-SICAR TINV">
+            <a href="/societe/TINV" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm" aria-label="Logo TUNINVEST-SICAR">TI</span>              <div>
+                <div class="societe-nom">TUNINVEST-SICAR</div>
+                <span class="societe-sym">TINV</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="48">
+            48,000          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.5">
+            1,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.7886">
+                        2,79%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-06">06/07/2026</td>
+          <td class="text-center" data-sort="25">
+                        <a href="/calendrier/?m=2026-07#event-25" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.504" data-detachement="2026-05-05">
+          <td class="col-valeur" data-sort="UBCI UBCI">
+            <a href="/societe/UBCI" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#49babd"><img src="/assets/img/company-logos/UBCI.png" alt="Logo UBCI" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">UBCI</div>
+                <span class="societe-sym">UBCI</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="45.9">
+            45,900          </td>
+                    <td class="font-mono text-right" data-sort="1.25">
+            1,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.25">
+            1,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.3">
+            1,300 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.504">
+                        3,50%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-05">05/05/2026</td>
+          <td class="text-center" data-sort="75">
+                        <a href="/calendrier/?m=2026-05#event-75" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="4.8733" data-detachement="2026-07-07">
+          <td class="col-valeur" data-sort="CITY CARS CITY">
+            <a href="/societe/CITY" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/CITY.png" alt="Logo CITY CARS" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">CITY CARS</div>
+                <span class="societe-sym">CITY</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="19.76">
+            19,760          </td>
+                    <td class="font-mono text-right" data-sort="1.25">
+            1,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.25">
+            1,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.25">
+            1,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="4.8733">
+                        4,87%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-07">07/07/2026</td>
+          <td class="text-center" data-sort="22">
+                        <a href="/calendrier/?m=2026-07#event-22" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.8022" data-detachement="2026-06-15">
+          <td class="col-valeur" data-sort="BNA BNA">
+            <a href="/societe/BNA" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/BNA.png" alt="Logo BNA" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">BNA</div>
+                <span class="societe-sym">BNA</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="20.4">
+            20,400          </td>
+                    <td class="font-mono text-right" data-sort="0.9">
+            0,900 TND          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.15">
+            1,150 TND          </td>
+                    <td class="font-mono text-right" data-sort="5.8022">
+                        5,80%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-15">15/06/2026</td>
+          <td class="text-center" data-sort="58">
+                        <a href="/calendrier/?m=2026-06#event-58" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="4.2105" data-detachement="2026-07-13">
+          <td class="col-valeur" data-sort="ENNAKL AUTOMOBILES NAKL">
+            <a href="/societe/NAKL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/NAKL.png" alt="Logo ENNAKL AUTOMOBILES" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ENNAKL AUTOMOBILES</div>
+                <span class="societe-sym">NAKL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="17.4">
+            17,400          </td>
+                    <td class="font-mono text-right" data-sort="0.7">
+            0,700 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.88">
+            0,880 TND          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="4.2105">
+                        4,21%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-13">13/07/2026</td>
+          <td class="text-center" data-sort="20">
+                        <a href="/calendrier/?m=2026-07#event-20" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.3356" data-detachement="2026-06-10">
+          <td class="col-valeur" data-sort="SMART TUNISIE SMART">
+            <a href="/societe/SMART" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SMART.png" alt="Logo SMART TUNISIE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SMART TUNISIE</div>
+                <span class="societe-sym">SMART</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="31.6">
+            31,600          </td>
+                    <td class="font-mono text-right" data-sort="1.05">
+            1,050 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.9">
+            0,900 TND          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.3356">
+                        3,34%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-10">10/06/2026</td>
+          <td class="text-center" data-sort="60">
+                        <a href="/calendrier/?m=2026-06#event-60" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="6.9589" data-detachement="2026-04-28">
+          <td class="col-valeur" data-sort="SPDIT-SICAF SPDIT">
+            <a href="/societe/SPDIT" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm" aria-label="Logo SPDIT-SICAF">SP</span>              <div>
+                <div class="societe-nom">SPDIT-SICAF</div>
+                <span class="societe-sym">SPDIT</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="16">
+            16,000          </td>
+                    <td class="font-mono text-right" data-sort="0.85">
+            0,850 TND          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="6.9589">
+                        6,96%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-04-28">28/04/2026</td>
+          <td class="text-center" data-sort="201">
+                        <a href="/calendrier/?m=2026-04#event-201" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.0769" data-detachement="2026-06-02">
+          <td class="col-valeur" data-sort="UIB UIB">
+            <a href="/societe/UIB" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/UIB.png" alt="Logo UIB" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">UIB</div>
+                <span class="societe-sym">UIB</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="36.3">
+            36,300          </td>
+                    <td class="font-mono text-right" data-sort="0.85">
+            0,850 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.85">
+            0,850 TND          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.0769">
+                        3,08%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-02">02/06/2026</td>
+          <td class="text-center" data-sort="63">
+                        <a href="/calendrier/?m=2026-06#event-63" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.7516" data-detachement="2026-06-12">
+          <td class="col-valeur" data-sort="SFBT SFBT">
+            <a href="/societe/SFBT" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SFBT.png" alt="Logo SFBT" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SFBT</div>
+                <span class="societe-sym">SFBT</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="14.2">
+            14,200          </td>
+                    <td class="font-mono text-right" data-sort="0.74">
+            0,740 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.8">
+            0,800 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.88">
+            0,880 TND          </td>
+                    <td class="font-mono text-right" data-sort="5.7516">
+                        5,75%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-12">12/06/2026</td>
+          <td class="text-center" data-sort="59">
+                        <a href="/calendrier/?m=2026-06#event-59" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.5644" data-detachement="2026-08-24">
+          <td class="col-valeur" data-sort="EURO-CYCLES ECYCL">
+            <a href="/societe/ECYCL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/ECYCL.png" alt="Logo EURO-CYCLES" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">EURO-CYCLES</div>
+                <span class="societe-sym">ECYCL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="9.8">
+            9,800          </td>
+                    <td class="font-mono text-right" data-sort="0.3">
+            0,300 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.6">
+            0,600 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.7">
+            0,700 TND          </td>
+                    <td class="font-mono text-right" data-sort="5.5644">
+                        5,56%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-24">24/08/2026</td>
+          <td class="text-center" data-sort="7">
+                        <a href="/calendrier/?m=2026-08#event-7" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.3725" data-detachement="2026-06-18">
+          <td class="col-valeur" data-sort="POULINA GP HOLDING PGH">
+            <a href="/societe/PGH" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/PGH.png" alt="Logo POULINA GP HOLDING" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">POULINA GP HOLDING</div>
+                <span class="societe-sym">PGH</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="26.4">
+            26,400          </td>
+                    <td class="font-mono text-right" data-sort="0.36">
+            0,360 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.45">
+            0,450 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.67">
+            0,670 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.3725">
+                        2,37%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-18">18/06/2026</td>
+          <td class="text-center" data-sort="57">
+                        <a href="/calendrier/?m=2026-06#event-57" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="6.2625" data-detachement="2026-09-09">
+          <td class="col-valeur" data-sort="UNIMED UMED">
+            <a href="/societe/UMED" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/UMED.png" alt="Logo UNIMED" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">UNIMED</div>
+                <span class="societe-sym">UMED</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="8.6">
+            8,600          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.57">
+            0,570 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.625">
+            0,625 TND          </td>
+                    <td class="font-mono text-right" data-sort="6.2625">
+                        6,26%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-09-09">09/09/2026</td>
+          <td class="text-center" data-sort="3">
+                        <a href="/calendrier/?m=2026-09#event-3" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.3557" data-detachement="2026-09-09">
+          <td class="col-valeur" data-sort="SOTETEL SOTET">
+            <a href="/societe/SOTET" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SOTET.png" alt="Logo SOTETEL" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SOTETEL</div>
+                <span class="societe-sym">SOTET</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="24.5">
+            24,500          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.6">
+            0,600 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.3557">
+                        2,36%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-09-09">09/09/2026</td>
+          <td class="text-center" data-sort="4">
+                        <a href="/calendrier/?m=2026-09#event-4" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.7371" data-detachement="2026-07-08">
+          <td class="col-valeur" data-sort="SOTUMAG MGR">
+            <a href="/societe/MGR" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/MGR.png" alt="Logo SOTUMAG" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SOTUMAG</div>
+                <span class="societe-sym">MGR</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="21">
+            21,000          </td>
+                    <td class="font-mono text-right" data-sort="0.52">
+            0,520 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.48">
+            0,480 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.58">
+            0,580 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.7371">
+                        3,74%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-08">08/07/2026</td>
+          <td class="text-center" data-sort="21">
+                        <a href="/calendrier/?m=2026-07#event-21" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.75" data-detachement="2026-07-13">
+          <td class="col-valeur" data-sort="DELICE HOLDING DH">
+            <a href="/societe/DH" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/DH.png" alt="Logo DELICE HOLDING" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">DELICE HOLDING</div>
+                <span class="societe-sym">DH</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="20.24">
+            20,240          </td>
+                    <td class="font-mono text-right" data-sort="0.6">
+            0,600 TND          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.55">
+            0,550 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.75">
+                        2,75%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-13">13/07/2026</td>
+          <td class="text-center" data-sort="19">
+                        <a href="/calendrier/?m=2026-07#event-19" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="4.2438" data-detachement="2026-05-15">
+          <td class="col-valeur" data-sort="TUNIS RE TRE">
+            <a href="/societe/TRE" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/TRE.png" alt="Logo TUNIS RE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">TUNIS RE</div>
+                <span class="societe-sym">TRE</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="8.97">
+            8,970          </td>
+                    <td class="font-mono text-right" data-sort="0.45">
+            0,450 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.48">
+            0,480 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.55">
+            0,550 TND          </td>
+                    <td class="font-mono text-right" data-sort="4.2438">
+                        4,24%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-15">15/05/2026</td>
+          <td class="text-center" data-sort="70">
+                        <a href="/calendrier/?m=2026-05#event-70" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.3534540576794" data-detachement="2026-06-19">
+          <td class="col-valeur" data-sort="ATL (LEASING) ATL">
+            <a href="/societe/ATL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#b1b5ba"><img src="/assets/img/company-logos/ATL.png" alt="Logo ATL (LEASING)" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ATL (LEASING)</div>
+                <span class="societe-sym">ATL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="14.91">
+            14,910          </td>
+                    <td class="font-mono text-right" data-sort="0.3">
+            0,300 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.35">
+            0,350 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.3534540576794">
+                        3,35%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-19">19/06/2026</td>
+          <td class="text-center" data-sort="2862">
+                        <a href="/calendrier/?m=2026-05#event-2862" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.125" data-detachement="2026-07-22">
+          <td class="col-valeur" data-sort="TPR TPR">
+            <a href="/societe/TPR" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#1c3762"><img src="/assets/img/company-logos/TPR.png" alt="Logo TPR" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">TPR</div>
+                <span class="societe-sym">TPR</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="15.3">
+            15,300          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.45">
+            0,450 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.125">
+                        3,13%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-22">22/07/2026</td>
+          <td class="text-center" data-sort="17">
+                        <a href="/calendrier/?m=2026-07#event-17" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.5487" data-detachement="2026-05-26">
+          <td class="col-valeur" data-sort="HANNIBAL LEASE HL">
+            <a href="/societe/HL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#8d1713"><img src="/assets/img/company-logos/HL.png" alt="Logo HANNIBAL LEASE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">HANNIBAL LEASE</div>
+                <span class="societe-sym">HL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="9.9">
+            9,900          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.45">
+            0,450 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.45">
+            0,450 TND          </td>
+                    <td class="font-mono text-right" data-sort="5.5487">
+                        5,55%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-26">26/05/2026</td>
+          <td class="text-center" data-sort="66">
+                        <a href="/calendrier/?m=2026-05#event-66" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.9383" data-detachement="2026-06-08">
+          <td class="col-valeur" data-sort="MAGHREBIA VIE AMV">
+            <a href="/societe/AMV" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/AMV.png" alt="Logo MAGHREBIA VIE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">MAGHREBIA VIE</div>
+                <span class="societe-sym">AMV</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="12.5">
+            12,500          </td>
+                    <td class="font-mono text-right" data-sort="0.32">
+            0,320 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.36">
+            0,360 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.421">
+            0,421 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.9383">
+                        3,94%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-08">08/06/2026</td>
+          <td class="text-center" data-sort="62">
+                        <a href="/calendrier/?m=2026-06#event-62" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.0651" data-detachement="2026-07-22">
+          <td class="col-valeur" data-sort="ARTES ARTES">
+            <a href="/societe/ARTES" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#12478b"><img src="/assets/img/company-logos/ARTES.png" alt="Logo ARTES" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ARTES</div>
+                <span class="societe-sym">ARTES</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="9.88">
+            9,880          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.8">
+            0,800 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.0651">
+                        3,07%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-22">22/07/2026</td>
+          <td class="text-center" data-sort="16">
+                        <a href="/calendrier/?m=2026-07#event-16" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.4242" data-detachement="2026-07-24">
+          <td class="col-valeur" data-sort="LAND OR LNDOR">
+            <a href="/societe/LNDOR" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/LNDOR.png" alt="Logo LAND OR" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">LAND OR</div>
+                <span class="societe-sym">LNDOR</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="14.8">
+            14,800          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.4242">
+                        2,42%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-24">24/07/2026</td>
+          <td class="text-center" data-sort="15">
+                        <a href="/calendrier/?m=2026-07#event-15" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.7972" data-detachement="2026-06-23">
+          <td class="col-valeur" data-sort="SAH (LILAS) SAH">
+            <a href="/societe/SAH" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SAH.png" alt="Logo SAH (LILAS)" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SAH (LILAS)</div>
+                <span class="societe-sym">SAH</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="13.4">
+            13,400          </td>
+                    <td class="font-mono text-right" data-sort="0.35">
+            0,350 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.7972">
+                        2,80%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-23">23/06/2026</td>
+          <td class="text-center" data-sort="55">
+                        <a href="/calendrier/?m=2026-06#event-55" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="4.8815" data-detachement="2026-05-11">
+          <td class="col-valeur" data-sort="BANQUE DE TUNISIE (BT) BT">
+            <a href="/societe/BT" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/BT.png" alt="Logo BANQUE DE TUNISIE (BT)" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">BANQUE DE TUNISIE (BT)</div>
+                <span class="societe-sym">BT</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="9.25">
+            9,250          </td>
+                    <td class="font-mono text-right" data-sort="0.29">
+            0,290 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.35">
+            0,350 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.35">
+            0,350 TND          </td>
+                    <td class="font-mono text-right" data-sort="4.8815">
+                        4,88%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-11">11/05/2026</td>
+          <td class="text-center" data-sort="74">
+                        <a href="/calendrier/?m=2026-05#event-74" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.6738" data-detachement="2026-08-12">
+          <td class="col-valeur" data-sort="TELNET HOLDING TLNET">
+            <a href="/societe/TLNET" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/TLNET.png" alt="Logo TELNET HOLDING" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">TELNET HOLDING</div>
+                <span class="societe-sym">TLNET</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="12.37">
+            12,370          </td>
+                    <td class="font-mono text-right" data-sort="0.25">
+            0,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.35">
+            0,350 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.35">
+            0,350 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.6738">
+                        2,67%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-12">12/08/2026</td>
+          <td class="text-center" data-sort="11">
+                        <a href="/calendrier/?m=2026-08#event-11" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.5287" data-detachement="2026-06-23">
+          <td class="col-valeur" data-sort="ONE TECH HOLDING OTH">
+            <a href="/societe/OTH" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/OTH.png" alt="Logo ONE TECH HOLDING" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ONE TECH HOLDING</div>
+                <span class="societe-sym">OTH</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="11.19">
+            11,190          </td>
+                    <td class="font-mono text-right" data-sort="0.25">
+            0,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.26">
+            0,260 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.33">
+            0,330 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.5287">
+                        2,53%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-23">23/06/2026</td>
+          <td class="text-center" data-sort="54">
+                        <a href="/calendrier/?m=2026-06#event-54" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="4.8913" data-detachement="2026-08-27">
+          <td class="col-valeur" data-sort="MEUBLES INT (SAM) SAM">
+            <a href="/societe/SAM" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SAM.png" alt="Logo MEUBLES INT (SAM)" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">MEUBLES INT (SAM)</div>
+                <span class="societe-sym">SAM</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="6.05">
+            6,050          </td>
+                    <td class="font-mono text-right" data-sort="0.5">
+            0,500 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.45">
+            0,450 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.315">
+            0,315 TND          </td>
+                    <td class="font-mono text-right" data-sort="4.8913">
+                        4,89%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-27">27/08/2026</td>
+          <td class="text-center" data-sort="5">
+                        <a href="/calendrier/?m=2026-08#event-5" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="0.8446" data-detachement="2026-07-15">
+          <td class="col-valeur" data-sort="SOTUVER SOTUV">
+            <a href="/societe/SOTUV" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SOTUV.png" alt="Logo SOTUVER" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SOTUVER</div>
+                <span class="societe-sym">SOTUV</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="26.4">
+            26,400          </td>
+                    <td class="font-mono text-right" data-sort="0.55">
+            0,550 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.25">
+            0,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.25">
+            0,250 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.8446">
+                        0,84%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-15">15/07/2026</td>
+          <td class="text-center" data-sort="18">
+                        <a href="/calendrier/?m=2026-07#event-18" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.262" data-detachement="2026-07-07">
+          <td class="col-valeur" data-sort="MPBS MPBS">
+            <a href="/societe/MPBS" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/MPBS.png" alt="Logo MPBS" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">MPBS</div>
+                <span class="societe-sym">MPBS</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="10.5">
+            10,500          </td>
+                    <td class="font-mono text-right" data-sort="0.2">
+            0,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.37">
+            0,370 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.24">
+            0,240 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.262">
+                        2,26%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-07">07/07/2026</td>
+          <td class="text-center" data-sort="23">
+                        <a href="/calendrier/?m=2026-07#event-23" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="1.5936" data-detachement="2026-08-14">
+          <td class="col-valeur" data-sort="MONOPRIX MNP">
+            <a href="/societe/MNP" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/MNP.png" alt="Logo MONOPRIX" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">MONOPRIX</div>
+                <span class="societe-sym">MNP</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="11.8">
+            11,800          </td>
+                    <td class="font-mono text-right" data-sort="0.1">
+            0,100 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.15">
+            0,150 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.2">
+            0,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.5936">
+                        1,59%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-14">14/08/2026</td>
+          <td class="text-center" data-sort="10">
+                        <a href="/calendrier/?m=2026-08#event-10" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.3167" data-detachement="2026-05-29">
+          <td class="col-valeur" data-sort="STB BANK STB">
+            <a href="/societe/STB" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/STB.png" alt="Logo STB BANK" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">STB BANK</div>
+                <span class="societe-sym">STB</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="5.3">
+            5,300          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.2">
+            0,200 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.3167">
+                        3,32%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-29">29/05/2026</td>
+          <td class="text-center" data-sort="65">
+                        <a href="/calendrier/?m=2026-05#event-65" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.0505" data-detachement="2026-06-26">
+          <td class="col-valeur" data-sort="BEST LEASE BL">
+            <a href="/societe/BL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/BL.png" alt="Logo BEST LEASE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">BEST LEASE</div>
+                <span class="societe-sym">BL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="2.35">
+            2,350          </td>
+                    <td class="font-mono text-right" data-sort="0.14">
+            0,140 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.15">
+            0,150 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.15">
+            0,150 TND          </td>
+                    <td class="font-mono text-right" data-sort="5.0505">
+                        5,05%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-06-26">26/06/2026</td>
+          <td class="text-center" data-sort="53">
+                        <a href="/calendrier/?m=2026-06#event-53" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.2727" data-detachement="2026-05-21">
+          <td class="col-valeur" data-sort="BH LEASING BHL">
+            <a href="/societe/BHL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/BHL.png" alt="Logo BH LEASING" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">BH LEASING</div>
+                <span class="societe-sym">BHL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="4.65">
+            4,650          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.1">
+            0,100 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.2727">
+                        2,27%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-05-21">21/05/2026</td>
+          <td class="text-center" data-sort="68">
+                        <a href="/calendrier/?m=2026-05#event-68" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="2.584" data-detachement="2026-08-14">
+          <td class="col-valeur" data-sort="ESSOUKNA SOKNA">
+            <a href="/societe/SOKNA" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SOKNA.png" alt="Logo ESSOUKNA" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">ESSOUKNA</div>
+                <span class="societe-sym">SOKNA</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="5">
+            5,000          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.1">
+            0,100 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.584">
+                        2,58%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-14">14/08/2026</td>
+          <td class="text-center" data-sort="9">
+                        <a href="/calendrier/?m=2026-08#event-9" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="1.5873" data-detachement="2026-09-23">
+          <td class="col-valeur" data-sort="SIAME SIAME">
+            <a href="/societe/SIAME" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SIAME.png" alt="Logo SIAME" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SIAME</div>
+                <span class="societe-sym">SIAME</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="3.46">
+            3,460          </td>
+                    <td class="font-mono text-right" data-sort="0.12">
+            0,120 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.18">
+            0,180 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.07">
+            0,070 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.5873">
+                        1,59%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-09-23">23/09/2026</td>
+          <td class="text-center" data-sort="2">
+                        <a href="/calendrier/?m=2026-09#event-2" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.0952" data-detachement="2026-08-10">
+          <td class="col-valeur" data-sort="CARTHAGE CEMENT CC">
+            <a href="/societe/CC" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm company-logo--plein" style="--fond:#017f7b"><img src="/assets/img/company-logos/CC.png" alt="Logo CARTHAGE CEMENT" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">CARTHAGE CEMENT</div>
+                <span class="societe-sym">CC</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="1.74">
+            1,740          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.065">
+            0,065 TND          </td>
+                    <td class="font-mono text-right" data-sort="3.0952">
+                        3,10%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-08-10">10/08/2026</td>
+          <td class="text-center" data-sort="13">
+                        <a href="/calendrier/?m=2026-08#event-13" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="1.6447" data-detachement="2026-09-24">
+          <td class="col-valeur" data-sort="NEW BODY LINE NBL">
+            <a href="/societe/NBL" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/NBL.png" alt="Logo NEW BODY LINE" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">NEW BODY LINE</div>
+                <span class="societe-sym">NBL</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="2.34">
+            2,340          </td>
+                    <td class="font-mono text-right" data-sort="0.3">
+            0,300 TND          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.05">
+            0,050 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.6447">
+                        1,64%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-09-24">24/09/2026</td>
+          <td class="text-center" data-sort="1">
+                        <a href="/calendrier/?m=2026-09#event-1" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="1.0309" data-detachement="2026-07-06">
+          <td class="col-valeur" data-sort="SITS SITS">
+            <a href="/societe/SITS" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/SITS.png" alt="Logo SITS" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SITS</div>
+                <span class="societe-sym">SITS</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="3.44">
+            3,440          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.05">
+            0,050 TND          </td>
+                    <td class="font-mono text-right" data-sort="1.0309">
+                        1,03%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="2026-07-06">06/07/2026</td>
+          <td class="text-center" data-sort="24">
+                        <a href="/calendrier/?m=2026-07#event-24" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="3.9024" data-detachement="2025-05-12">
+          <td class="col-valeur" data-sort="BH BANK BH">
+            <a href="/societe/BH" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/BH.png" alt="Logo BH BANK" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">BH BANK</div>
+                <span class="societe-sym">BH</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="11.9">
+            11,900          </td>
+                    <td class="font-mono text-right" data-sort="1.1">
+            1,100 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.4">
+            0,400 TND          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="3.9024">
+                        3,90%          </td>
+          <td class="hidden md:table-cell text-center font-mono date-passee" data-sort="2025-05-12">12/05/2025</td>
+          <td class="text-center" data-sort="268">
+                        <a href="/calendrier/?m=2025-05#event-268" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="1.8265" data-detachement="2025-09-16">
+          <td class="col-valeur" data-sort="OFFICEPLAST PLAST">
+            <a href="/societe/PLAST" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/PLAST.png" alt="Logo OFFICEPLAST" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">OFFICEPLAST</div>
+                <span class="societe-sym">PLAST</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="1.17">
+            1,170          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="0.04">
+            0,040 TND          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="1.8265">
+                        1,83%          </td>
+          <td class="hidden md:table-cell text-center font-mono date-passee" data-sort="2025-09-16">16/09/2025</td>
+          <td class="text-center" data-sort="204">
+                        <a href="/calendrier/?m=2025-09#event-204" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="5.9041" data-detachement="2025-01-03">
+          <td class="col-valeur" data-sort="SOTIPAPIER STPAP">
+            <a href="/societe/STPAP" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/STPAP.png" alt="Logo SOTIPAPIER" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">SOTIPAPIER</div>
+                <span class="societe-sym">STPAP</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="2.56">
+            2,560          </td>
+                    <td class="font-mono text-right" data-sort="0.47">
+            0,470 TND          </td>
+                    <td class="font-mono text-right" data-sort="0.32">
+            0,320 TND          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="5.9041">
+                        5,90%          </td>
+          <td class="hidden md:table-cell text-center font-mono date-passee" data-sort="2025-01-03">03/01/2025</td>
+          <td class="text-center" data-sort="275">
+                        <a href="/calendrier/?m=2025-01#event-275" class="btn btn-outline btn-sm">Voir</a>
+                      </td>
+        </tr>
+                        <tr data-yield="9.71" data-detachement="">
+          <td class="col-valeur" data-sort="STA (CHERY) STA">
+            <a href="/societe/STA" class="societe-link societe-link-logo">
+              <span class="company-logo company-logo-sm"><img src="/assets/img/company-logos/STA.png" alt="Logo STA (CHERY)" loading="lazy" decoding="async"></span>              <div>
+                <div class="societe-nom">STA (CHERY)</div>
+                <span class="societe-sym">STA</span>
+              </div>
+            </a>
+          </td>
+          <td class="font-mono text-right" data-sort="116">
+            116,000          </td>
+                    <td class="font-mono text-right" data-sort="1">
+            1,000 TND          </td>
+                    <td class="font-mono text-right" data-sort="2.04">
+            2,040 TND          </td>
+                    <td class="font-mono text-right" data-sort="">
+            -          </td>
+                    <td class="font-mono text-right" data-sort="9.71">
+                        9,71%          </td>
+          <td class="hidden md:table-cell text-center font-mono " data-sort="">-</td>
+          <td class="text-center" data-sort="">
+                        <span class="text-gray-600 text-xs">-</span>
+                      </td>
+        </tr>
+                      </tbody>
+    </table>
+  </div>
+  </div>
+
+<script>
+(function () {
+  const table = document.getElementById('dividendes-table');
+  if (!table) return;
+  let state = { index: -1, asc: true };
+  const readValue = (td, type) => {
+    const raw = (td?.dataset.sort ?? td?.textContent ?? '').toString().trim();
+    if (type === 'number') {
+      const num = parseFloat(raw.replace(/\s/g, '').replace(',', '.').replace(/[^\d.-]/g, ''));
+      return Number.isFinite(num) ? num : -Infinity;
+    }
+    if (type === 'date') {
+      const time = raw ? Date.parse(raw) : 0;
+      return Number.isFinite(time) ? time : 0;
+    }
+    return raw.toLowerCase();
+  };
+  table.querySelectorAll('th.sortable').forEach((th, index) => {
+    th.addEventListener('click', () => {
+      const asc = state.index === index ? !state.asc : true;
+      state = { index, asc };
+      table.querySelectorAll('th.sortable').forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+      th.classList.add(asc ? 'sort-asc' : 'sort-desc');
+      const type = th.dataset.sortType || 'text';
+      const tbody = table.tBodies[0];
+      const rows = Array.from(tbody.querySelectorAll('tr')).filter(row => row.children.length > 1);
+      rows.sort((a, b) => {
+        const av = readValue(a.children[index], type);
+        const bv = readValue(b.children[index], type);
+        if (type === 'text') return asc ? String(av).localeCompare(String(bv), 'fr') : String(bv).localeCompare(String(av), 'fr');
+        return asc ? av - bv : bv - av;
+      });
+      rows.forEach(row => tbody.appendChild(row));
+    });
+  });
+})();
+
+(function () {
+  const group = document.getElementById('dividende-preset-group');
+  const table = document.getElementById('dividendes-table');
+  if (!group || !table) return;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  group.querySelectorAll('[data-div-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = btn.dataset.divPreset || 'all';
+      group.querySelectorAll('[data-div-preset]').forEach(b => b.classList.toggle('active-filter', b === btn));
+      table.querySelectorAll('tbody tr[data-yield]').forEach(row => {
+        const yieldValue = Number(row.dataset.yield || 0);
+        const dateValue = row.dataset.detachement ? new Date(row.dataset.detachement) : null;
+        let visible = true;
+        if (preset === 'yield5') visible = Number.isFinite(yieldValue) && yieldValue >= 5;
+        if (preset === 'upcoming') visible = dateValue instanceof Date && !Number.isNaN(dateValue.getTime()) && dateValue >= today;
+        row.hidden = !visible;
+      });
+    });
+  });
+})();
+
+(function () {
+  const input = document.getElementById('dividende-search');
+  const hiddenSym = document.getElementById('dividende-sym');
+  const box = document.getElementById('dividende-results');
+  if (!input || !hiddenSym || !box) return;
+  let timer = null;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const render = items => {
+    if (!items.length) {
+      box.innerHTML = '<div class="px-4 py-3 text-sm text-gray-500">Aucun résultat</div>';
+      box.classList.remove('hidden');
+      return;
+    }
+    box.innerHTML = items.map(s => `
+      <button type="button" class="w-full text-left flex items-center justify-between gap-3 px-4 py-2 hover:bg-moyen transition"
+              data-symbol="${esc(s.symbole)}" data-label="${esc(s.nom)} - ${esc(s.symbole)}">
+        <span class="min-w-0">
+          <span class="block text-sm text-gray-200 truncate">${esc(s.nom)}</span>
+          <span class="block text-xs text-gray-500 font-mono">${esc(s.symbole)} · ${esc(s.marche || '')}</span>
+        </span>
+      </button>
+    `).join('');
+    box.querySelectorAll('button[data-symbol]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        hiddenSym.value = btn.dataset.symbol || '';
+        input.value = btn.dataset.label || '';
+        box.classList.add('hidden');
+      });
+    });
+    box.classList.remove('hidden');
+  };
+  const load = () => {
+    const q = input.value.trim();
+    hiddenSym.value = '';
+    clearTimeout(timer);
+    if (q.length < 1) { box.classList.add('hidden'); return; }
+    timer = setTimeout(async () => {
+      try {
+        const res = await fetch('/api/societe.php?q=' + encodeURIComponent(q) + '&limit=12');
+        const data = await res.json();
+        render(data.success ? (data.data || []) : []);
+      } catch {
+        box.classList.add('hidden');
+      }
+    }, 180);
+  };
+  input.addEventListener('input', load);
+  input.addEventListener('focus', () => { if (input.value.trim()) load(); });
+  document.addEventListener('click', e => {
+    if (!input.contains(e.target) && !box.contains(e.target)) box.classList.add('hidden');
+  });
+})();
+</script>
+
+</main><!-- /main -->
+
+<!-- ─── PIED DE PAGE ────────────────────────────────────────────── -->
+<footer class="bx-footer">
+  <div class="bx-wrap">
+    <div class="bx-footer-grid">
+      <div class="bx-footer-about">
+        <img src="/assets/img/logo.png" alt="bourso.tn" width="154" height="28" class="bx-footer-logo">
+        <p>Plateforme d'information financière dédiée à la Bourse des Valeurs Mobilières de Tunis (BVMT). Cours en différé de 15 minutes.</p>
+        <div class="bx-footer-social">
+          <a href="https://www.facebook.com/bourso.tn" target="_blank" rel="noopener noreferrer" aria-label="Facebook bourso.tn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://www.linkedin.com/company/boursotn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn bourso.tn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://www.instagram.com/bourso.tn" target="_blank" rel="noopener noreferrer" aria-label="Instagram bourso.tn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.6a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg></a>
+          <a href="https://twitter.com/boursotn" target="_blank" rel="noopener noreferrer" aria-label="X bourso.tn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.733-8.835L1.254 2.25H8.08l4.259 5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Marchés</h4>
+        <ul>
+          <li><a href="/marches/tous">Toutes les actions</a></li>
+          <li><a href="/marches/continu">Marché continu</a></li>
+          <li><a href="/marches/fixing">Marché au fixing</a></li>
+          <li><a href="/indices">Indices</a></li>
+          <li><a href="/screener">Screener</a></li>          <li><a href="/calendrier">Calendrier financier</a></li>        </ul>
+      </div>
+      <div>
+        <h4>Outils</h4>
+        <ul>
+          <li><a href="/simulateur">Simulateur CEA</a></li>
+          <li><a href="/cea">Comprendre le CEA</a></li>
+          <li><a href="/apprendre">Premiers pas</a></li>
+          <li><a href="/glossaire">Glossaire financier</a></li>
+          <li><a href="/aide">Aide</a></li>
+                    <li><a href="/connexion">Mon compte</a></li>
+                  </ul>
+      </div>
+      <div>
+        <h4>Liens utiles</h4>
+        <ul>
+          <li><a href="https://tunis-stockexchange.com" target="_blank" rel="noopener noreferrer">BVMT ↗</a></li>
+          <li><a href="https://www.cmf.tn" target="_blank" rel="noopener noreferrer">CMF ↗</a></li>
+          <li><a href="http://cea.com.tn" target="_blank" rel="noopener noreferrer">CEA.com.tn ↗</a></li>
+        </ul>
+        <h4 class="bx-footer-h4-gap">Légal</h4>
+        <ul>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
+          <li><a href="/confidentialite">Confidentialité</a></li>
+          <li><a href="/cgu">CGU</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="bx-footer-tools">
+        <h4>Application</h4>
+        <p>Installez bourso.tn sur votre téléphone ou votre ordinateur : accès direct, plein écran.</p>
+        <button type="button" class="bx-btn bx-btn--primary" data-pwa-install-always>Installer l'application</button>
+        <p class="bx-footer-installed" data-pwa-installed-note hidden>Application installée sur cet appareil.</p>
+        <a href="/installer" class="bx-footer-guide">Guide d'installation pas à pas</a>
+      </div>
+    </div>
+    <div class="bx-footer-disclaimer">
+      <b>Avertissement :</b> Les informations fournies sur bourso.tn ont un caractère informatif uniquement et ne constituent pas des conseils en investissement. Investir en bourse comporte des risques de perte en capital.      bourso.tn n'est ni un intermédiaire en bourse ni un conseiller en investissement : avant toute décision, consultez un intermédiaire en bourse agréé par le CMF.
+    </div>
+    <div class="bx-footer-bottom">
+      <span>© 2026 bourso.tn - Tous droits réservés</span>
+      <span id="derniere-maj-footer" class="bx-mono">Séance en cours · cours mis à jour à 13:57:04</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS GLOBAUX ──────────────────────────────────────────── -->
+<script>
+window.BOURSO_LIVE_CONFIG = window.MYCEA_LIVE_CONFIG = {"sessionMs":20000,"closingMs":300000,"delayMinutes":15,"rowHighlightMs":4000,"cellHighlightMs":7000,"deltaDisplayMs":2500,"tickerScrollSecondsPerAction":3,"tickerScrollMinDurationSec":35,"seanceEnCours":"2026-11-27","finSeance":"14:15"};
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
+<script src="/assets/js/ticker.js?v=1791388423" defer></script>
+<script src="/assets/js/cours-live.js?v=1791539338" defer></script>
+<script src="/assets/js/global-search.js?v=1795771166" defer></script>
+<script src="/assets/js/maj-auto.js?v=1791388423" data-version="3584ddc-20261127101928" defer></script>
+<script src="/assets/js/bx.js?v=1792618118" defer></script>
+<script src="/assets/js/notifications.js?v=1791388423" defer></script>
+<script src="/assets/js/suivi.js?v=1791755562" defer></script>
+
+<nav class="bx-bnav" aria-label="Navigation principale">
+    <a href="/marches/tous" class="bx-bnav-lien">
+    <span class="bx-bnav-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span>
+    <span class="bx-bnav-lib">Marchés</span>
+  </a>
+    <a href="/actualites" class="bx-bnav-lien">
+    <span class="bx-bnav-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span>
+    <span class="bx-bnav-lib">Actualités</span>
+  </a>
+    <a href="/mon-espace/portefeuille" class="bx-bnav-lien">
+    <span class="bx-bnav-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13"/><path d="M8 7V4h8v3M3 13h18"/></svg></span>
+    <span class="bx-bnav-lib">Portefeuilles</span>
+  </a>
+    <a href="/mon-espace/alertes" class="bx-bnav-lien">
+    <span class="bx-bnav-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg><span class="bx-bnav-badge" data-bnav-alertes hidden></span></span>
+    <span class="bx-bnav-lib">Alertes</span>
+  </a>
+    <a href="/mon-espace" class="bx-bnav-lien">
+    <span class="bx-bnav-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span>
+    <span class="bx-bnav-lib">Mon espace</span>
+  </a>
+  </nav>
+<button type="button" class="bx-retour" data-bx-retour hidden aria-label="Page précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<script>
+// Bouton « Précédent » (téléphone) : seulement quand on vient d'une autre page du site
+(function () {
+  var b = document.querySelector('[data-bx-retour]');
+  if (!b) return;
+  var interne = false;
+  try { interne = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  if (!interne || history.length < 2) return;
+  b.hidden = false;
+  b.addEventListener('click', function () { history.back(); });
+})();
+</script>
+
+<!-- Toast container -->
+<div id="toast-container" class="toast-container"></div>
+
+</body>
+</html>

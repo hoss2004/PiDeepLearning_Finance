@@ -1,0 +1,4 @@
+TITLE: BVMT Règles de Négociation - Article 45: Titres Hors-Cote et Ordres Fractionnés
+CATEGORY: Market Microstructure
+
+Sur le marché des actions de la Bourse de Tunis, les ordres doivent porter sur des quotités standard. Les ordres portant sur des volumes marginaux (odd-lots ou rompus) ne bénéficient pas de la même liquidité immédiate et s'exécutent sur un carnet séparé avec une décote potentielle sur le bid-ask spread. Les investisseurs institutionnels doivent privilégier des ordres à cours limité pour éviter le slippage.
