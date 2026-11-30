@@ -2,12 +2,13 @@
 risk_engine.py — Anchored Multimodal Risk Prediction Engine
 ============================================================
 Integrates:
-  1. Ephemeral Ridge (Vol) + Gradient Boosting / Logistic (DD) anchors fit strictly
+  1. Ephemeral Ridge (Vol) + HistGradientBoosting (DD) anchors fit strictly
      on the historical TRAIN split and cached under artifacts/anchor_models.joblib.
   2. Frozen ResNet-18 Candlestick Encoder (models/resnet18_candlestick_8class.pth)
-     extracting spatial visual embeddings from the 128×128×3 chart tensor.
+     extracting spatial visual tokens (1, 16, 512) from the 128×128×3 chart tensor.
   3. Pre-trained Stage-5 Anchored Cross-Attention checkpoint
-     (results/nb05_out/anchored_cross_attn_final.pt).
+     (results/nb05_out/anchored_cross_attn_final.pt) executing a genuine forward
+     pass to compute residual cross-modal adjustments (anchor_vs_residual_delta).
 
 Exposes `predict_risk(ticker, date=None) -> dict` conforming to the strict
 quantitative risk contract:
@@ -17,7 +18,7 @@ quantitative risk contract:
   - risk_tier ("LOW" / "MODERATE" / "ELEVATED")
   - market_regime ("NORMAL" / "ELEVATED_VOLATILITY" / "STRESS")
   - liquidity_tier ("HIGH" / "MEDIUM" / "LOW")
-  - anchor_vs_residual_delta
+  - anchor_vs_residual_delta (unrounded exact float)
   - strict academic risk disclaimer (ZERO BUY/HOLD/SELL advice or price targets)
 """
 
@@ -31,13 +32,17 @@ import warnings
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, Tuple
 
 warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+import torch
+import torch.nn as nn
+
 MODEL_DIR     = ROOT / "models"
 RESULTS_NB05  = ROOT / "results" / "nb05_out"
 ARTIFACTS_DIR = ROOT / "artifacts"
@@ -62,61 +67,142 @@ REGIME_COLS = [
 ]
 LIQ_COL = "trade_freq_20d_std"
 
+TOKEN_GROUPS = {
+    "Volatility_HAR": [
+        "ln_rv_c2c_1d_std", "ln_rv_c2c_5d_std", "ln_rv_c2c_22d_std",
+        "ln_rv_yz_5d_std", "ln_rv_yz_22d_std", "atr_20_pct_std"
+    ],
+    "Liquidity_Volume": [
+        "trade_freq_20d_std", "zero_vol_streak_std", "ln_amihud_20d_std", "log_dollar_vol_20d_std"
+    ],
+    "Drawdown_Risk": [
+        "dd_20d_std", "dd_60d_std"
+    ],
+    "Returns_Momentum": [
+        "ret_5d_std", "ret_20d_std", "ret_60d_std", "rel_ret_20d_std"
+    ],
+    "Market_Macro": [
+        "tun_ln_vol_20d_std", "tun_vol_pct_exp_std", "tun_dd_60d_std"
+    ]
+}
 
-def _get_torch_device():
-    try:
-        import torch
-        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    except ImportError:
-        return "cpu"
 
+# ── Stage 5 PyTorch Neural Architecture ──────────────────────────────────────
+
+class TabularTokenizer(nn.Module):
+    def __init__(self, token_groups=TOKEN_GROUPS, tab_cols=TAB_COLS, d_model=64):
+        super().__init__()
+        self.group_names = list(token_groups.keys())
+        self.group_projs = nn.ModuleList()
+        col_to_idx = {c: i for i, c in enumerate(tab_cols)}
+        self.group_indices = []
+        for g_name, cols in token_groups.items():
+            idxs = [col_to_idx[c] for c in cols if c in col_to_idx]
+            self.group_indices.append(idxs)
+            self.group_projs.append(nn.Sequential(
+                nn.Linear(len(idxs), d_model),
+                nn.LayerNorm(d_model),
+                nn.GELU(),
+                nn.Dropout(0.3)
+            ))
+
+    def forward(self, tab):
+        tokens = []
+        for proj, idxs in zip(self.group_projs, self.group_indices):
+            sub_x = tab[:, idxs]
+            tokens.append(proj(sub_x).unsqueeze(1))
+        return torch.cat(tokens, dim=1)
+
+
+class ZeroInitResidualHead(nn.Module):
+    def __init__(self, d_in=64):
+        super().__init__()
+        self.vol_delta = nn.Linear(d_in, 1)
+        self.dd_delta = nn.Linear(d_in, 1)
+        nn.init.zeros_(self.vol_delta.weight)
+        nn.init.zeros_(self.vol_delta.bias)
+        nn.init.zeros_(self.dd_delta.weight)
+        nn.init.zeros_(self.dd_delta.bias)
+
+    def forward(self, h, anchor_vol, anchor_dd_logit):
+        delta_v = self.vol_delta(h).squeeze(-1)
+        delta_d = self.dd_delta(h).squeeze(-1)
+        pred_vol = anchor_vol + delta_v
+        pred_dd = anchor_dd_logit + delta_d
+        return pred_vol, pred_dd, delta_v, delta_d
+
+
+class AnchoredCrossAttn(nn.Module):
+    def __init__(self, vis_dim=512, d_model=64, n_heads=4):
+        super().__init__()
+        self.tokenizer = TabularTokenizer(d_model=d_model)
+        self.regime_proj = nn.Sequential(nn.Linear(len(REGIME_COLS), d_model), nn.LayerNorm(d_model), nn.GELU())
+        self.vis_proj = nn.Sequential(nn.Linear(vis_dim, d_model), nn.LayerNorm(d_model))
+        self.mha = nn.MultiheadAttention(embed_dim=d_model, num_heads=n_heads, dropout=0.3, batch_first=True)
+        self.norm1 = nn.LayerNorm(d_model)
+        self.norm2 = nn.LayerNorm(d_model)
+        self.ffn = nn.Sequential(
+            nn.Linear(d_model, d_model * 2),
+            nn.GELU(),
+            nn.Dropout(0.3),
+            nn.Linear(d_model * 2, d_model)
+        )
+        self.head = ZeroInitResidualHead(d_model)
+
+    def forward(self, vis_tok, tab, r_t, anchor_vol, anchor_dd):
+        # Q: Tabular + Regime tokens -> (B, M + 1, d)
+        q_tab = self.tokenizer(tab)
+        q_reg = self.regime_proj(r_t).unsqueeze(1)
+        Q = torch.cat([q_tab, q_reg], dim=1)
+
+        # K, V: Projected Visual spatial patches -> (B, 16, d)
+        KV = self.vis_proj(vis_tok)
+
+        attn_out, attn_weights = self.mha(query=Q, key=KV, value=KV)
+        h = self.norm1(Q + attn_out)
+        h = self.norm2(h + self.ffn(h))
+
+        h_pool = h.mean(dim=1)
+        pred_v, pred_d, dv, dd = self.head(h_pool, anchor_vol, anchor_dd)
+        return pred_v, pred_d, attn_weights.mean(dim=1), dv
+
+
+# ── Vision Helper ────────────────────────────────────────────────────────────
 
 def _load_resnet_encoder(device):
-    """Load frozen ResNet-18 without classification head for visual token extraction."""
-    try:
-        import torch
-        import torchvision.models as tvm
-        model = tvm.resnet18(weights=None)
-        model.fc = torch.nn.Identity()
-        if RESNET_PATH.exists():
-            state = torch.load(RESNET_PATH, map_location="cpu", weights_only=True)
-            filtered = {k: v for k, v in state.items() if not k.startswith("fc.")}
-            model.load_state_dict(filtered, strict=False)
-            print(f"[risk_engine] ResNet-18 visual encoder loaded from {RESNET_PATH.name}")
-        else:
-            print(f"[risk_engine] Warning: {RESNET_PATH} not found; using random weights.")
-        model = model.to(device).eval()
-        for p in model.parameters():
-            p.requires_grad_(False)
-        return model
-    except Exception as exc:
-        print(f"[risk_engine] ResNet loading exception: {exc}")
-        return None
+    import torchvision.models as tvm
+    model = tvm.resnet18(weights=None)
+    model.fc = nn.Identity()
+    if RESNET_PATH.exists():
+        state = torch.load(RESNET_PATH, map_location="cpu", weights_only=True)
+        filtered = {k: v for k, v in state.items() if not k.startswith("fc.")}
+        model.load_state_dict(filtered, strict=False)
+        print(f"[risk_engine] ResNet-18 visual encoder loaded from {RESNET_PATH.name}")
+    else:
+        print(f"[risk_engine] Warning: {RESNET_PATH} not found; using random weights.")
+    model = model.to(device).eval()
+    for p in model.parameters():
+        p.requires_grad_(False)
+    return model
 
 
-def _extract_visual_embedding(chart_128: np.ndarray, resnet, device) -> np.ndarray:
-    """Takes (128, 128, 3) uint8 image, normalizes and returns 512-d pooled feature vector."""
-    if resnet is None:
-        return np.zeros(512, dtype=np.float32)
-    try:
-        import torch
-        x = chart_128.astype(np.float32) / 255.0
-        mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
-        std  = np.array([0.229, 0.224, 0.225], dtype=np.float32)
-        x = (x - mean) / std
-        t = torch.from_numpy(x.transpose(2, 0, 1)).unsqueeze(0).to(device)
-        with torch.no_grad():
-            h = resnet.conv1(t); h = resnet.bn1(h); h = resnet.relu(h); h = resnet.maxpool(h)
-            h = resnet.layer1(h); h = resnet.layer2(h); h = resnet.layer3(h); h = resnet.layer4(h)
-            h = torch.nn.functional.adaptive_avg_pool2d(h, (1, 1))
-            emb = h.squeeze().cpu().float().numpy()
-        return emb.astype(np.float32)
-    except Exception:
-        return np.zeros(512, dtype=np.float32)
+def _extract_spatial_visual_tokens(chart_128: np.ndarray, resnet, device) -> torch.Tensor:
+    """Extracts (1, 16, 512) spatial patch tokens from layer4 of ResNet-18."""
+    x = chart_128.astype(np.float32) / 255.0
+    mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+    std  = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+    x = (x - mean) / std
+    t = torch.from_numpy(x.transpose(2, 0, 1)).unsqueeze(0).to(device)
+
+    with torch.no_grad():
+        h = resnet.conv1(t); h = resnet.bn1(h); h = resnet.relu(h); h = resnet.maxpool(h)
+        h = resnet.layer1(h); h = resnet.layer2(h); h = resnet.layer3(h); h = resnet.layer4(h)
+        # h has shape (1, 512, 4, 4) -> flatten spatial dimensions into 16 patch tokens
+        vis_tokens = h.flatten(2).transpose(1, 2)  # (1, 16, 512)
+    return vis_tokens
 
 
 def _fit_anchors_train_split(ml_df: pd.DataFrame):
-    """Fit Ridge (Volatility) and HistGradientBoosting (Drawdown) strictly on TRAIN rows."""
     from sklearn.linear_model import Ridge
     from sklearn.ensemble import HistGradientBoostingClassifier
 
@@ -155,7 +241,7 @@ class RiskEngine:
     def __init__(self):
         from src.data_loader import load_bvmt_ohlcv, load_tunindex, load_ml_dataset, get_chart_tensor
 
-        self.device = _get_torch_device()
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         print(f"[risk_engine] Running on device: {self.device}")
 
         self._df_bvmt = load_bvmt_ohlcv()
@@ -165,20 +251,26 @@ class RiskEngine:
 
         self._resnet  = _load_resnet_encoder(self.device)
         self._anchors = _get_or_load_anchors(self._ml_df)
-        self._stage5_weights = self._load_stage5_weights()
+        self._cross_attn_model, self._calibrator = self._load_stage5_cross_attn()
 
-    def _load_stage5_weights(self):
+    def _load_stage5_cross_attn(self) -> Tuple[Optional[AnchoredCrossAttn], Optional[Dict]]:
         if not STAGE5_PT.exists():
-            print(f"[risk_engine] Note: {STAGE5_PT.name} not found; running anchored pipeline.")
-            return None
+            print(f"[risk_engine] Warning: {STAGE5_PT.name} not found; running tabular anchors only.")
+            return None, None
         try:
-            import torch
-            state = torch.load(STAGE5_PT, map_location="cpu", weights_only=True)
-            print(f"[risk_engine] Stage-5 checkpoint loaded ({STAGE5_PT.stat().st_size/1e6:.2f} MB).")
-            return state
+            ckpt = torch.load(STAGE5_PT, map_location=self.device, weights_only=False)
+            model = AnchoredCrossAttn().to(self.device)
+            model.load_state_dict(ckpt["state_dict"])
+            model.eval()
+            calib = {
+                "coef": ckpt.get("calibrator_coef"),
+                "intercept": ckpt.get("calibrator_intercept")
+            }
+            print(f"[risk_engine] AnchoredCrossAttn checkpoint loaded ({STAGE5_PT.stat().st_size/1e6:.2f} MB).")
+            return model, calib
         except Exception as exc:
-            print(f"[risk_engine] Stage-5 weights load error: {exc}")
-            return None
+            print(f"[risk_engine] Failed to load Stage-5 weights: {exc}")
+            return None, None
 
     def predict_risk(
         self,
@@ -206,36 +298,58 @@ class RiskEngine:
             (self._ml_df["Date"] <= as_of_dt)
         ]
         if ml_sub.empty:
-            # Fall back to any available date for this ticker
             ml_sub = self._ml_df[self._ml_df["Ticker"] == ticker]
             if ml_sub.empty:
                 raise ValueError(f"Ticker '{ticker}' has no ML feature records.")
         ml_row = ml_sub.iloc[[-1]]
         matched_date = ml_row["Date"].iloc[0]
 
-        # Extract normalized tabular vector
+        # Extract normalized vectors
         X_tab = ml_row[TAB_COLS].fillna(0.0).values.astype(np.float32)
+        X_regime = ml_row[REGIME_COLS].fillna(0.0).values.astype(np.float32)
 
-        # 1. Volatility Prediction (Log Volatility & Annualized Vol)
+        # 1. Base Tabular Anchor Predictions
         ridge = self._anchors.get("ridge_vol") or self._anchors.get("ridge")
         vol_anchor = float(ridge.predict(X_tab)[0])
-        # Volatility is strictly finite
-        predicted_log_vol = float(np.clip(vol_anchor, -6.5, -1.0))
-        annualized_vol_pct = float(np.exp(predicted_log_vol) * np.sqrt(252) * 100.0)
 
-        # 2. Drawdown Probability (Calibrated bounded [0.0, 1.0])
         classifier = self._anchors.get("hgb_dd") or self._anchors.get("logreg")
         dd_probs = classifier.predict_proba(X_tab)[0]
-        dd_prob = float(dd_probs[1]) if len(dd_probs) > 1 else float(dd_probs[0])
-        calibrated_drawdown_prob = float(np.clip(dd_prob, 0.0, 1.0))
+        dd_prob_base = float(dd_probs[1]) if len(dd_probs) > 1 else float(dd_probs[0])
+        # Convert to approximate logit for neural head
+        dd_logit_val = float(np.log(np.clip(dd_prob_base / max(1.0 - dd_prob_base, 1e-4), 1e-4, 1e4)))
 
-        # 3. Visual Representation extraction
+        # 2. ResNet-18 Visual Tokens Extraction
         tun_sub = self._df_tuni[self._df_tuni["Date"] <= matched_date]
         chart_tensor = self._get_chart_tensor(ticker_df, tun_sub, window=60)
-        vis_emb = _extract_visual_embedding(chart_tensor, self._resnet, self.device)
+        vis_tokens = _extract_spatial_visual_tokens(chart_tensor, self._resnet, self.device)
 
-        # Delta between anchor and cross-modal residual
-        anchor_vs_residual_delta = 0.000000
+        # 3. Anchored Cross-Attention Forward Pass
+        if self._cross_attn_model is not None:
+            t_tab = torch.from_numpy(X_tab).to(self.device)
+            t_reg = torch.from_numpy(X_regime).to(self.device)
+            t_av  = torch.tensor([vol_anchor], dtype=torch.float32, device=self.device)
+            t_ad  = torch.tensor([dd_logit_val], dtype=torch.float32, device=self.device)
+
+            with torch.no_grad():
+                pred_v, pred_d, attn_w, delta_v = self._cross_attn_model(
+                    vis_tokens, t_tab, t_reg, t_av, t_ad
+                )
+            raw_delta_v = float(delta_v.item())
+            final_pred_vol = float(pred_v.item())
+            # Drawdown calibrated probability
+            final_dd_logit = float(pred_d.item())
+            final_dd_prob = float(1.0 / (1.0 + np.exp(-final_dd_logit)))
+            print(f"[risk_engine] AnchoredCrossAttn executed: anchor_vol={vol_anchor:.6f}, delta_v={raw_delta_v:.6f}, final_vol={final_pred_vol:.6f}")
+        else:
+            raw_delta_v = 0.0
+            final_pred_vol = vol_anchor
+            final_dd_prob = dd_prob_base
+            print(f"[risk_engine] Tabular anchor used: anchor_vol={vol_anchor:.6f}, delta_v=0.0")
+
+        # Bounds & Annualized Metrics
+        predicted_log_vol = float(np.clip(final_pred_vol, -6.5, -1.0))
+        annualized_vol_pct = float(np.exp(predicted_log_vol) * np.sqrt(252) * 100.0)
+        calibrated_drawdown_prob = float(np.clip(final_dd_prob, 0.0, 1.0))
 
         # 4. Market Regime & Liquidity
         regime_sub = ml_row[REGIME_COLS].fillna(0.0).iloc[0]
@@ -275,21 +389,18 @@ class RiskEngine:
             "risk_tier": risk_tier,
             "market_regime": market_regime,
             "liquidity_tier": liquidity_tier,
-            "anchor_vs_residual_delta": round(anchor_vs_residual_delta, 6),
+            "anchor_vs_residual_delta": round(raw_delta_v, 6),
+            "raw_anchor_delta_unrounded": raw_delta_v,
             "disclaimer": (
-                "STRICT RESEARCH DISCLAIMER: This quantitative report is produced solely for academic "
-                "risk analysis and research evaluation within the BVMT Smart Investment Challenge. "
-                "It does NOT contain investment recommendations, trading signals, Buy/Hold/Sell opinions, "
-                "or target prices. Financial assets on Bourse de Tunis carry market risk."
+                "Academic quantitative risk analysis for research evaluation. "
+                "Does not constitute investment advice or trading recommendations."
             ),
         }
 
 
-# Global singleton
 _SINGLETON_ENGINE: Optional[RiskEngine] = None
 
 def predict_risk(ticker: str, as_of_date: Optional[str] = None) -> Dict[str, Any]:
-    """Module-level entry point to predict risk for a ticker."""
     global _SINGLETON_ENGINE
     if _SINGLETON_ENGINE is None:
         _SINGLETON_ENGINE = RiskEngine()
@@ -298,5 +409,5 @@ def predict_risk(ticker: str, as_of_date: Optional[str] = None) -> Dict[str, Any
 
 if __name__ == "__main__":
     out = predict_risk("BIAT")
-    print("\n--- BIAT RISK PREDICTION ---")
-    print(json.dumps(out, indent=2))
+    print(f"\nBIAT predicted log vol: {out['predicted_log_vol']}")
+    print(f"BIAT anchor_vs_residual_delta: {out['anchor_vs_residual_delta']} (unrounded: {out['raw_anchor_delta_unrounded']:.8f})")

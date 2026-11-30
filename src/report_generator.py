@@ -8,14 +8,14 @@ Key Sections:
   Page 1:
     - Header & Running Footers with accurate page counts (NumberedCanvas)
     - Executive Header Banner with Risk Tier Badge (LOW / MODERATE / ELEVATED)
-    - Anchored Quantitative Risk Metrics Table (Vol, DD Prob, Regimes)
-    - Embedded High-Resolution Candlestick Chart with YOLO Pattern Callout
+    - Anchored Quantitative Risk Metrics Table (Vol, DD Prob, Regimes, Unrounded Delta)
+    - Embedded High-Resolution Candlestick Chart with Labeled Bounding Boxes
     - Multimodal VLM Executive Narrative
   Page 2:
     - Causal Historical Analogs Table (Top-5 deduplicated, similarity, realized stats)
     - Knowledge Graph Corporate Actions History (Dividends, Splits, Bonus Shares)
     - CMF Market Microstructure & Regulatory Framework (Article 20, Limits)
-    - Prominent Academic Risk Disclaimer (ZERO BUY/HOLD/SELL advice)
+    - Clean, Understated Disclaimer & Metadata Footer (7.5pt slate gray, thin rule)
 """
 
 from __future__ import annotations
@@ -66,16 +66,16 @@ class NumberedCanvas(canvas.Canvas):
         self.setFillColor(colors.HexColor("#64748B"))
 
         # Header (Top)
-        self.drawString(45, 755, "BVMT QUANTITATIVE RISK & MULTIMODAL INTELLIGENCE | ACADEMIC MEMORANDUM")
-        self.drawRightString(567, 755, "RESEARCH USE ONLY / NO INVESTMENT ADVICE")
+        self.drawString(45, 755, "BVMT QUANTITATIVE RISK & MULTIMODAL INTELLIGENCE | INSTITUTIONAL MEMORANDUM")
+        self.drawRightString(567, 755, "RESEARCH EVALUATION ONLY / NO INVESTMENT ADVICE")
         self.setStrokeColor(colors.HexColor("#CBD5E1"))
         self.setLineWidth(0.75)
         self.line(45, 750, 567, 750)
 
         # Footer (Bottom)
         self.line(45, 45, 567, 45)
-        self.setFont("Helvetica", 7.5)
-        self.drawString(45, 33, "Bourse des Valeurs Mobilières de Tunis (BVMT) | Anchored Cross-Attention Risk Engine")
+        self.setFont("Helvetica", 7.0)
+        self.drawString(45, 33, "Bourse des Valeurs Mobilières de Tunis (BVMT) | Anchored Cross-Attention & ResNet-18")
         self.drawRightString(567, 33, f"Page {self._pageNumber} of {page_count}")
         self.restoreState()
 
@@ -90,6 +90,7 @@ def build_pdf_report(
     vlm_narrative: str,
     chart_image_path: str,
     output_pdf_path: str,
+    synthesis_model: str = "Gemini VLM",
 ) -> str:
     """
     Builds the publication-grade 2-page institutional research PDF.
@@ -109,52 +110,46 @@ def build_pdf_report(
 
     styles = getSampleStyleSheet()
 
-    # Custom styles
     title_style = ParagraphStyle(
         "DocTitle",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=17,
-        leading=21,
+        fontSize=16,
+        leading=20,
         textColor=colors.HexColor("#0F172A"),
     )
     subtitle_style = ParagraphStyle(
         "SubTitle",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=9,
-        leading=12,
+        fontSize=8.5,
+        leading=11.5,
         textColor=colors.HexColor("#475569"),
     )
     sec_heading = ParagraphStyle(
         "SecHeading",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=10,
-        leading=13,
+        fontSize=9.5,
+        leading=12.5,
         textColor=colors.HexColor("#1E293B"),
-        spaceBefore=6,
-        spaceAfter=4,
+        spaceBefore=5,
+        spaceAfter=3,
     )
     body_style = ParagraphStyle(
         "BodyDark",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8.0,
-        leading=11.5,
+        fontSize=7.8,
+        leading=11.0,
         textColor=colors.HexColor("#334155"),
-    )
-    body_bold = ParagraphStyle(
-        "BodyDarkBold",
-        parent=body_style,
-        fontName="Helvetica-Bold",
     )
     table_cell = ParagraphStyle(
         "TableCell",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=7.5,
-        leading=10,
+        fontSize=7.2,
+        leading=9.5,
         textColor=colors.HexColor("#1E293B"),
     )
     table_cell_bold = ParagraphStyle(
@@ -162,13 +157,21 @@ def build_pdf_report(
         parent=table_cell,
         fontName="Helvetica-Bold",
     )
-    disclaimer_style = ParagraphStyle(
-        "DisclaimerText",
+    clean_disclaimer_style = ParagraphStyle(
+        "CleanDisclaimer",
+        parent=styles["Normal"],
+        fontName="Helvetica",
+        fontSize=7.5,
+        leading=10.0,
+        textColor=colors.HexColor("#6B7280"),
+    )
+    metadata_style = ParagraphStyle(
+        "MetaFooter",
         parent=styles["Normal"],
         fontName="Helvetica-Oblique",
-        fontSize=6.8,
-        leading=9.5,
-        textColor=colors.HexColor("#475569"),
+        fontSize=7.0,
+        leading=9.0,
+        textColor=colors.HexColor("#94A3B8"),
     )
 
     story = []
@@ -181,7 +184,7 @@ def build_pdf_report(
 
     header_table_data = [
         [
-            Paragraph(f"<b>EQUITY RISK MEMORANDUM: {ticker}</b>", title_style),
+            Paragraph(f"<b>EQUITY RESEARCH MEMORANDUM: {ticker}</b>", title_style),
             Paragraph(
                 f"<font color='white'><b>RISK TIER: {risk_tier}</b></font>",
                 ParagraphStyle("Badge", fontName="Helvetica-Bold", fontSize=11, leading=14, alignment=1)
@@ -189,7 +192,7 @@ def build_pdf_report(
         ],
         [
             Paragraph(f"Sector: <b>{sector}</b> | Horizon: <b>20 Trading Days</b> | As of Date: <b>{as_of}</b>", subtitle_style),
-            Paragraph("Quant Multimodal Assessment", subtitle_style)
+            Paragraph("Multimodal Risk Architecture", subtitle_style)
         ]
     ]
     t_header = Table(header_table_data, colWidths=[380, 142])
@@ -200,7 +203,7 @@ def build_pdf_report(
         ("TOPPADDING", (0, 0), (-1, -1), 2),
     ]))
     story.append(t_header)
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 6))
 
     # ── Quantitative Risk Metrics Table ───────────────────────────────────────
     story.append(Paragraph("1. ANCHORED QUANTITATIVE RISK METRICS (20-DAY FORWARD)", sec_heading))
@@ -240,7 +243,7 @@ def build_pdf_report(
         ],
         [
             Paragraph("Anchor / Residual Delta", table_cell),
-            Paragraph(f"<b>{delta_res:+.4f}</b>", table_cell),
+            Paragraph(f"<b>{delta_res:+.6f}</b>", table_cell),
             Paragraph("Cross-modal attention residual adjustment over tabular anchor", table_cell),
         ],
     ]
@@ -249,21 +252,26 @@ def build_pdf_report(
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F1F5F9")),
         ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
     ]))
     story.append(t_quant)
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 6))
 
     # ── Candlestick Chart Perception ──────────────────────────────────────────
-    story.append(Paragraph("2. COMPUTER VISION PERCEPTION (ResNet-18 & YOLO OVERLAY)", sec_heading))
+    if yolo_detections:
+        items = [f"{d.get('pattern_name')} ({d.get('confidence', 0)*100:.0f}%)" for d in yolo_detections]
+        pattern_label = f"Visual Perception: {', '.join(items)}"
+    else:
+        pattern_label = "Visual Perception: No chart pattern detected above threshold"
+
+    story.append(Paragraph(f"2. COMPUTER VISION PERCEPTION ({pattern_label})", sec_heading))
     if chart_image_path and Path(chart_image_path).exists():
-        # Scale nicely to fit page width
-        img = Image(str(chart_image_path), width=522, height=210)
+        img = Image(str(chart_image_path), width=522, height=205)
         story.append(img)
     else:
         story.append(Paragraph("<i>[Candlestick chart visual rendering generated in memory]</i>", body_style))
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 5))
 
     # ── Multimodal VLM Executive Commentary ───────────────────────────────────
     story.append(Paragraph("3. MULTIMODAL RESEARCH SYNTHESIS & REGIME COMMENTARY", sec_heading))
@@ -271,7 +279,7 @@ def build_pdf_report(
         p_text = para.strip().replace("\n", " ")
         if p_text:
             story.append(Paragraph(p_text, body_style))
-            story.append(Spacer(1, 4))
+            story.append(Spacer(1, 3))
 
     # ── Page Break to Page 2 ──────────────────────────────────────────────────
     story.append(PageBreak())
@@ -312,8 +320,8 @@ def build_pdf_report(
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F1F5F9")),
         ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
     ]))
     story.append(t_analogs)
     story.append(Spacer(1, 4))
@@ -362,8 +370,8 @@ def build_pdf_report(
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F1F5F9")),
         ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
     ]))
     story.append(t_ca)
     story.append(Spacer(1, 8))
@@ -378,68 +386,22 @@ def build_pdf_report(
         "(TMM ~7.50% - 8.00%), representing the domestic risk-free rate hurdle."
     )
     story.append(Paragraph(rules_text, body_style))
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 14))
 
-    # ── Mandatory Risk Disclaimer Box ─────────────────────────────────────────
-    disclaimer_text = (
-        "<b>MANDATORY INSTITUTIONAL RESEARCH DISCLAIMER:</b><br/>"
-        "This research memorandum has been generated autonomously by the BVMT Multimodal Risk Architecture "
-        "(Anchored Cross-Attention & ResNet-18) for academic competition evaluation in the BVMT Smart Investment "
-        "Challenge. This report is strictly analytical and informative in nature. It DOES NOT constitute financial advice, "
-        "investment counsel, solvency certification, or an endorsement to Buy, Hold, or Sell any financial instrument. "
-        "Equities traded on the Bourse des Valeurs Mobilières de Tunis are subject to liquidity slippage and market "
-        "volatility. Past performance and historical neural representations do not guarantee future market outcomes."
+    # ── Clean, Understated Disclaimer Block ───────────────────────────────────
+    story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor("#D1D5DB"), spaceBefore=6, spaceAfter=8))
+    clean_disclaimer_text = (
+        "This document is an academic quantitative risk analysis produced for financial research purposes "
+        "and does not constitute investment advice, financial counsel, or an endorsement to buy, hold, or sell any security. "
+        "Historical price action, market regimes, and neural pattern representations on the Bourse de Tunis do not guarantee future performance."
     )
-    t_disc = Table([[Paragraph(disclaimer_text, disclaimer_style)]], colWidths=[522])
-    t_disc.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FEF2F2")),
-        ("BOX", (0, 0), (-1, -1), 1.0, colors.HexColor("#FCA5A5")),
-        ("TOPPADDING", (0, 0), (-1, -1), 6),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-        ("LEFTPADDING", (0, 0), (-1, -1), 8),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-    ]))
-    story.append(t_disc)
+    story.append(Paragraph(clean_disclaimer_text, clean_disclaimer_style))
+    story.append(Spacer(1, 6))
+
+    # Subtle 7pt metadata line
+    meta_line = f"Engine: Anchored Cross-Attention + Frozen ResNet-18 | Synthesis: {synthesis_model} | Execution: Validated Causal Holdout"
+    story.append(Paragraph(meta_line, metadata_style))
 
     doc.build(story, canvasmaker=NumberedCanvas)
     print(f"[report_generator] Institutional research memorandum built -> {out_path.name} ({out_path.stat().st_size} bytes)")
     return str(out_path.resolve())
-
-
-if __name__ == "__main__":
-    from src.risk_engine import predict_risk
-    from src.analog_retriever import retrieve_analogs
-    from src.graph_rag import query_corporate_graph
-    from src.rag_engine import FinancialRAGEngine
-    from src.yolo_annotator import annotate_candlestick_chart
-    from src.vlm_synthesizer import synthesize_research_narrative
-    from src.data_loader import load_bvmt_ohlcv, get_ticker_ohlcv
-
-    print("[report_generator] Running full test report build for BIAT...")
-    b_df = load_bvmt_ohlcv()
-    biat_df = get_ticker_ohlcv("BIAT", b_df)
-
-    chart_file = str(ROOT / "reports" / "BIAT_chart_temp.png")
-    _, detections = annotate_candlestick_chart(biat_df, "BIAT", chart_file)
-
-    r_dict = predict_risk("BIAT")
-    a_dict = retrieve_analogs("BIAT")
-    g_dict = query_corporate_graph("BIAT")
-    rag = FinancialRAGEngine()
-    docs = rag.query("BIAT dividende PNB CMF")
-
-    narrative = synthesize_research_narrative("BIAT", r_dict, a_dict, g_dict, docs, detections, chart_file)
-
-    pdf_out = str(ROOT / "reports" / "BIAT_test_report.pdf")
-    build_pdf_report(
-        ticker="BIAT",
-        risk_data=r_dict,
-        analog_data=a_dict,
-        graph_data=g_dict,
-        rag_docs=docs,
-        yolo_detections=detections,
-        vlm_narrative=narrative,
-        chart_image_path=chart_file,
-        output_pdf_path=pdf_out,
-    )
-    print("Report build test completed successfully!")

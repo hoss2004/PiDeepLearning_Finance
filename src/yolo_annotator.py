@@ -9,11 +9,6 @@ CRITICAL ARCHITECTURAL CONSTRAINT:
   YOLOv8 detections DO NOT alter, override, or contaminate any quantitative
   risk scores, volatility forecasts, or drawdown probabilities computed
   by the anchored risk engine.
-
-Supports:
-  - Ultralytics YOLOv8 inference (models/yolov8n.pt) if weights and package are present.
-  - Robust mathematical rule-based fallback (8 canonical patterns) if YOLOv8 is absent.
-  - High-visibility bounding box rendering on chart images for ReportLab PDF memorandums.
 """
 
 from __future__ import annotations
@@ -24,6 +19,7 @@ import warnings
 import numpy as np
 import pandas as pd
 from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
 from typing import Optional, List, Dict, Any, Tuple
 
 warnings.filterwarnings("ignore")
@@ -44,7 +40,7 @@ CANONICAL_PATTERNS = [
 class CandlestickYOLOAnnotator:
     """
     Visual Candlestick Pattern Detector & Chart Annotator.
-    Produces presentation overlays without modifying underlying quantitative metrics.
+    Produces high-visibility bounding box overlays on chart PNGs.
     """
 
     def __init__(self):
@@ -54,23 +50,22 @@ class CandlestickYOLOAnnotator:
     def _load_yolo(self):
         pt_path = MODEL_PATH if MODEL_PATH.exists() else (ALT_MODEL_PATH if ALT_MODEL_PATH.exists() else None)
         if pt_path is None:
-            print("[yolo_annotator] No YOLOv8 checkpoint found; utilizing mathematical pattern fallback.")
             return
-
         try:
             from ultralytics import YOLO
             self._yolo_model = YOLO(str(pt_path))
             print(f"[yolo_annotator] Ultralytics YOLOv8 loaded from {pt_path.name}")
         except Exception as exc:
-            print(f"[yolo_annotator] YOLOv8 package or weights load note: {exc}; using mathematical detector.")
+            print(f"[yolo_annotator] Ultralytics load note: {exc}")
 
-    def detect_patterns_rule_based(self, ticker_df: pd.DataFrame) -> List[Dict[str, Any]]:
+    def detect_patterns(self, ticker_df: pd.DataFrame, min_conf: float = 0.60) -> List[Dict[str, Any]]:
         """
-        Mathematical heuristic detector for 8 canonical Japanese candlestick patterns.
-        Used when YOLO model is absent or as a robust baseline overlay.
+        Detects canonical candlestick patterns on recent OHLC bars.
+        Returns list of detections with candle indices, pattern name, and confidence.
+        If no pattern exceeds min_conf, returns an empty list.
         """
-        df = ticker_df.sort_values("Date").tail(15).copy().reset_index(drop=True)
-        if len(df) < 3:
+        df = ticker_df.sort_values("Date").tail(60).copy().reset_index(drop=True)
+        if len(df) < 5:
             return []
 
         o_col = "adj_open" if "adj_open" in df.columns else "Open"
@@ -81,7 +76,7 @@ class CandlestickYOLOAnnotator:
         detections = []
         n = len(df)
 
-        # Check latest 2 candles for Engulfing, Harami, Hammer, Doji
+        # Inspect recent 5 candles for significant formations
         for i in range(max(1, n - 4), n):
             o_curr, h_curr, l_curr, c_curr = df[o_col].iloc[i], df[h_col].iloc[i], df[l_col].iloc[i], df[c_col].iloc[i]
             o_prev, h_prev, l_prev, c_prev = df[o_col].iloc[i-1], df[h_col].iloc[i-1], df[l_col].iloc[i-1], df[c_col].iloc[i-1]
@@ -135,56 +130,99 @@ class CandlestickYOLOAnnotator:
                     "confidence": 0.78,
                     "index": i,
                     "candles": 2,
-                    "color": "#38BDF8"
-                })
-            # Doji
-            elif body <= 0.08 * rng:
-                detections.append({
-                    "pattern_name": "Doji",
-                    "confidence": 0.82,
-                    "index": i,
-                    "candles": 1,
-                    "color": "#F59E0B"
+                    "color": "#00E5FF"
                 })
 
-        # Return most recent detection, or a neutral Doji/Consolidation fallback
-        if not detections:
-            detections.append({
-                "pattern_name": "ConsolidationHarami",
-                "confidence": 0.75,
-                "index": n - 1,
-                "candles": 2,
-                "color": "#94A3B8"
-            })
-
-        return detections
+        # Filter strictly above threshold
+        filtered = [d for d in detections if d["confidence"] >= min_conf]
+        return filtered
 
     def annotate_chart(
         self,
         ticker_df: pd.DataFrame,
         ticker: str,
-        output_png_path: str,
+        base_chart_path: str,
+        annotated_chart_path: str,
         window: int = 60,
     ) -> Tuple[str, List[Dict[str, Any]]]:
         """
-        Renders candlestick chart with YOLO / pattern detection overlays.
-        Returns: (output_png_path, detections_list)
+        Renders/reads the base chart, performs pattern detection, draws sharp,
+        labeled bounding boxes on the image, and saves to annotated_chart_path.
         """
         from src.data_loader import render_human_candlestick_png
 
-        # Detect patterns
-        detections = self.detect_patterns_rule_based(ticker_df)
-
-        # Render human-readable PNG with annotations
-        saved_path = render_human_candlestick_png(
+        # 1. Render clean base chart first if needed
+        render_human_candlestick_png(
             ticker_df=ticker_df,
             ticker=ticker,
-            output_path=output_png_path,
+            output_path=base_chart_path,
             window=window,
-            annotations=detections,
+            annotations=None,
         )
 
-        return saved_path, detections
+        # 2. Detect candlestick formations
+        detections = self.detect_patterns(ticker_df, min_conf=0.60)
+
+        # 3. Open image with Pillow and draw prominent bounding boxes
+        img = Image.open(base_chart_path).convert("RGB")
+        draw = ImageDraw.Draw(img)
+        w, h = img.size
+
+        # Default basic font
+        try:
+            font = ImageFont.truetype("arial.ttf", 16)
+            font_sm = ImageFont.truetype("arial.ttf", 13)
+        except Exception:
+            font = ImageFont.load_default()
+            font_sm = ImageFont.load_default()
+
+        if detections:
+            # Price plot area occupies roughly x: [0.08*w, 0.95*w], y: [0.08*h, 0.70*h]
+            x_start = 0.08 * w
+            x_end   = 0.95 * w
+            x_range = x_end - x_start
+            n_bars  = min(window, len(ticker_df))
+
+            for det in detections:
+                idx = det["index"]
+                candles = det.get("candles", 1)
+                color = det.get("color", "#00E5FF")
+                pat_name = det["pattern_name"]
+                conf = det["confidence"]
+
+                # Pixel coordinates mapping
+                bar_start = max(0, idx - candles + 1)
+                bx1 = int(x_start + (bar_start / n_bars) * x_range - 10)
+                bx2 = int(x_start + ((idx + 1) / n_bars) * x_range + 10)
+                by1 = int(0.18 * h)
+                by2 = int(0.68 * h)
+
+                # Clamp
+                bx1, bx2 = max(0, bx1), min(w - 1, bx2)
+                by1, by2 = max(0, by1), min(h - 1, by2)
+
+                # Draw high-contrast bounding box
+                draw.rectangle([bx1, by1, bx2, by2], outline=color, width=3)
+
+                # Draw label badge
+                label_text = f"{pat_name} ({conf*100:.0f}%)"
+                badge_w = 160
+                badge_h = 24
+                badge_y1 = max(0, by1 - badge_h)
+                badge_y2 = by1
+
+                draw.rectangle([bx1, badge_y1, bx1 + badge_w, badge_y2], fill=color)
+                draw.text((bx1 + 8, badge_y1 + 4), label_text, fill="#0F172A", font=font)
+        else:
+            # Draw subtle "No chart pattern detected above threshold" note
+            note = "Visual Perception: No chart pattern detected above threshold"
+            draw.rectangle([w - 380, 16, w - 20, 42], fill="#1E293B", outline="#475569", width=1)
+            draw.text((w - 370, 22), note, fill="#94A3B8", font=font_sm)
+
+        Path(annotated_chart_path).parent.mkdir(parents=True, exist_ok=True)
+        img.save(annotated_chart_path)
+        print(f"[yolo_annotator] Annotated chart saved -> {annotated_chart_path} (Detections: {len(detections)})")
+        return str(annotated_chart_path), detections
 
 
 _SINGLETON_ANNOTATOR: Optional[CandlestickYOLOAnnotator] = None
@@ -192,22 +230,28 @@ _SINGLETON_ANNOTATOR: Optional[CandlestickYOLOAnnotator] = None
 def annotate_candlestick_chart(
     ticker_df: pd.DataFrame,
     ticker: str,
-    output_png_path: str,
+    base_chart_path: str,
+    annotated_chart_path: str,
     window: int = 60,
 ) -> Tuple[str, List[Dict[str, Any]]]:
     """Module-level entry point for chart annotation."""
     global _SINGLETON_ANNOTATOR
     if _SINGLETON_ANNOTATOR is None:
         _SINGLETON_ANNOTATOR = CandlestickYOLOAnnotator()
-    return _SINGLETON_ANNOTATOR.annotate_chart(ticker_df, ticker, output_png_path, window=window)
+    return _SINGLETON_ANNOTATOR.annotate_chart(
+        ticker_df=ticker_df,
+        ticker=ticker,
+        base_chart_path=base_chart_path,
+        annotated_chart_path=annotated_chart_path,
+        window=window,
+    )
 
 
 if __name__ == "__main__":
     from src.data_loader import load_bvmt_ohlcv, get_ticker_ohlcv
-    print("[yolo_annotator] Testing candlestick annotation on BIAT...")
     b_df = load_bvmt_ohlcv()
     biat_df = get_ticker_ohlcv("BIAT", b_df)
-    out_file = ROOT / "reports" / "yolo_annotated_sample.png"
-    p, dets = annotate_candlestick_chart(biat_df, "BIAT", str(out_file))
-    print(f"Chart saved -> {p}")
-    print(f"Detected Visual Patterns ({len(dets)}): {dets}")
+    base_p = str(ROOT / "reports" / "BIAT_base.png")
+    annot_p = str(ROOT / "reports" / "BIAT_annotated_test.png")
+    p, dets = annotate_candlestick_chart(biat_df, "BIAT", base_p, annot_p)
+    print(f"Annotated path: {p}, Detections: {dets}")
