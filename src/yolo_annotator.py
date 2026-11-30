@@ -204,15 +204,18 @@ class CandlestickYOLOAnnotator:
                 # Draw high-contrast bounding box
                 draw.rectangle([bx1, by1, bx2, by2], outline=color, width=3)
 
-                # Draw label badge
+                # Draw label badge with boundary clamping to prevent right-edge clipping
                 label_text = f"{pat_name} ({conf*100:.0f}%)"
-                badge_w = 160
+                badge_w = 150
                 badge_h = 24
-                badge_y1 = max(0, by1 - badge_h)
-                badge_y2 = by1
+                # Clamp badge horizontally inside [10, w - badge_w - 10]
+                badge_x1 = max(10, min(bx1, w - badge_w - 12))
+                badge_x2 = badge_x1 + badge_w
+                badge_y1 = max(10, by1 - badge_h)
+                badge_y2 = badge_y1 + badge_h
 
-                draw.rectangle([bx1, badge_y1, bx1 + badge_w, badge_y2], fill=color)
-                draw.text((bx1 + 8, badge_y1 + 4), label_text, fill="#0F172A", font=font)
+                draw.rectangle([badge_x1, badge_y1, badge_x2, badge_y2], fill=color)
+                draw.text((badge_x1 + 8, badge_y1 + 4), label_text, fill="#0F172A", font=font)
         else:
             # Draw subtle "No chart pattern detected above threshold" note
             note = "Visual Perception: No chart pattern detected above threshold"

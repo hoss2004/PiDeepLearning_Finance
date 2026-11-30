@@ -114,6 +114,7 @@ STRICT CONSTRAINTS:
 - Do NOT provide price targets.
 - Ground all observations strictly in the provided metrics, corporate actions, and historical analogs.
 - Maintain an academic, risk-focused tone.
+- CRITICAL FORMATTING: Output clean text for PDF printing. Do NOT use LaTeX math delimiters like $...$ or \(...\). Do NOT use raw code identifiers like y_vol, y_dd, or LaTeX subscripts. Refer to metrics in plain English (e.g. 'drawdown probability', 'realized volatility').
 
 DOSSIER:
 1. QUANTITATIVE RISK METRICS (Horizon: 20 Trading Days):
@@ -132,7 +133,7 @@ DOSSIER:
 
 4. KNOWLEDGE GRAPH CORPORATE ACTIONS & CMF RULES:
    - Sector: {graph_data.get('sector')}
-   - Recent Actions: {json.dumps(graph_data.get('corporate_actions', [])[:3])}
+   - Direct Audited Corporate Actions for {ticker}: {json.dumps(graph_data.get('direct_corporate_actions', graph_data.get('corporate_actions', []))[:4])}
 
 5. REGULATORY & NEWS EVIDENCE:
    - Docs: {json.dumps([d.get('title') for d in rag_docs[:2]])}
