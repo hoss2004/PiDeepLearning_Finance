@@ -102,11 +102,12 @@ Beyond raw figures, the pipeline uncovers **three actionable macro-to-market rel
 
 ```text
 ├── README.md                              # Project documentation & empirical benchmarks
-├── requirements.txt                       # Python dependencies
+├── requirements.txt                       # Full GPU/Kaggle pipeline dependencies
 ├── .gitignore                             # Exclusions for caches & temporary files
 │
 ├── app/
-│   └── app.py                             # Single-page Chatbox + 1-Click PDF Download UI
+│   ├── app.py                             # Single-page Chatbox + 1-Click PDF Download UI
+│   └── requirements.txt                   # Lightweight CPU dependencies for the web interface
 │
 ├── notebooks/
 │   ├── llm_comparaison.ipynb              # Final 3-LLM comparative benchmark
@@ -142,7 +143,7 @@ Ideal for testing directly on any standard laptop (CPU only, no GPU or manual up
 ```bash
 git clone -b Israa https://github.com/hoss2004/PiDeepLearning_Finance.git
 cd PiDeepLearning_Finance
-pip install -r requirements.txt
+pip install -r app/requirements.txt
 streamlit run app/app.py
 ```
 * Automatically loads `results/vl_full.json` silently in the background.
