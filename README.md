@@ -42,11 +42,11 @@ The system follows a 4-stage pipeline validated through empirical benchmarks at 
 
 Three extraction pipelines were executed on Kaggle Tesla T4 GPU across the full 253-page report (`RA_2025_fr.pdf`):
 
-| Extraction Engine | Notebook | Output File | Pages Processed | Runtime (T4) | Tables & Layout Quality | Chart Handling | Decision |
-| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
-| **PP-OCRv5** | `ppocr.ipynb` | `ocr_RA_2025.json` | 253 / 253 *(21 empty)* | 113 min | ❌ Flat text lines (`0` HTML tables, headers/footers mixed) | ❌ Not supported | ❌ **Rejected** (breaks 2D table columns) |
-| **Qwen2-VL-2B** | `qwen2vl.ipynb` | `qwen_full.json` | 253 / 253 *(0 error)* | ~45 min | ❌ Free-text prompt output only (no HTML tables or layout tags) | ❌ Falsely reported `has_chart` on non-chart pages (e.g., Page 113 table) | ❌ **Rejected** (unreliable detection & unstructured output) |
-| **PaddleOCR-VL** | `paddleocr_vl.ipynb` | `vl_full.json` | **253 / 253 *(0 error)*** | 130 min | ✅ **144 HTML `<table>` blocks** + clean filtering of `174` headers / `227` footers | ✅ **Accurately detects & reads 103 chart blocks** separately from tables | 🏆 **SELECTED (`vl_full.json`, 2.2 MB)** |
+| Extraction Engine | Notebook | Output File | Runtime (T4) | Tables & Layout Quality | Chart Handling | Decision |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| **PP-OCRv5** | `ppocr.ipynb` | `ocr_RA_2025.json` | 113 min | ❌ Flat text lines (`0` HTML tables, headers/footers mixed) | ❌ Not supported | ❌ **Rejected** (breaks 2D table columns) |
+| **Qwen2-VL-2B** | `qwen2vl.ipynb` | `qwen_full.json` | ~45 min | ❌ Free-text prompt output only (no HTML tables or layout tags) | ❌ Falsely reported `has_chart` on non-chart pages (e.g., Page 113 table) | ❌ **Rejected** (unreliable detection & unstructured output) |
+| **PaddleOCR-VL** | `paddleocr_vl.ipynb` | `vl_full.json` | 130 min | ✅ **144 HTML `<table>` blocks** + clean filtering of `174` headers / `227` footers | ✅ **Accurately detects & reads 103 chart blocks** separately from tables | 🏆 **SELECTED (`vl_full.json`, 2.2 MB)** |
 
 ---
 
