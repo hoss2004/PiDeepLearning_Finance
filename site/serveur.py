@@ -19,12 +19,15 @@ import numpy as np
 import pandas as pd
 from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
 warnings.filterwarnings("ignore")
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent / "demo"))
 import moteur as m  # noqa: E402
 import portefeuille_llm as pl  # noqa: E402
+sys.path.insert(0, str(ICI))
+import trading as tr  # noqa: E402
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -367,6 +370,56 @@ def api_veille(societes: list[str] = Body(..., embed=True)):
     return StreamingResponse(flux(), media_type="application/x-ndjson")
 
 
+# --------------------------------------------------------------------------- #
+# Marché : bougies (ouverture, plus haut, plus bas, clôture, volume)
+# --------------------------------------------------------------------------- #
+def _trading_pret():
+    if not tr.disponible():
+        raise HTTPException(503, "Données de marché absentes : lancez « python telecharger_trading.py ».")
+
+
+@app.get("/api/marche/liste")
+def api_marche_liste():
+    _trading_pret()
+    prev = futur()
+    actions = []
+    for a in tr.liste():
+        a = dict(a)
+        if a["isin"] in prev.index:                    # lien avec le module 6
+            a["dividende_prevu"] = _num(prev.loc[a["isin"], "dpa_predit"])
+            a["tendance"] = prev.loc[a["isin"], "classe_predite"]
+        liq = liquidite().reindex([a["isin"]])["score"].iloc[0] if a["isin"] in liquidite().index else None
+        a["liquidite"] = _num(liq, 0)
+        actions.append(a)
+    t = tr.tunindex()
+    return {"tunindex": tr.stats(t), "actions": actions}
+
+
+@app.get("/api/marche/tunindex")
+def api_marche_tunindex():
+    _trading_pret()
+    t = tr.tunindex()
+    return {"nom": "TUNINDEX", "stats": tr.stats(t), "bougies": tr.bougies_json(t)}
+
+
+@app.get("/api/marche/action/{mnemo}")
+def api_marche_action(mnemo: str):
+    _trading_pret()
+    if mnemo not in tr.societes().index:
+        raise HTTPException(404, "Action inconnue")
+    d = tr.serie(mnemo)
+    s = tr.societes().loc[mnemo]
+    c = d["clotures"]
+    rep = {"mnemo": mnemo, "isin": s["isin"], "nom": s["nom"], "stats": tr.stats(d["bougies"]), "notes": d["notes"],
+           "bougies": tr.bougies_json(d["bougies"]),
+           "clotures": [{"time": f"{r.date:%Y-%m-%d}", "value": _num(r.cloture_propre)} for r in c.itertuples()]}
+    if s["isin"] in futur().index:
+        f = futur().loc[s["isin"]]
+        rep["dividende"] = {"prevu": _num(f["dpa_predit"]), "dernier": _num(f["dpa_prec"]), "tendance": f["classe_predite"],
+                            "exercice": int(P().dernier_exercice) + 1}
+    return rep
+
+
 @app.get("/api/assistant/etat")
 def api_assistant_etat():
     qw = m.modeles_qwen_ollama()
@@ -431,6 +484,44 @@ def detecter_annee_ag(question: str):
     return int(r.group(1)) + 1 if r else None
 
 
+# --------------------------------------------------------------------------- #
+# Pages du site
+# --------------------------------------------------------------------------- #
+app.mount("/static", StaticFiles(directory=ICI / "static"), name="static")
+_PAS_DE_CACHE = {"Cache-Control": "no-store"}                                    # toujours la dernière version
+
+
+def _page(nom):
+    return FileResponse(ICI / nom, headers=_PAS_DE_CACHE)
+
+
 @app.get("/")
 def index():
-    return FileResponse(ICI / "index.html", headers={"Cache-Control": "no-store"})   # toujours la dernière version
+    return _page("index.html")
+
+
+@app.get("/dividendes")
+def page_dividendes():
+    return _page("dividendes.html")
+
+
+@app.get("/portefeuille")
+def page_portefeuille():
+    return _page("portefeuille.html")
+
+
+@app.get("/marche")
+def page_marche():
+    return _page("marche.html")
+
+
+@app.get("/assistant")
+def page_assistant():
+    return _page("assistant.html")
+
+
+@app.get("/module/{n}")
+def page_module(n: int):
+    if not 1 <= n <= 9:
+        raise HTTPException(404, "Module inconnu")
+    return _page("module.html")

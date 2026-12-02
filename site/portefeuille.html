@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Construire un portefeuille — InvestIQ</title>
+<meta name="description" content="Décrivez votre objectif avec vos mots : InvestIQ le comprend, répartit votre montant avec Black-Litterman et les dividendes prévus, explique le résultat et surveille les risques.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=11">
+</head>
+<body data-page="portefeuille" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><span>Rendement</span><span>/</span><span class="mod-tag"><b>M7</b>Diversifier le portefeuille · en ligne</span></div>
+    <h1 data-in>Votre argent, réparti avec <em>méthode</em>.</h1>
+    <p class="lede" data-in>Dites ce que vous voulez avec vos mots. Le LLM comprend votre demande, Black-Litterman calcule les parts à partir des dividendes prévus, puis vous gardez la main : retirez ce que vous refusez, recalculez, et décidez.</p>
+    <div class="stepper" id="stepper" data-in>
+      <span class="on" data-s="1"><b>1</b>Décrire</span>
+      <span data-s="2"><b>2</b>Calculer</span>
+      <span data-s="3"><b>3</b>Comprendre</span>
+      <span data-s="4"><b>4</b>Décider</span>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="grid-pf">
+      <div class="panel form" data-reveal>
+        <div class="field">
+          <label for="demande">Décrivez votre objectif <span class="note">— compris par le LLM, vérifié par des règles</span></label>
+          <form class="ask" id="demandeForm" style="padding-left:16px">
+            <input id="demande" placeholder="Ex. : 50 000 DT, peu de risque, pas de banques" aria-label="Votre objectif en une phrase">
+            <button class="btn btn-accent btn-sm" type="submit" id="comprendreBtn">Comprendre</button>
+          </form>
+          <div class="chips" id="exDemandes" style="margin-top:10px"></div>
+          <div class="compris" id="compris" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <label for="montant">Montant à placer</label>
+          <div class="money"><input id="montant" class="num" inputmode="numeric" value="100 000" aria-label="Montant en dinars"><span>DT</span></div>
+        </div>
+        <div class="field">
+          <label>Votre profil</label>
+          <div class="seg wide" id="profil">
+            <button data-p="prudent">Prudent<small>12 % max / action</small></button>
+            <button data-p="equilibre" class="on">Équilibré<small>15 % max</small></button>
+            <button data-p="dynamique">Dynamique<small>25 % max</small></button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Votre sélection <span class="note" id="basketNote"></span></label>
+          <div class="basket" id="basket"></div>
+          <a class="note" href="/dividendes" style="display:inline-block;margin-top:8px;color:var(--accent2)">+ Ajouter des actions depuis la page Dividendes</a>
+        </div>
+        <div class="field">
+          <label>Horizon des revenus</label>
+          <div class="seg" id="pfHorizon"><button data-h="1">1 an</button><button data-h="3" class="on">3 ans</button><button data-h="5">5 ans</button></div>
+        </div>
+        <button class="btn btn-solid btn-lg" id="build">Construire mon portefeuille</button>
+        <p class="note">Calculé à partir des données publiques 2016–2025. Ce n'est pas un conseil en investissement.</p>
+      </div>
+      <div class="panel res" id="pfRes" data-reveal>
+        <div class="empty" style="margin:auto">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" style="display:block;margin:0 auto 18px" id="emptyDonut">
+            <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="14"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#8b6cff" stroke-width="14" stroke-dasharray="90 400" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#b9a6ff" stroke-width="14" stroke-dasharray="60 400" stroke-dashoffset="-94" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#3ecf8e" stroke-width="14" stroke-dasharray="40 400" stroke-dashoffset="-158" transform="rotate(-90 60 60)"/>
+          </svg>
+          <b>Prêt à calculer</b>Décrivez votre objectif ou réglez le montant et le profil, puis construisez votre portefeuille.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="/static/commun.js?v=11"></script>
+<script src="/static/portefeuille.js?v=11"></script>
+</body>
+</html>

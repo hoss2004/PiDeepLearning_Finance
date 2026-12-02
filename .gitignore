@@ -12,3 +12,5 @@ __pycache__/
 kaggle.json
 access_token
 shots/
+.agents/
+skills-lock.json

@@ -1,6 +1,6 @@
 # InvestIQ — site web
 
-Interface du projet InvestIQ (DevQuant) : rechercher une action de la BVMT, voir son dividende prévu sur 1 à 5 ans
+Interface du projet InvestIQ : rechercher une action de la BVMT, voir son dividende prévu sur 1 à 5 ans
 avec une fourchette, lire le signal et ses raisons, construire un portefeuille et interroger l'assistant.
 
 ## Lancer
@@ -14,17 +14,23 @@ python -m uvicorn serveur:app --app-dir site --port 8600
 
 3. Ouvrir http://127.0.0.1:8600 (l'assistant est prêt environ 1 minute après le démarrage).
 
-## Comment les sections sont reliées
+## Les pages
 
-| Section | Utilise | Mène à |
-|---|---|---|
-| Recherche (haut de page) | les 75 actions cotées | la fiche de l'action |
-| Fiche action | modèle du 06d (prévision 1 à 5 ans + fourchette), dividendes lus par le RAG (06c), liquidité 2025 | « Ajouter au portefeuille », « Demander à l'assistant » |
-| Opportunités | les 44 prévisions, classées par rendement prévu vs TMM | la fiche de l'action (clic sur une ligne) |
-| Portefeuille | votre sélection (≥ 3 actions) ou les actions liquides, Black-Litterman du 07 | revenus de dividendes prévus par année |
-| Portefeuille + LLM (07b) | « Décrivez votre objectif » → paramètres compris par le LLM et vérifiés par des règles ; « Expliquer » → explication sourcée, chiffres vérifiés ; « Veille des risques » → événements des bulletins récents, prouvés par citation | — |
-| Assistant | RAG sur 33 637 extraits du CMF + Qwen local | sources affichées à côté |
-| Méthode | contrôle honnête du modèle (prédictions faites sans connaître l'année) | — |
+| Page | Adresse | Contenu | État |
+|---|---|---|---|
+| Accueil | `/` | le constat (chiffres de la phase d'investigation), les 9 modules, les prévisions en direct, le chemin en 4 gestes, la méthode | — |
+| Dividendes | `/dividendes` | recherche, fiche action (prévision 1 à 5 ans, fourchette, scénario, sources), suggestions, opportunités | module 6 en ligne |
+| Portefeuille | `/portefeuille` | ① décrire (LLM) ② calculer (Black-Litterman) ③ comprendre (explication vérifiée, veille des risques) ④ décider (retirer des actions, recalculer, investir ou non) | module 7 + 07b en ligne |
+| Marché | `/marche` | TUNINDEX et chaque action en bougies (TradingView Lightweight Charts), jour ou semaine, MM 20 / MM 50, volumes, plus haut / plus bas sur 1 an, volatilité, liquidité, dividende prévu. Données : `python telecharger_trading.py` les copie dans `data/trading/` | en ligne |
+| Assistant | `/assistant` | RAG sur 33 637 extraits du CMF + Qwen local, sources à côté | module 9, français |
+| Modules | `/module/1` à `/module/9` | objectif, modèles prévus, avancement, liens entre modules (aperçu de liquidité pour le 2, méthode charia pour le 8) | 1–5 et 8 en développement |
+
+La sélection d'actions (« Ajouter au portefeuille ») est gardée dans le navigateur et suit l'utilisateur d'une page à
+l'autre. « J'investis » télécharge un ordre d'achat en CSV : InvestIQ ne passe aucun ordre.
+
+Fichiers : une page HTML par écran, et dans `static/` le design commun (`iq.css`), le code commun (`commun.js` :
+en-tête, recherche, sélection, animations GSAP) et un script par page. Les animations respectent
+`prefers-reduced-motion`.
 
 ## Prévision sur plusieurs années
 
