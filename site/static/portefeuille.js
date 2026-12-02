@@ -1,4 +1,4 @@
-/* InvestIQ — page Portefeuille (module 7 + LLM/RAG du 07b) : décrire, calculer, comprendre, décider */
+/* InvestIQ — page Portefeuille (LLM/RAG du 07b) : décrire, calculer, comprendre, décider */
 (() => {
   const {$, $$, fr, pct, dt, esc, icon, panier, toast, marche, lireFlux, post, anim, G} = IQ;
   const S = {M: null, profil: 'equilibre', pfH: 3, objectif: 'equilibre', exclSect: [], exclSoc: [], inclSoc: [], pf: null, retirees: new Set()};
@@ -105,7 +105,7 @@
           <button type="button" class="keep">Retirer</button></div>`).join('')}</div></div>
       <div><span class="eyebrow">Dividendes prévus de ce portefeuille</span>
         <div class="rev">${P.revenus.map(x => `<div><b class="num">${dt(x.dividendes)}</b><span style="height:${Math.max(6, Math.round(x.dividendes / maxRev * 90))}px"></span>${x.exercice}</div>`).join('')}</div>
-        <p class="note">Exercice ${P.revenus[0].exercice} = dividendes votés et versés au printemps ${P.revenus[0].exercice + 1}. Trajectoire centrale de chaque action (module 6).</p></div>
+        <p class="note">Exercice ${P.revenus[0].exercice} = dividendes votés et versés au printemps ${P.revenus[0].exercice + 1}. Trajectoire centrale de chaque action.</p></div>
       <div class="llm-block">
         <div class="hd"><span class="eyebrow">Pourquoi ce portefeuille ?</span><button class="btn btn-ghost btn-sm" id="explBtn" type="button">${icon.chat} Expliquer avec le LLM</button></div>
         <div class="llm-text" id="explTxt"><span class="note">Le LLM explique la répartition à partir des chiffres ci-dessus et des bulletins du CMF. Chaque nombre qu'il écrit est vérifié.</span></div>
@@ -118,7 +118,7 @@
       <div class="decide" id="decision">
         <span class="eyebrow">④ Votre décision</span>
         <h4>Investir ou pas : c'est vous qui choisissez.</h4>
-        <p id="decRetire">Retirez d'abord les actions que vous refusez (secteur, conviction, boycott…). Le filtre charia automatique arrive avec le module 8.</p>
+        <p id="decRetire">Retirez d'abord les actions que vous refusez (secteur, conviction, boycott…). Le filtre charia automatique arrivera bientôt.</p>
         <button class="btn btn-ghost btn-sm" id="recalc" type="button" style="display:none;width:max-content">Recalculer sans les actions retirées</button>
         <ul class="check" id="check">
           <li><label><input type="checkbox"> Je comprends que les dividendes affichés sont des prévisions, pas des promesses.</label></li>
@@ -203,7 +203,7 @@
     $('#recalc').style.display = n ? '' : 'none';
     $('#recalc').textContent = `Recalculer sans ${n} action${n > 1 ? 's' : ''}`;
     $('#decRetire').textContent = n ? `Vous refusez : ${[...S.retirees].join(', ')}. Recalculez pour répartir leur part sur les autres actions.`
-      : 'Retirez d\'abord les actions que vous refusez (secteur, conviction, boycott…). Le filtre charia automatique arrive avec le module 8.';
+      : 'Retirez d\'abord les actions que vous refusez (secteur, conviction, boycott…). Le filtre charia automatique arrivera bientôt.';
     etape(4);
   }
   async function recalculer() {

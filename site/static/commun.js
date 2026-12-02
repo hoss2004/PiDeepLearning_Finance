@@ -113,8 +113,8 @@
   }
 
   /* ---------------- En-tête et pied de page ---------------- */
-  const PAGES = [['/', 'Accueil'], ['/dividendes', 'Dividendes', 'M6'], ['/portefeuille', 'Portefeuille', 'M7'],
-                 ['/marche', 'Marché'], ['/assistant', 'Assistant', 'M9'], ['/#plateforme', 'Modules']];
+  const PAGES = [['/', 'Accueil'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
+                 ['/marche', 'Marché'], ['/assistant', 'Assistant'], ['/#plateforme', 'Modules']];
   function entete() {
     const h = $('#header'); if (!h) return;
     const ici = location.pathname.replace(/\/$/, '') || '/';
@@ -143,8 +143,8 @@
     f.innerHTML = `<div class="wrap"><div class="cols">
       <div><a href="/" class="logo">${logo} InvestIQ</a><p style="margin-top:14px;max-width:30ch;color:var(--muted)">Comprendre la Bourse de Tunis avant d'investir. Projet Smart Investment.</p></div>
       <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li></ul></div>
-      <div><h5>Modules</h5><ul>${MODULES.slice(0, 5).map(m => `<li><a href="${lienModule(m)}">${m.n} · ${esc(m.court)}</a></li>`).join('')}</ul></div>
-      <div><h5>&nbsp;</h5><ul>${MODULES.slice(5).map(m => `<li><a href="${lienModule(m)}">${m.n} · ${esc(m.court)}</a></li>`).join('')}</ul></div>
+      <div><h5>Modules</h5><ul>${MODULES.slice(0, 5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
+      <div><h5>&nbsp;</h5><ul>${MODULES.slice(5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
     </div><div class="base"><span>InvestIQ informe, il ne conseille pas. La décision d'investir vous appartient.</span><span>Sources : BVMT · CMF · BCT · cours au <span id="dateCours">31/12/2025</span></span></div></div>`;
   }
 

@@ -1,4 +1,4 @@
-/* InvestIQ — page Dividendes (module 6) : recherche, fiche action, prévision 1 à 5 ans, opportunités */
+/* InvestIQ — page Dividendes : recherche, fiche action, prévision 1 à 5 ans, opportunités */
 (() => {
   const {$, $$, fr, pct, esc, norm, icon, panier, toast, marche, recherche, htmlRecherche, anim, G} = IQ;
   const sigIcon = {favorable: icon.up, attention: icon.warn, negatif: icon.down, neutre: icon.flat};
@@ -53,7 +53,7 @@
         <div class="kpis">
           <div class="kpi"><small>Dernier cours</small><b class="num">${fr(A.cours, 2)} DT</b>${A.variation_cours_annee != null ? `<span class="d ${A.variation_cours_annee >= 0 ? 'up' : 'down'}">${A.variation_cours_annee >= 0 ? '+' : ''}${pct(A.variation_cours_annee)} en 2025</span>` : ''}</div>
           <div class="kpi"><small>Dividende voté ${M.dernier_exercice}</small><b class="num">${fr(A.dernier_dividende)} DT</b></div>
-          <div class="kpi"><small>Liquidité · module 2</small><b class="num">${A.liquidite ?? '—'}<span style="font-size:13px;color:var(--muted)">/100</span></b><span class="d" style="color:var(--muted)">${A.liquidite_niveau}</span></div>
+          <div class="kpi"><small>Liquidité</small><b class="num">${A.liquidite ?? '—'}<span style="font-size:13px;color:var(--muted)">/100</span></b><span class="d" style="color:var(--muted)">${A.liquidite_niveau}</span></div>
         </div>
       </div>
       <div class="grid-fiche">
@@ -89,7 +89,7 @@
         </div>
       </div>
       <div class="panel sources">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:baseline"><span class="eyebrow">Dividendes votés, lus dans les bulletins</span><span class="note">Module 1 (OCR, TATR) puis RAG + LLM, vérifiés par des règles</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:baseline"><span class="eyebrow">Dividendes votés, lus dans les bulletins</span><span class="note">OCR, TATR puis RAG + LLM, vérifiés par des règles</span></div>
         <div class="src-list">${A.historique.slice().reverse().map(h => `<div class="src"><div class="y"><span>Exercice ${h.exercice}</span><span class="num">${fr(h.dpa)} DT</span></div>${h.citation ? `<q>${esc(h.citation)}</q>` : ''}<div class="ref">Confiance ${esc(h.confiance)}${h.paiement ? ' · paiement ' + esc(h.paiement) : ''}${h.bulletin ? ' · réf. ' + esc(h.bulletin) + (h.page ? ' p.' + h.page : '') : ''}</div></div>`).join('')}</div>
       </div>`;
     dessiner(animer);

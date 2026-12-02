@@ -91,11 +91,11 @@
       cell('Plus haut 1 an', fr(s.haut_an, 2)), cell('Plus bas 1 an', fr(s.bas_an, 2)),
       cell('Variation 1 an', s.variation_an == null ? '—' : (s.variation_an >= 0 ? '+' : '') + pct(s.variation_an), s.variation_an >= 0 ? 'up' : 'down'),
       cell('Volatilité annuelle', pct(s.volatilite)), cell('Volume moyen', s.volume_moyen == null ? '—' : Math.round(s.volume_moyen).toLocaleString('fr-FR')),
-      D.mnemo ? cell('Liquidité · M2', liq == null ? '—' : `${liq}/100`) : ''].join('');
+      D.mnemo ? cell('Liquidité', liq == null ? '—' : `${liq}/100`) : ''].join('');
     $('#cNotes').innerHTML = (D.notes || []).map(n => `<p class="note warn" style="margin-top:10px">${esc(n)}</p>`).join('');
     const dv = D.dividende;
     $('#cDiv').innerHTML = dv ? `
-      <div class="mk-divcard"><div><small>Dividende prévu · exercice ${dv.exercice} · module 6</small>
+      <div class="mk-divcard"><div><small>Dividende prévu · exercice ${dv.exercice}</small>
         <b class="num">${fr(dv.prevu)} DT</b><span class="pill ${dv.tendance}">${esc(dv.tendance)}</span>
         <span class="note">dernier voté ${fr(dv.dernier)} DT${dernier ? ` · rendement ${pct(dv.prevu / dernier)}` : ''}</span></div>
         <div class="actions-row"><a class="btn btn-solid btn-sm" href="/dividendes?isin=${D.isin}">Voir la prévision</a>

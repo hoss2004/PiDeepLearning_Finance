@@ -97,7 +97,7 @@ def futur() -> pd.DataFrame:
 
 @lru_cache(maxsize=1)
 def liquidite() -> pd.DataFrame:
-    """Aperçu du module 2 : score de liquidité 0-100 (rang de la part de séances échangées et des capitaux moyens)."""
+    """Score de liquidité 0-100 (rang de la part de séances échangées et des capitaux moyens)."""
     mk = MK()
     d = pd.DataFrame({"part_seances": mk.echange.mean(), "capitaux_moyens": mk.capitaux.mean()})
     d["score"] = (100 * (d["part_seances"].rank(pct=True) + d["capitaux_moyens"].rank(pct=True)) / 2).round()
@@ -385,7 +385,7 @@ def api_marche_liste():
     actions = []
     for a in tr.liste():
         a = dict(a)
-        if a["isin"] in prev.index:                    # lien avec le module 6
+        if a["isin"] in prev.index:                    # lien avec la prévision du dividende
             a["dividende_prevu"] = _num(prev.loc[a["isin"], "dpa_predit"])
             a["tendance"] = prev.loc[a["isin"], "classe_predite"]
         liq = liquidite().reindex([a["isin"]])["score"].iloc[0] if a["isin"] in liquidite().index else None

@@ -19,11 +19,11 @@ python -m uvicorn serveur:app --app-dir site --port 8600
 | Page | Adresse | Contenu | État |
 |---|---|---|---|
 | Accueil | `/` | le constat (chiffres de la phase d'investigation), les 9 modules, les prévisions en direct, le chemin en 4 gestes, la méthode | — |
-| Dividendes | `/dividendes` | recherche, fiche action (prévision 1 à 5 ans, fourchette, scénario, sources), suggestions, opportunités | module 6 en ligne |
-| Portefeuille | `/portefeuille` | ① décrire (LLM) ② calculer (Black-Litterman) ③ comprendre (explication vérifiée, veille des risques) ④ décider (retirer des actions, recalculer, investir ou non) | module 7 + 07b en ligne |
+| Dividendes | `/dividendes` | recherche, fiche action (prévision 1 à 5 ans, fourchette, scénario, sources), suggestions, opportunités | en ligne |
+| Portefeuille | `/portefeuille` | ① décrire (LLM) ② calculer (Black-Litterman) ③ comprendre (explication vérifiée, veille des risques) ④ décider (retirer des actions, recalculer, investir ou non) | en ligne |
 | Marché | `/marche` | TUNINDEX et chaque action en bougies (TradingView Lightweight Charts), jour ou semaine, MM 20 / MM 50, volumes, plus haut / plus bas sur 1 an, volatilité, liquidité, dividende prévu. Données : `python telecharger_trading.py` les copie dans `data/trading/` | en ligne |
-| Assistant | `/assistant` | RAG sur 33 637 extraits du CMF + Qwen local, sources à côté | module 9, français |
-| Modules | `/module/1` à `/module/9` | objectif, modèles prévus, avancement, liens entre modules (aperçu de liquidité pour le 2, méthode charia pour le 8) | 1–5 et 8 en développement |
+| Assistant | `/assistant` | RAG sur 33 637 extraits du CMF + Qwen local, sources à côté | en ligne, français |
+| Modules | `/module/1` à `/module/9` | objectif, modèles prévus, avancement, liens entre modules (aperçu de liquidité, méthode charia) | en développement |
 
 La sélection d'actions (« Ajouter au portefeuille ») est gardée dans le navigateur et suit l'utilisateur d'une page à
 l'autre. « J'investis » télécharge un ordre d'achat en CSV : InvestIQ ne passe aucun ordre.

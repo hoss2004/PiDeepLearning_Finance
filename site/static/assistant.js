@@ -1,4 +1,4 @@
-/* InvestIQ — page Assistant (module 9) : RAG sur les bulletins du CMF + Qwen local */
+/* InvestIQ — page Assistant : RAG sur les bulletins du CMF + Qwen local */
 (() => {
   const {$, $$, esc, post, lireFlux, marche, anim} = IQ;
   anim.page(); anim.reveals();

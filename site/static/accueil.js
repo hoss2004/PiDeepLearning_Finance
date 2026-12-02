@@ -19,13 +19,13 @@
   $('#track').innerHTML = PILIERS.map((p, i) => `
     <article class="pillar ${p.live ? 'live' : ''}">
       <span class="big-n" aria-hidden="true">0${i + 1}</span>
-      <span class="k">${esc(p.k)} · module${p.mods.length > 1 ? 's' : ''} ${p.mods.join(' · ')}</span>
+      <span class="k">${esc(p.k)}</span>
       <h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
-      <ul>${p.mods.map(n => MODULES[n - 1]).map(m => `<li><a href="${lienModule(m)}"><span>M${m.n}</span><span>${esc(m.court)}</span>${st(m)}</a></li>`).join('')}</ul>
+      <ul>${p.mods.map(n => MODULES[n - 1]).map(m => `<li><a href="${lienModule(m)}"><span>${esc(m.court)}</span>${st(m)}</a></li>`).join('')}</ul>
     </article>`).join('') + `
     <article class="pillar end">
       <span class="k">Tout est relié</span>
-      <h3>Les modules 6 et 7 sont en ligne.</h3>
+      <h3>Dividendes et portefeuille sont en ligne.</h3>
       <p>Commencez par une action, finissez par un portefeuille.</p>
       <a class="btn btn-solid" href="/dividendes" style="margin-top:8px">Essayer maintenant</a>
     </article>`;
@@ -49,7 +49,7 @@
     const C = M.controle;
     $('#trust').innerHTML = `
       <div class="fact" data-reveal><b class="num"><span data-to="${Math.round(C.tendance_juste * 100)}">${Math.round(C.tendance_juste * 100)}</span><small>%</small></b><p>des tendances (hausse, stable, baisse, aucun) bien prévues sur ${C.nb} prévisions faites sans connaître l'année.</p><cite>Contrôle année par année, notebook 06d</cite></div>
-      <div class="fact" data-reveal><b class="num"><span data-to="${C.erreur_modele}" data-dec="2">${fr(C.erreur_modele, 2)}</span><small>DT</small></b><p>d'erreur moyenne sur le dividende, contre ${fr(C.erreur_naive, 2)} DT pour la règle « comme l'an dernier ». C'est notre prochain chantier.</p><cite>Objectif du module 6 : moins de 15 %</cite></div>
+      <div class="fact" data-reveal><b class="num"><span data-to="${C.erreur_modele}" data-dec="2">${fr(C.erreur_modele, 2)}</span><small>DT</small></b><p>d'erreur moyenne sur le dividende, contre ${fr(C.erreur_naive, 2)} DT pour la règle « comme l'an dernier ». C'est notre prochain chantier.</p><cite>Objectif : moins de 15 %</cite></div>
       <div class="fact" data-reveal><b class="num" style="font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;font-weight:400">${esc(M.modele)}</b><p>Appris sur ${M.nb_exemples} exemples (2016–${M.dernier_exercice}) et choisi parmi six modèles. La fourchette vient de 400 trajectoires simulées.</p><cite>Modèle retenu, enregistré au 06d</cite></div>`;
     anim.reveals($('#trust')); anim.compteurs($('#trust'));
   }).catch(() => { $('#marquee').innerHTML = '<div class="tick"><span class="t1">Serveur injoignable</span><span class="t3">Lancez le serveur InvestIQ puis rechargez.</span></div>'; });
