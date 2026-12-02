@@ -1,0 +1,31 @@
+{% extends "ownership/base.html" %}
+{% block title %}{{ c.title|default:"Conversation" }}{% endblock %}
+{% block page %}
+<h1>Conversation</h1>
+<p class="muted small">{{ c.profile }} {{ c.model }} · started {{ c.created|date:"Y-m-d H:i" }} · data of {{ c.data_date }} · <a href="{% url 'ownership:chat-pdf' c.id %}">PDF report</a> · <a href="{% url 'ownership:assistant' %}">new conversation</a></p>
+<div id="turns">{% for t, html in turns %}{% include "ownership/_turn.html" %}{% endfor %}</div>
+{% with last=turns|last %}{% if last.0.suggestions %}<p class="suggest small" id="suggest">Next: {% for s in last.0.suggestions %}<button type="button" data-q="{{ s }}">{{ s }}</button>{% endfor %}</p>{% endif %}{% endwith %}
+<form method="post" action="{% url 'ownership:chat-ask' c.id %}" id="ask" class="box">{% csrf_token %}
+  <textarea name="question" rows="2" style="width:100%" placeholder="a follow-up question" required></textarea>
+  <button>Ask</button> <span id="wait" class="muted small"></span>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+// Ask without reloading the page; the plain form still works without JavaScript.
+const form = document.getElementById("ask"), wait = document.getElementById("wait");
+document.querySelectorAll("#suggest button").forEach(b => b.onclick = () => { form.question.value = b.dataset.q; form.requestSubmit(); });
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const q = form.question.value.trim(); if (!q) return;
+  form.querySelector("button").disabled = true; wait.textContent = "looking it up…";
+  try {
+    const r = await fetch(form.action, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json",
+      "X-CSRFToken": form.csrfmiddlewaretoken.value}, body: JSON.stringify({question: q})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    location.hash = "turn-" + d.position; location.reload();
+  } catch (e) { wait.textContent = "error: " + e.message; form.querySelector("button").disabled = false; }
+});
+</script>
+{% endblock %}

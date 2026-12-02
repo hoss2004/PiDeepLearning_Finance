@@ -1,0 +1,30 @@
+/* Placeholder styling of the ownership app, scoped to .ownership (no effect on the rest of the site). */
+.ownership { --ink: #1d232b; --muted: #5d6875; --line: #dde2e8; --soft: #f5f7f9; --accent: #1f5fa8;
+             --now: #1d7a46; --ended: #8a8f96; --unknown: #a26a00; color: var(--ink); }
+.ownership * { box-sizing: border-box; }
+.ownership .subnav { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 0 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.ownership .subnav a { color: var(--muted); text-decoration: none; } .ownership .subnav a:hover { color: var(--accent); }
+.ownership a { color: var(--accent); }
+.ownership h1 { font-size: 24px; margin: 8px 0 4px; } .ownership h2 { font-size: 18px; margin: 24px 0 8px; }
+.ownership table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 14px; }
+.ownership th, .ownership td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ownership th { background: var(--soft); font-weight: 600; }
+.ownership td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ownership .muted { color: var(--muted); } .ownership .small { font-size: 12px; }
+.ownership .status-now, .ownership .status-current { color: var(--now); } .ownership .status-ended { color: var(--ended); }
+.ownership .status-unknown { color: var(--unknown); }
+.ownership form.inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0 16px; }
+.ownership form.inline label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+.ownership input, .ownership select, .ownership textarea, .ownership button { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; }
+.ownership button { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+.ownership .box { border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; margin: 12px 0; }
+.ownership .messages { list-style: none; padding: 0; } .ownership .messages li { padding: 8px 12px; background: var(--soft); border-left: 3px solid var(--accent); margin: 4px 0; }
+.ownership .messages li.error { border-color: #b3261e; }
+.ownership details summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.ownership blockquote { margin: 4px 0; padding: 4px 8px; border-left: 3px solid var(--line); color: var(--muted); font-size: 13px; }
+.ownership pre { background: var(--soft); padding: 12px; overflow-x: auto; font-size: 12px; white-space: pre-wrap; }
+.ownership .turn { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; } .ownership .question { font-weight: 600; }
+.ownership .suggest button { background: var(--soft); color: var(--ink); border-color: var(--line); margin: 2px; }
+.ownership .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.ownership .grid .box { margin: 0; } .ownership .big { font-size: 22px; font-weight: 700; }
+@media (max-width: 700px) { .ownership table { display: block; overflow-x: auto; } }

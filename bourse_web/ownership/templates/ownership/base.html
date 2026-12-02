@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load static %}
+{% block head %}<link rel="stylesheet" href="{% static 'ownership/style.css' %}">{% endblock %}
+{% block content %}<div class="ownership">
+<nav class="subnav">
+  <a href="{% url 'ownership:home' %}"><b>Ownership &amp; contagion</b></a>
+  <a href="{% url 'ownership:listed' %}">Listed companies</a>
+  <a href="{% url 'ownership:search' %}">Search</a>
+  <a href="{% url 'ownership:connections' %}">Connections</a>
+  <a href="{% url 'ownership:pairs' %}">Listed pairs</a>
+  <a href="{% url 'ownership:shocks' %}">Price shocks</a>
+  <a href="{% url 'ownership:forecast' %}">Forecast</a>
+  <a href="{% url 'ownership:assistant' %}">Assistant</a>
+  {% if user.is_staff %}<a href="{% url 'ownership:updates' %}">Data updates</a>{% endif %}
+</nav>
+{% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% block page %}{% endblock %}
+</div>{% endblock %}

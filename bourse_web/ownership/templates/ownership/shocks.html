@@ -1,0 +1,14 @@
+{% extends "ownership/base.html" %}{% load ownership_tags %}
+{% block title %}Price shocks{% endblock %}
+{% block page %}
+<h1>Price shocks</h1>
+<p class="muted">Days (or 3 days) when a share moved at least 3 times its usual daily swing beyond the market. The cause comes from an AI reading of the documents of those days, checked: the quote must be in the document.</p>
+<form class="inline"><label>Direction<select name="direction"><option value="">all</option><option value="down" {% if f.direction == "down" %}selected{% endif %}>falls</option><option value="up" {% if f.direction == "up" %}selected{% endif %}>rises</option></select></label>
+<label>Cause<select name="cause"><option value="">all</option>{% for c in causes %}<option value="{{ c }}" {% if c == f.cause %}selected{% endif %}>{{ c|plain }}</option>{% endfor %}</select></label>
+<label>Year<input name="year" value="{{ f.year }}" size="5"></label><button>Filter</button></form>
+<table><thead><tr><th>Date</th><th>Company</th><th class="num">Move vs market</th><th>Cause</th><th>Summary</th></tr></thead><tbody>
+{% for s in page %}<tr><td>{{ s.date }}</td><td><a href="{{ s.security_id|entity_url }}">{{ s.name }}</a></td><td class="num">{{ s.move|pct }}</td>
+<td>{{ s.cause|plain }}{% if s.verified == "1" %} ✓{% endif %}</td><td class="small">{{ s.summary }}{% if s.quote %}<details><summary>{{ s.doc|docname }} {{ s.doc_date }}</summary><blockquote>{{ s.quote }}</blockquote></details>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No shocks.</td></tr>{% endfor %}</tbody></table>
+{% include "ownership/_pager.html" %}
+{% endblock %}

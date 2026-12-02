@@ -1,0 +1,25 @@
+{% extends "ownership/base.html" %}{% load ownership_tags %}
+{% block title %}Forecast{% endblock %}
+{% block page %}
+<h1>If a share moves: what happens to the companies tied to it</h1>
+<form class="inline"><label>Company<input name="company" value="{{ company }}" required></label>
+<label>Its move (%)<input name="shock" type="number" step="0.5" value="{{ shock|floatformat:"-1" }}"></label>
+<label>On (empty = today)<input type="date" name="date" value="{{ date }}"></label><button>Forecast</button></form>
+{% if err %}<ul class="messages"><li class="error">{{ err }}</li></ul>{% endif %}
+{% if res %}{% if res.error %}<ul class="messages"><li class="error">{{ res.error }} {% for c in res.candidates %}<a href="?company={{ c.id|urlencode }}&shock={{ shock }}">{{ c.name }}</a> {% endfor %}</li></ul>
+{% else %}<p><b>{{ res.scenario }}</b> <span class="muted">(ties in force on {{ res.date }})</span></p>
+<table><thead><tr><th>Company</th><th>Tie used</th><th class="num">Expected move, 6 days</th><th>95 % range</th><th class="num">Already on the first day</th><th>Next official publication</th></tr></thead><tbody>
+{% for r in res.forecasts %}<tr><td><a href="{{ r.id|entity_url }}">{{ r.company }}</a></td><td>{{ r.tie_used }}</td><td class="num">{{ r.expected_move_pct_6_days }} %</td>
+<td>{{ r.range_95_pct.0 }} % to {{ r.range_95_pct.1 }} %</td><td class="num">{% if r.percent_of_that_move_on_day_0 is not None %}{{ r.percent_of_that_move_on_day_0 }} %{% endif %}</td><td>{{ r.next_official_publication }}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No listed company tied to it through a kind of tie with a measured effect.</td></tr>{% endfor %}</tbody></table>
+{% if res.tied_but_no_measurable_effect %}<p class="small muted">Tied, but through ties with no measurable effect: {{ res.tied_but_no_measurable_effect|join:", " }}</p>{% endif %}
+<p class="small muted">{{ res.note }}</p>{% endif %}{% endif %}
+<h2>How much of a move passes on, by kind of tie</h2>
+<p class="small muted">Measured on past price shocks of listed companies (2004-2026): when a company's share moved beyond
+the market, a company tied to it this way moved on average by this part of that move. Other kinds of tie (minority
+stakes, business ties, shared shareholders or auditors, a shared board member when prices fall) showed no measurable
+effect and are not used.</p>
+<table><thead><tr><th>Tie</th><th class="num">Part of the move passed on (6 days)</th><th class="num">Of which on the first day</th><th class="num">Past cases</th></tr></thead><tbody>
+{% for p in passthrough %}<tr><td>{{ p.tie }}</td><td class="num">{{ p.passed_on|pct }}</td><td class="num">{{ p.first_day|pct }}</td><td class="num">{{ p.cases|num:0 }}</td></tr>{% endfor %}</tbody></table>
+<p><a href="{% url 'ownership:exposure' %}">Deep search: which troubles can reach a company?</a></p>
+{% endblock %}

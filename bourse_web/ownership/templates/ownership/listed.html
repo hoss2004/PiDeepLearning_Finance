@@ -1,0 +1,10 @@
+{% extends "ownership/base.html" %}{% load ownership_tags %}
+{% block title %}Listed companies{% endblock %}
+{% block page %}
+<h1>Listed companies</h1>
+<form class="inline"><label>Sector<select name="sector" onchange="this.form.submit()"><option value="">all</option>
+{% for s in sectors %}<option {% if s == sector %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label></form>
+<table><thead><tr><th>Company</th><th>Ticker</th><th>Sector</th><th class="num">Link records</th></tr></thead><tbody>
+{% for c in companies %}<tr><td><a href="{{ c.node_id|entity_url }}">{{ c.name }}</a></td><td>{{ c.ticker }}</td><td>{{ c.sector }}</td><td class="num">{{ c.n }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

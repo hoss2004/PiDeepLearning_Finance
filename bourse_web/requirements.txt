@@ -1,0 +1,12 @@
+django>=5.2          # tested with 6.1
+pandas
+numpy
+rapidfuzz            # names typed by people (typos), name matching
+requests             # the sources' websites, the assistant's online model
+# ---- the data collector (python manage.py ownership_update; not needed to only serve the pages) ----
+beautifulsoup4       # web pages of the sources
+lxml
+pymupdf              # PDF bulletins and declarations
+kaggle               # AI reading of new documents on Kaggle (only with KAGGLE_API_TOKEN)
+# gunicorn           # to serve on a server
+# psycopg[binary]    # only with PostgreSQL (POSTGRES_DB in .env)

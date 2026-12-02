@@ -1,0 +1,15 @@
+{% extends "ownership/base.html" %}
+{% block title %}Connections{% endblock %}
+{% block page %}
+<h1>How are two connected?</h1>
+<form class="inline"><label>From<input name="a" value="{{ a }}" required></label><label>To<input name="b" value="{{ b }}" required></label>
+<label>Through people<select name="people"><option value="1">yes</option><option value="0" {% if people == "0" %}selected{% endif %}>no</option></select></label>
+<label>Through funds<select name="funds"><option value="">no</option><option value="1" {% if funds == "1" %}selected{% endif %}>yes</option></select></label><button>Find</button></form>
+{% if res %}{% if res.error %}<ul class="messages"><li class="error">{{ res.error }}
+{% if res.candidates_a %}<br>From — did you mean: {% for c in res.candidates_a %}<a href="?a={{ c.id|urlencode }}&b={{ b|urlencode }}">{{ c.name }}</a> {% endfor %}{% endif %}
+{% if res.candidates_b %}<br>To — did you mean: {% for c in res.candidates_b %}<a href="?a={{ a|urlencode }}&b={{ c.id|urlencode }}">{{ c.name }}</a> {% endfor %}{% endif %}</li></ul>
+{% else %}<p class="muted">{{ res.n_chains_found }} chain(s) of {{ res.steps }} step(s). {{ res.note }}</p>
+{% for ch in res.chains %}<div class="box"><b>{{ ch.path|join:" → " }}</b> <span class="muted small">weakest step {{ ch.strength_of_weakest_step }}</span>
+<ol>{% for s in ch.steps %}<li>{{ s.says }} <span class="status-{{ s.status }} small">{{ s.status }}</span>{% include "ownership/_evidence.html" with ev=s.evidence %}</li>{% endfor %}</ol></div>
+{% empty %}<p>No chain found.</p>{% endfor %}{% endif %}{% endif %}
+{% endblock %}

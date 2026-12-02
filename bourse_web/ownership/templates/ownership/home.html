@@ -1,0 +1,22 @@
+{% extends "ownership/base.html" %}
+{% block title %}Ownership &amp; contagion{% endblock %}
+{% block page %}
+<h1>Tunisian companies and their ties</h1>
+<p class="muted">Listed companies on the Tunis stock exchange and the companies, people and funds around them: owners,
+subsidiaries, boards, loans, business ties, auditors — each with its documents. Plus price shocks and their causes, and
+forecasts of how a move spreads to linked companies.</p>
+{% if not ready %}<ul class="messages"><li class="error">The data folder is not installed: <code>python manage.py ownership_data install &lt;archive&gt;</code>.</li></ul>{% endif %}
+<form class="inline" action="{% url 'ownership:search' %}"><input name="q" placeholder="company, person, ticker…" size="40" autofocus><button>Search</button></form>
+{% if m %}<div class="grid">
+  <div class="box"><div class="big">{{ m.nodes }}</div>companies, people, funds</div>
+  <div class="box"><div class="big">{{ m.edges }}</div>link records</div>
+  <div class="box"><div class="big">{{ m.last_price_day }}</div>last price day</div>
+  <div class="box"><div class="big">{{ m.exported|slice:":10" }}</div>data updated</div>
+</div>{% endif %}
+<ul>
+  <li><a href="{% url 'ownership:assistant' %}">Ask a question</a> in plain language (French or English): answers with sources, PDF of the conversation.</li>
+  <li><a href="{% url 'ownership:listed' %}">Listed companies</a>, then a company page: owners, holdings, board, loans, business, auditors, group, market.</li>
+  <li><a href="{% url 'ownership:connections' %}">How are two connected?</a></li>
+  <li><a href="{% url 'ownership:forecast' %}">If a share moves</a>: expected moves of the linked companies.</li>
+</ul>
+{% endblock %}

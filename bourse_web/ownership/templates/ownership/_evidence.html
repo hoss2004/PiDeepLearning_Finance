@@ -1,0 +1,4 @@
+{% load ownership_tags %}{% if ev %}<details><summary>{{ ev|length }} source{{ ev|length|pluralize }}</summary>
+{% for x in ev %}<div class="small"><b>{{ x.ref }}</b> {{ x.source|docname }} — {% with l=x.link|weblink %}{% if l %}<a href="{{ l }}" target="_blank" rel="noopener">{{ x.doc|docname }}</a>{% else %}{{ x.doc|docname }}{% endif %}{% endwith %} {{ x.date }}
+{% if x.quote %}<blockquote>{{ x.quote }}</blockquote>{% endif %}</div>{% endfor %}
+</details>{% endif %}

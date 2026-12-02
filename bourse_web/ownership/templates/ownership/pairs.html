@@ -1,0 +1,12 @@
+{% extends "ownership/base.html" %}{% load ownership_tags %}
+{% block title %}Listed pairs{% endblock %}
+{% block page %}
+<h1>Pairs of listed companies</h1>
+<form class="inline"><label>Kind<select name="link"><option value="">all</option>{% for l in links %}<option value="{{ l }}" {% if l == link %}selected{% endif %}>{{ l|plain }}</option>{% endfor %}</select></label>
+<label>Status<select name="status"><option value="">all</option><option {% if status == "current" %}selected{% endif %}>current</option><option {% if status == "unknown" %}selected{% endif %}>unknown</option><option {% if status == "ended" %}selected{% endif %}>ended</option></select></label><button>Filter</button></form>
+<table><thead><tr><th>A</th><th>B</th><th>Tie</th><th>Through</th><th class="num">Value</th><th>Date</th><th>Status</th><th>Same time</th></tr></thead><tbody>
+{% for p in page %}<tr><td><a href="{{ p.a|entity_url }}">{{ p.a_name }}</a></td><td><a href="{{ p.b|entity_url }}">{{ p.b_name }}</a></td><td>{{ p.link|plain }}</td><td>{{ p.via_name }}</td>
+<td class="num">{{ p.value }}</td><td>{{ p.date }}</td><td class="status-{{ p.status }}">{{ p.status }}</td><td>{% if p.overlap == "1" or p.overlap == 1 %}yes{% elif p.overlap == "0" or p.overlap == 0 %}no{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% include "ownership/_pager.html" %}
+{% endblock %}

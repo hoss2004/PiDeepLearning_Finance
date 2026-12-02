@@ -1,0 +1,17 @@
+{% extends "ownership/base.html" %}
+{% block title %}Assistant{% endblock %}
+{% block page %}
+<h1>Ask a question</h1>
+<p class="muted">Plain language, French or English, typos are fine: "qui détient SOTEMAIL ?", "how is BIAT linked to STAR?",
+"what happens to its subsidiaries if SFBT falls 10 %?". Every fact comes from the data, with its sources.</p>
+<form method="post" action="{% url 'ownership:assistant-new' %}" class="box">{% csrf_token %}
+  <textarea name="question" rows="3" style="width:100%" placeholder="your question" required>{{ request.GET.q }}</textarea>
+  <p><label class="small muted">Model <select name="profile">{% for k, l in profiles %}<option value="{{ k }}" {% if k == default_profile %}selected{% endif %}>{{ k }} — {{ l }}</option>{% endfor %}</select></label>
+  <button>Ask</button> <span class="muted small">with the online model an answer takes 5-60 s</span></p>
+</form>
+<h2>Your conversations</h2>
+<table><thead><tr><th>First question</th><th>Model</th><th>Last</th><th></th></tr></thead><tbody>
+{% for c in chats %}<tr><td><a href="{{ c.get_absolute_url }}">{{ c.title|default:c.id }}</a></td><td>{{ c.profile }} {{ c.model }}</td><td>{{ c.updated|date:"Y-m-d H:i" }}</td>
+<td><a href="{% url 'ownership:chat-pdf' c.id %}">PDF</a></td></tr>
+{% empty %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

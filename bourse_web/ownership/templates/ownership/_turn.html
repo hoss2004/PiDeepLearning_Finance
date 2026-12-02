@@ -1,0 +1,8 @@
+<div class="turn" id="turn-{{ t.position }}">
+  <div class="question">{{ t.question }}</div>
+  <div class="answer">{{ html|safe }}</div>
+  {% if t.citation_check.not_from_tools %}<ul class="messages"><li class="error">References no lookup returned: {{ t.citation_check.not_from_tools|join:", " }}</li></ul>{% endif %}
+  {% if t.sources %}<details><summary>{{ t.sources|length }} source{{ t.sources|length|pluralize }}</summary>
+  {% for s in t.sources %}<div class="small" id="R-{{ s.ref }}"><b>{{ s.ref }}</b> {{ s.source }} — {{ s.doc }} {{ s.date }}{% if s.quote %}<blockquote>{{ s.quote }}</blockquote>{% endif %}</div>{% endfor %}</details>{% endif %}
+  <p class="muted small">{{ t.seconds }} s · tools: {{ t.tools|join:", " }}</p>
+</div>

@@ -1,0 +1,49 @@
+{% extends "ownership/base.html" %}{% load ownership_tags %}
+{% block title %}{{ ov.name }}{% endblock %}
+{% block page %}
+<h1>{{ ov.name }}</h1>
+<p class="muted">{{ ov.kind|plain }}{% if ov.ticker %} · {{ ov.ticker }}{% endif %}{% if ov.sector %} · {{ ov.sector }}{% endif %}
+{% if ov.registry_id %} · registry id {{ ov.registry_id }}{% endif %}{% if ov.created %} · created {{ ov.created }}{% endif %}
+{% if ov.closure_stage %} · <b>{{ ov.closure_stage }} {{ ov.closure_date }}</b>{% endif %}{% if ov.insolvency_date %} · insolvency {{ ov.insolvency_date }}{% endif %}
+{% if ov.last_close %} · last close {{ ov.last_close }} TND ({{ ov.last_price_date }}){% endif %}
+{% if ov.next_official_publication %} · next publication {{ ov.next_official_publication }}{% endif %}</p>
+<p class="small"><a href="{% url 'ownership:records' id %}">all link records</a>
+{% if ov.kind == "listed" %} · <a href="{% url 'ownership:forecast' %}?company={{ id|urlencode }}">if its price moves</a> · <a href="{% url 'ownership:exposure' %}?company={{ id|urlencode }}">what can reach it</a>{% endif %}</p>
+
+<form class="inline"><label>Ties in force on<input type="date" name="date" value="{{ date }}"></label>
+<label><span><input type="checkbox" name="ended" value="1" {% if ended %}checked{% endif %}> show ended ties</span></label><button>Show</button>
+{% if date or ended %}<a href="?">now</a>{% endif %}</form>
+
+{% for s in sections %}
+<h2>{{ s.label }} <span class="muted small">({{ s.n }}{% if s.more %}, first {{ s.rows|length }}{% endif %})</span></h2>
+<table><thead><tr><th>Who</th><th>How</th><th class="num">Figure</th><th>Status</th><th>Period</th><th>Sources</th></tr></thead><tbody>
+{% for r in s.rows %}<tr>
+<td><a href="{{ r.other_id|entity_url }}">{{ r.other }}</a> <span class="muted small">{{ r.other_kind|plain }}</span></td>
+<td>{{ r.relation }}{% if r.role %} <span class="muted">({{ r.role }})</span>{% endif %}</td>
+<td class="num">{% if r.value is not None %}{{ r.value|num }} {{ r.unit }}{% if r.value_date %}<div class="muted small">{{ r.value_date }}</div>{% endif %}{% endif %}</td>
+<td class="status-{{ r.status|slice:':7' }}">{{ r.status }}</td>
+<td class="small">{% if r.since %}from {{ r.since }}{% endif %}{% if r.until %} to {{ r.until }}{% endif %}<div class="muted">last seen {{ r.last_seen }}</div></td>
+<td>{% include "ownership/_evidence.html" with ev=r.evidence %}<span class="muted small">{{ r.n_documents }} doc.</span></td>
+</tr>{% endfor %}</tbody></table>
+{% empty %}<p class="muted">No ties {% if date %}in force on {{ date }}{% else %}in force now{% endif %}.</p>{% endfor %}
+
+{% if group %}<h2>Business group of {{ group.top }} <span class="muted small">({{ group.n_members }} members, {{ group.listed_members }} listed)</span></h2>
+<p class="muted small">{{ group.note }}</p>
+<table><tbody>{% for m in group.members %}<tr><td style="padding-left:calc({{ m.level }} * 1.5em + 8px)"><a href="{{ m.id|entity_url }}">{{ m.name }}</a>{% if m.listed %} <b>listed</b>{% endif %}</td>
+<td class="num">{% if m.pct %}{{ m.pct|num }} %{% endif %}</td><td>{% include "ownership/_evidence.html" with ev=m.evidence %}</td></tr>{% endfor %}</tbody></table>{% endif %}
+
+{% if listed_ties.listed_companies %}<h2>Listed companies tied to it</h2>
+<table><thead><tr><th>Company</th><th>Now</th><th>Reasons</th></tr></thead><tbody>
+{% for c in listed_ties.listed_companies %}<tr><td><a href="{{ c.id|entity_url }}">{{ c.company }}</a></td><td>{{ c.tied_now|yesno:"yes,no" }}</td>
+<td class="small">{% for x in c.reasons|slice:":6" %}{{ x.link|plain }}{% if x.via %} via {{ x.via }}{% endif %}{% if x.value %} {{ x.value }}{% endif %} ({{ x.date }}, {{ x.status }}){% if not forloop.last %}; {% endif %}{% endfor %}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+
+{% if prices %}<h2>Market</h2>
+<table><thead><tr><th>Date</th><th class="num">Close</th><th class="num">Volume</th><th class="num">Turnover (TND)</th></tr></thead><tbody>
+{% for p in prices %}<tr><td>{{ p.date }}</td><td class="num">{{ p.close|num:3 }}</td><td class="num">{{ p.volume|num:0 }}</td><td class="num">{{ p.turnover_tnd|num:0 }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if shocks %}<h3>Price shocks</h3><table><thead><tr><th>Date</th><th>Direction</th><th class="num">3-day move vs market</th><th>Cause</th><th>Summary</th></tr></thead><tbody>
+{% for s in shocks %}<tr><td>{{ s.date }}</td><td>{{ s.direction }}</td><td class="num">{{ s.move_3_days_pct }} %</td><td>{{ s.cause|plain }}</td><td class="small">{{ s.summary }}{% include "ownership/_evidence.html" with ev=s.evidence %}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if dividends %}<h3>Dividends</h3><table><tbody>{% for d in dividends %}<tr><td>{{ d.ex_date }}</td><td class="num">{{ d.amount_tnd_per_share }} TND per share</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if publications.recent %}<h3>Official publications</h3><p class="small">Next: {{ publications.next|default:"–" }}</p><table><tbody>{% for p in publications.recent %}<tr><td>{{ p.published }}</td><td>{{ p.what|plain }}</td><td>{{ p.period_end }}</td><td class="small">{{ p.title }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% if events %}<h3>Official Gazette events</h3><table><tbody>{% for e in events %}<tr><td>{{ e.date }}</td><td>{{ e.event|plain }}</td><td>{{ e.stage|plain }}</td><td class="num">{% if e.capital_tnd %}capital {{ e.capital_tnd|num:0 }} TND{% endif %}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% endblock %}

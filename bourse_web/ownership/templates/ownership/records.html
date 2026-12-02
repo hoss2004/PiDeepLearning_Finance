@@ -1,0 +1,14 @@
+{% extends "ownership/base.html" %}{% load ownership_tags %}
+{% block title %}Records · {{ name }}{% endblock %}
+{% block page %}
+<h1>Link records of <a href="{{ id|entity_url }}">{{ name }}</a></h1>
+<form class="inline"><label>Type<select name="type"><option value="">all</option>{% for t in types %}<option value="{{ t }}" {% if t == request.GET.type %}selected{% endif %}>{{ t|plain }}</option>{% endfor %}</select></label>
+<label>Status<select name="status"><option value="">all</option><option {% if request.GET.status == "current" %}selected{% endif %}>current</option><option {% if request.GET.status == "unknown" %}selected{% endif %}>unknown</option><option {% if request.GET.status == "ended" %}selected{% endif %}>ended</option></select></label><button>Filter</button></form>
+<p class="muted">{{ page.paginator.count }} records, one per document.</p>
+<table><thead><tr><th>From</th><th>Type</th><th>To</th><th class="num">Value</th><th>Date</th><th>Status</th><th>Document</th><th>Quote</th></tr></thead><tbody>
+{% for l in rows %}<tr><td><a href="{{ l.src|entity_url }}">{{ l.src_name }}</a></td><td>{{ l.type|plain }}{% if l.role %} <span class="muted small">{{ l.role }}</span>{% endif %}</td>
+<td><a href="{{ l.dst|entity_url }}">{{ l.dst_name }}</a></td><td class="num">{{ l.value }} {{ l.unit }}</td><td>{{ l.date }}</td>
+<td class="status-{{ l.status }}">{{ l.status }}</td><td class="small">{{ l.evidence|doclabel|truncatechars:70 }}</td><td class="small">{{ l.quote|truncatechars:200 }}</td></tr>{% endfor %}
+</tbody></table>
+{% include "ownership/_pager.html" %}
+{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Project{% endblock %}</title>
+<style>
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #1d232b; }
+  .site-header { display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #dde2e8; }
+  .site-header a { color: #1d232b; text-decoration: none; } .site-header .user { margin-left: auto; font-size: 13px; color: #5d6875; }
+  .site-main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+  <a href="{% url 'home' %}"><b>Project</b></a>
+  <a href="{% url 'ownership:home' %}">Ownership &amp; contagion</a>
+  <span class="user">{% if user.is_authenticated %}{{ user.username }}
+    <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}<button>log out</button></form>{% endif %}</span>
+</header>
+<main class="site-main">{% block content %}{% endblock %}</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

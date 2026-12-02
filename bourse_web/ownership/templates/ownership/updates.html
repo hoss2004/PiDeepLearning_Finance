@@ -1,0 +1,28 @@
+{% extends "ownership/base.html" %}
+{% block title %}Data updates{% endblock %}
+{% block page %}
+<h1>Data updates</h1>
+<p class="muted">Only staff accounts see this page. The weekly update (<code>python manage.py ownership_update</code>, run by
+the server's timer) collects what is new on the sources, rebuilds the graph and the search index, then replaces the data
+the pages read in one go.</p>
+<div class="grid">
+  <div class="box"><div class="big">{{ m.exported|slice:":16"|default:"–" }}</div>data the pages show (exported)</div>
+  <div class="box"><div class="big">{{ st.started|default:"never" }}</div>last update started</div>
+  <div class="box"><div class="big">{{ st.finished|default:"–" }}</div>finished</div>
+  <div class="box"><div class="big">{% if st.steps %}{{ failed|length }}{% else %}–{% endif %}</div>steps failed</div>
+</div>
+{% if not st %}
+<p>No update has run yet. The collector's working folder is <code>{{ collector }}</code>
+(<code>OWNERSHIP_COLLECTOR_DIR</code>); it must hold a copy of the full collection before the first run (README).</p>
+{% else %}
+{% if failed %}<ul class="messages"><li class="error">Failed: {% for x in failed %}{{ x.step }}{% if not forloop.last %}, {% endif %}{% endfor %}.
+A source may have changed its pages: the other steps still ran, and the pages keep the last good data for that part.</li></ul>{% endif %}
+<table>
+  <tr><th>Step</th><th>Result</th><th>Time</th></tr>
+  {% for x in st.steps %}<tr><td>{{ x.step }}</td><td>{% if x.status == "ok" %}done{% elif x.status == "failed" %}<b>failed</b>{% else %}not due this week{% endif %}</td>
+  <td>{% if x.seconds is not None %}{{ x.seconds }} s{% endif %}</td></tr>{% endfor %}
+</table>
+<p class="muted">Free disk: {{ st.free_mb_before }} MB before, {{ st.free_mb_after|default:"–" }} MB after. Full log: <code>{{ st.log }}</code></p>
+{% if log_tail %}<details><summary>End of the log</summary><pre class="log">{{ log_tail }}</pre></details>{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "ownership/base.html" %}{% load ownership_tags %}
+{% block title %}What can reach it{% endblock %}
+{% block page %}
+<h1>Which companies' troubles can reach this one?</h1>
+<form class="inline"><label>Company<input name="company" value="{{ company }}" required></label>
+<label>When their share<select name="direction"><option value="down">falls</option><option value="up" {% if direction == "up" %}selected{% endif %}>rises</option></select></label>
+<label>On (empty = last trading day)<input type="date" name="date" value="{{ date }}"></label><button>Search</button></form>
+<p class="muted small">The first search after a data update takes about 10 seconds (price history loaded once).</p>
+{% if err %}<ul class="messages"><li class="error">{{ err }}</li></ul>{% endif %}
+{% if res %}
+<p><b>{{ res.company }}</b> on {{ res.date }}{% if res.own %}: its own share moved {{ res.own.move_6d|pct }} beyond the market in the last 6 trading days{% endif %}.</p>
+
+<h2>Listed companies whose {% if res.direction == "down" %}fall{% else %}rise{% endif %} can reach it</h2>
+{% if res.sources %}
+<p class="small muted">Share of their move expected to pass on to {{ res.company }} within 6 days. One step = an effect measured on past
+shocks; through other companies the steps are multiplied (not measured as such, so less certain).</p>
+<table><thead><tr><th class="num">Passes on</th><th>Company</th><th>How it is tied to {{ res.company }}</th></tr></thead><tbody>
+{% for s in res.sources|slice:":25" %}<tr><td class="num">{{ s.weight|pct:2 }}</td><td><a href="{{ s.source|entity_url }}">{{ s.source_name }}</a></td>
+<td class="small">{% for x in s.steps_list %}{% if not forloop.first %}, then {% endif %}{{ x.tie|plain }} with {% if forloop.last %}{{ res.company }}{% else %}<a href="{{ x.id|entity_url }}">{{ x.name }}</a>{% endif %}{% endfor %}
+{% if not s.measured %} <span class="muted">(through {{ s.steps|add:"-1" }} other compan{{ s.steps|add:"-1"|pluralize:"y,ies" }})</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% if res.sources|length > 25 %}<p class="small muted">… and {{ res.sources|length|add:"-25" }} more with a smaller effect.</p>{% endif %}
+
+<h2>{% if res.direction == "down" %}Falling{% else %}Rising{% endif %} now</h2>
+<p class="small muted">Among them, those whose share {% if res.direction == "down" %}fell{% else %}rose{% endif %} unusually in the last {{ res.days }} trading days
+(a 6-day move at least twice its usual size, or a price shock).</p>
+{% if res.moving %}<table><thead><tr><th>Company</th><th class="num">Its move</th><th>Price shocks and their cause</th><th class="num">Expected effect on {{ res.company }}</th></tr></thead><tbody>
+{% for m in res.moving %}<tr><td><a href="{{ m.source|entity_url }}">{{ m.source_name }}</a></td><td class="num">{{ m.move_passing_on|pct }}</td>
+<td class="small">{% for t in m.shock_list %}{{ t.date }} {{ t.move|pct }} ({{ t.cause|default:"not read"|plain }}){% if not forloop.last %}; {% endif %}{% endfor %}{% if m.cause_summary %}<br><span class="muted">{{ m.cause_summary|truncatechars:220 }}</span>{% endif %}</td>
+<td class="num">{{ m.expected_effect_on_A|pct:2 }}</td></tr>{% endfor %}</tbody></table>
+<p class="small">Together: <b>{{ res.total|pct:2 }}</b> <span class="muted">(at most: chains through the same company overlap)</span></p>
+{% else %}<p class="muted">None of them is {% if res.direction == "down" %}falling{% else %}rising{% endif %} unusually now.</p>{% endif %}
+{% else %}<p class="muted">No listed company reaches it through a kind of tie with a measured effect.</p>{% endif %}
+
+<h2>Unlisted companies tied to it</h2>
+<p class="small">{{ res.n_unlisted }} ({{ res.n_unlisted_in_force }} with a tie in force on the date).
+{% if res.unlisted_trouble %}With a closure or insolvency notice in the Official Gazette (no share price, so the effect cannot be measured):{% else %}None has a closure or insolvency notice.{% endif %}</p>
+{% if res.unlisted_trouble %}<table><thead><tr><th>Company</th><th>Ties</th><th>Notice</th></tr></thead><tbody>
+{% for u in res.unlisted_trouble %}<tr><td><a href="{{ u.id|entity_url }}">{{ u.company }}</a></td><td class="small">{{ u.links|ties_text:res.company }}</td>
+<td class="small">{% if u.closure %}{{ u.closure|plain }}{% endif %}{% if u.insolvency %} insolvency {{ u.insolvency }}{% endif %}</td></tr>{% endfor %}</tbody></table>{% endif %}
+<p class="small muted">Average effects measured on 2004-2026 shocks: right on average, uncertain for one company.</p>
+{% endif %}
+{% endblock %}
