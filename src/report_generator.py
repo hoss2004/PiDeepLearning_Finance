@@ -228,7 +228,7 @@ def build_pdf_report(
         ],
         [
             Paragraph(f"Sector: <b>{sector}</b> | Horizon: <b>20 Trading Days</b> | As of Date: <b>{as_of} (EOD)</b>", subtitle_style),
-            Paragraph("Anchored Multimodal Risk Architecture", subtitle_style)
+            Paragraph("20-Day Equity Risk Forecast &amp; Corporate Action Context", subtitle_style)
         ]
     ]
     t_header = Table(header_table_data, colWidths=[385, 143])
@@ -258,19 +258,19 @@ def build_pdf_report(
             Paragraph("<b>Institutional Context</b>", table_cell_bold),
         ],
         [
-            Paragraph("Annualized Volatility (σ_ann)", table_cell),
-            Paragraph(f"<b>{ann_vol:.2f}%</b> (log-vol: {log_vol:.4f})", table_cell),
+            Paragraph("20-Day Volatility (Annualized)", table_cell),
+            Paragraph(f"<b>{ann_vol:.2f}%</b> (Est. 20d swing: ±{ann_vol/3.55:.1f}%)", table_cell),
             Paragraph("Calibrated against 20-day historical realized return distributions", table_cell),
         ],
         [
-            Paragraph("Drawdown Probability (>5%)", table_cell),
+            Paragraph("Drop Risk (>5% in 20d)", table_cell),
             Paragraph(f"<b>{dd_prob:.1f}%</b>", table_cell),
-            Paragraph("Platt-calibrated probability of >5% peak-to-trough drop in 20 days", table_cell),
+            Paragraph("Calibrated probability of a >5% fall", table_cell),
         ],
         [
-            Paragraph("Market Macro Regime", table_cell),
-            Paragraph(f"<b>{regime}</b>", table_cell),
-            Paragraph("Tunindex index volatility & drawdown regime classification", table_cell),
+            Paragraph("Risk Level &amp; Market State", table_cell),
+            Paragraph(f"<b>{risk_tier} · {regime}</b>", table_cell),
+            Paragraph("Stock risk tier · broader BVMT regime", table_cell),
         ],
         [
             Paragraph("Liquidity Profile", table_cell),
@@ -278,9 +278,9 @@ def build_pdf_report(
             Paragraph("Trade frequency & Amihud illiquidity metric on Bourse de Tunis", table_cell),
         ],
         [
-            Paragraph("Anchor / Residual Delta", table_cell),
-            Paragraph(f"<b>{delta_res:+.6f}</b>", table_cell),
-            Paragraph("Cross-modal attention residual adjustment over tabular anchor", table_cell),
+            Paragraph("Chart vs. Stats Adjustment", table_cell),
+            Paragraph(f"<b>{delta_res:+.2f}</b>", table_cell),
+            Paragraph("Chart lowered risk vs. stats" if delta_res < -0.01 else ("Chart raised risk vs. stats" if delta_res > 0.01 else "Neutral"), table_cell),
         ],
     ]
     t_quant = Table(q_data, colWidths=[150, 120, 258])

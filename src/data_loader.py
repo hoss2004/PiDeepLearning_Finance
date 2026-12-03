@@ -293,6 +293,7 @@ def render_human_candlestick_png(
 
     n = len(df)
     indices = np.arange(n)
+    price_range = max(float(df[h_col].max() - df[l_col].min()), 1e-4)
 
     # Plot candlesticks
     for i in range(n):
@@ -301,16 +302,17 @@ def render_human_candlestick_png(
         l = df[l_col].iloc[i]
         c = df[c_col].iloc[i]
         v = df[v_col].iloc[i]
+        prev_c = df[c_col].iloc[i - 1] if i > 0 else o
 
-        is_up = c >= o
+        is_up = (c > o) or (c == o and c >= prev_c)
         body_color = "#10B981" if is_up else "#EF4444"  # Emerald vs Crimson
         wick_color = "#34D399" if is_up else "#F87171"
 
         # Wick
         ax_price.plot([i, i], [l, h], color=wick_color, linewidth=1.1, zorder=2)
-        # Body
+        # Body (clean minimum visible thickness)
         body_bottom = min(o, c)
-        body_height = max(abs(c - o), 0.01)
+        body_height = max(abs(c - o), price_range * 0.006)
         rect = patches.Rectangle(
             (i - 0.32, body_bottom), 0.64, body_height,
             facecolor=body_color, edgecolor=body_color, linewidth=0.8, zorder=3

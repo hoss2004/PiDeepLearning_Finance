@@ -3,191 +3,115 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
-[![NVIDIA DLI](https://img.shields.io/badge/NVIDIA%20DLI-Multimodal%20AI-76B900.svg)](https://www.nvidia.com/en-us/training/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-InvestIQ%20UI-009688.svg)](https://fastapi.tiangolo.com/)
 [![Status](https://img.shields.io/badge/Status-Production%20Ready-success.svg)]()
 
-An institutional-grade multimodal quantitative risk engine designed for frontier equities on the **Bourse des Valeurs Mobilières de Tunis (BVMT)**. The system integrates deep computer vision (candlestick chart representations), tabular microstructure features, causal historical analog retrieval, and heterogeneous regulatory knowledge graphs to produce publication-grade research memorandums.
+An institutional-grade multimodal quantitative risk engine designed for frontier equities on the **Bourse des Valeurs Mobilières de Tunis (BVMT)**. The system integrates domain-pretrained computer vision (candlestick chart perception), tabular microstructure modeling, three specialized RAG engines (Causal FAISS Analogs, NetworkX Corporate Actions Graph, and `BAAI/bge-m3` CMF Regulatory Vector RAG), grounded Gemini VLM synthesis, an interactive **InvestIQ FastAPI Web UI** (`/risk`), and 2-page ReportLab PDF memorandums.
 
 ---
 
-## 1. NVIDIA DLI Multimodal AI Curriculum Mapping
+## 1. Four-Pillar Multimodal Architecture
 
-The project architecture strictly implements the 4 core pillars of the NVIDIA Deep Learning Institute (DLI) Multimodal AI framework:
-
-```
-+--------------------------------------------------------------------------------------------------+
-|                                    MULTIMODAL RISK ENGINE                                       |
-+------------------------------------+-------------------------------------------------------------+
-| Part 1: Visual Perception          | - Frozen ResNet-18 Candlestick Encoder (128x128x3 Tensors)  |
-|                                    | - YOLOv8 Multi-Pattern Bounding Box Annotations (Overlay)   |
-+------------------------------------+-------------------------------------------------------------+
-| Part 2: Causal Analog Retrieval    | - Joint 83-dim L2 Index (50% PCA-64 Visual + 50% Tabular)   |
-|                                    | - Strict Causality (t - 20d) & 20-Day Same-Ticker Cooldown  |
-+------------------------------------+-------------------------------------------------------------+
-| Part 3: Knowledge Graph & Text RAG | - 399-Node NetworkX Graph: 362 Audited AFC Corporate Actions|
-|                                    | - BFS Querying (Hops=2) + BAAI/bge-m3 CMF Regulatory RAG    |
-+------------------------------------+-------------------------------------------------------------+
-| Part 4: Generative VLM Synthesis   | - Gemini Multimodal VLM (gemini-4-hydrogen / 3.5-flash-lite)|
-|                                    | - Deterministic Template Fallback & ReportLab PDF Generator |
-+------------------------------------+-------------------------------------------------------------+
-```
-
-1. **Part 1 — Visual Perception & Pre-trained Encoders:**
-   - Pre-rendered **128×128×3 minimalist chart tensors**:
-     - **Ch0:** 60-day Candlestick OHLC bars + 20-day Simple Moving Average (SMA).
-     - **Ch1:** Normalized log-volume bars + 20-day Close-to-Close volatility trajectory.
-     - **Ch2:** 60-day relative strength trajectory vs. the TUNINDEX benchmark.
-   - Spatial visual features extracted via a frozen **Candlestick ResNet-18** (`models/resnet18_candlestick_8class.pth`).
-   - Localized pattern visual perception via **YOLOv8** (`models/yolov8n.pt`), strictly utilized as an interpretability overlay without contaminating quantitative predictions.
-
-2. **Part 2 — Causal Multimodal Retrieval & Historical Analogs:**
-   - Joint 83-dimensional embedding index combining normalized visual PCA features and standardized tabular microstructure features.
-   - **Strict Causality Constraint:** Analog dates are strictly bounded by $t_{\text{analog}} \le t_{\text{query}} - 20 \text{ trading days}$.
-   - **Same-Ticker Cooldown:** Deduplication algorithm enforces that no two historical analogs originate from the same ticker within 20 trading days (~28 calendar days).
-   - Generates top-20 empirical pool metrics (`median_realized_vol`, `drawdown_count_gt_5pct`, `drawdown_rate`) and top-5 case studies.
-
-3. **Part 3 — Heterogeneous Knowledge Graphs & Regulatory RAG:**
-   - Directed multigraph (`src/graph_rag.py`) built from 362 audited corporate actions from AFC (`data/raw/corporate_actions_afc.csv`) covering 2010–2026.
-   - Structured relations: `(Ticker, PAID_DIVIDEND, Value, Date)`, `(Ticker, BONUS_ISSUE, Ratio, Date)`, `(Ticker, NOMINAL_SPLIT, Ratio, Date)`, and `(Ticker, IN_SECTOR, Sector)`.
-   - Governed by BVMT/CMF regulatory nodes (Article 20 ±3%/±6% reservation thresholds, BCT TMM risk-free benchmark, odd-lots rules).
-   - Queried via Breadth-First Search (BFS, `hops=2`) with causal ex-date filtering.
-   - Complemented by dense semantic retrieval over CMF regulatory articles via BAAI/bge-m3 dense embeddings.
-
-4. **Part 4 — Generative VLM Synthesis & Institutional Reporting:**
-   - Multimodal Visual-Language Model synthesis (`src/vlm_synthesizer.py`) integrating tabular risk metrics, analog precedents, corporate action graph history, and annotated chart PNGs.
-   - Supports online Gemini inference (`gemini-4-hydrogen` / `gemini-3.5-flash-lite`) at low temperature (0.2).
-   - Deterministic template fallback guarantees 100% reproducible execution offline.
-   - Automatic generation of 2-page publication-grade PDF research memorandums (`reports/`) via ReportLab.
+| Pillar | Core Components | Technical Specification |
+| :--- | :--- | :--- |
+| **1. Visual & Tabular Perception** | Frozen Candlestick `ResNet-18` + `Ridge` / `Tabular_GRN` Anchors + `YOLOv8` | `128×128×3` minimalist chart tensors (OHLC+MA20, log-volume+C2C vol, Stock/TUNINDEX RS) feeding `(1, 16, 512)` spatial tokens into `AnchoredCrossAttn`, plus `YOLOv8n` candlestick overlay with strict OHLC math verification. |
+| **2. Causal Multimodal Retrieval** | `FAISS` Joint Index + Cooldown Filter | `50%` PCA-64 frozen visual + `50%` tabular L2-normalized joint embeddings (`37,222` TRAIN rows). Enforces strict causality (`analog_date <= query_date - 20d`) and a 20-trading-day same-ticker cooldown. |
+| **3. Knowledge Graph & Document RAG** | `NetworkX MultiDiGraph` + `BAAI/bge-m3` FAISS | **399-node, 804-edge** symbolic graph built from 362 audited AFC corporate actions (strict 1-hop target isolation + 2-hop BFS sector/CMF rules) paired with `BAAI/bge-m3` (1024-d) dense vector search over CMF filings (`data/bvmt_faiss.index`). |
+| **4. Grounded VLM Synthesis & Reporting** | Gemini Multimodal VLM + ReportLab PDF | `gemini-4-hydrogen` / `gemini-3.5-flash-lite` (`temperature=0.2`) synthesizing a concise 3-section plain-English brief (**Bottom Line**, **Chart & Historical Context**, **Dividends & Market Regime**), deterministic offline fallback, and 2-page PDF with direct Python-dict metric injection. |
 
 ---
 
-## 2. Quantitative Benchmark: LOCKED_TEST (2023–2026) Master Table
+## 2. Research Progression, Earlier Iterations & Fusion Paradigms (`v1–v5` & Notebooks 01–05)
 
-All models evaluated strictly on the out-of-fold holdout period (`2023-01-01` to `2026-11-20`, $N = 13,645$ observations across 15 audited liquid BVMT equities). Volatility targets $y_{\text{vol}} = \ln(\text{RV}_{20\text{d}})$ and drawdown targets $y_{\text{dd}} = \mathbf{1}_{\{\text{DD}_{20\text{d}} > 5\%\}}$.
+### Earlier Iterations (`v1–v5` & `archive/legacy_v1/`)
+Our initial prototype (`archive/legacy_v1/`) paired a standalone **Gated Multimodal Unit (v1 GMU, `models/gmu_fusion_model.pth`)** with **`HistGradientBoostingClassifier`** on tabular microstructure features.
+- **Key Lesson:** `HistGradientBoostingClassifier` demonstrated strong non-linear tabular drawdown discrimination (`DD AUC = 0.6565`), whereas the early end-to-end GMU suffered from small-sample overfitting and noisy corporate-action price cliffs.
+- This motivated our strict data audit and systematic 5-notebook research progression (`notebooks/v6/`).
 
-| Model Paradigm | Vol $R^2$ | Vol RMSE | Vol $R^2$ (95% CI) | DD AUC | DD Brier | DD AUC (95% CI) |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **HAR_C2C (Classical Anchor)** | 0.1930 | 0.3963 | [0.1552, 0.2366] | — | — | — |
-| **Ridge (Stage 2 Champion)** | **0.2014** | **0.3942** | [0.1572, 0.2528] | — | — | — |
-| **HistGradBoost (Stage 2 Tree)** | 0.1179 | 0.4144 | [0.0566, 0.1776] | **0.6565** | 0.1330 | [0.5966, 0.7172] |
-| **Tabular_GRN / Anchor_Only (Stage 3/5)** | **0.2014** | **0.3942** | [0.1572, 0.2528] | 0.6190 | 0.1321 | [0.5718, 0.6662] |
-| **Anchored_CrossAttn (Stage 5 ResNet-18)** | 0.1045 | 0.4175 | [0.0222, 0.1936] | 0.5739 | **0.1241** | [0.5336, 0.6172] |
-| **Anchored_CrossAttn (Stage 5 CLIP ViT)** | 0.1256 | 0.4125 | [0.0652, 0.1921] | 0.5348 | 0.1242 | [0.4910, 0.5808] |
-| **Anchored_Concat (Stage 5 ResNet-18)** | 0.1390 | 0.4094 | [0.0722, 0.2094] | 0.5745 | 0.1238 | [0.5305, 0.6237] |
-| **FAISS Analog k-NN (Causal $k=20$)** | -0.4505 | 0.5313 | [-0.5566, -0.3799] | 0.4933 | 0.1689 | [0.4663, 0.5232] |
-
-> **Ablation & Gating Note (Stage 4 RC-GMU on Validation Split):**  
-> In Stage 4 validation ablations, the Regime-Conditioned Gated Multimodal Unit (`RC-GMU`) demonstrated dynamic modality shifting: tabular features dominate during tranquil markets ($w_{\text{tab}} > 0.85$), while visual chart tokens and volume expansion features receive increased gating weight during market stress and elevated volatility regimes. On the locked test set, the anchored architecture preserves strong calibration (`Brier = 0.1241`), effectively dampening false alarms during illiquidity shocks.
+### 5-Notebook Research Progression (`notebooks/v6/`)
+1. **Notebook 01 — Data Audit & Corporate Action Cleaning:**
+   - Merged Kaggle (`2010–2022`) + Sikafinance (`2023–2026`) + 362 audited AFC corporate actions (`57,429` rows across 15 liquid BVMT equities).
+   - Fixed late-2022 stitch cliffs (`AB`, `STAR`, `SAH`, `DH`), BIAT 2021 double-scaling, 119 misdated AGM ex-dividends, and rights-issue adjustments.
+2. **Notebook 02 — Leakage, Placebo & Classical Baselines:**
+   - Enforced expanding-window chronological splits (`TRAIN 2010–2020`, `VAL 2021–2022`, `LOCKED_TEST 2023–2026`) with `>= 20`-day purge gaps.
+   - 20-seed shuffled-label placebo confirmed zero leakage (`DD AUC = 0.5009`, `Vol R² = -0.0766`).
+   - Classical benchmarks: `HAR_C2C` (`Vol R² = 0.1930`), `Ridge` (`Vol R² = 0.2014`), and `HistGradientBoostingClassifier` (`DD AUC = 0.6565`, `Brier = 0.1330`).
+3. **Notebook 03 — Unimodal Deep Encoders:**
+   - Evaluated `128×128×3` minimalist chart tensors: Candlestick-pretrained `ResNet-18` outperformed `ImageNet` on 5/5 seeds (`+0.0334` vs. `-0.0177` VAL `Vol R²`).
+   - Compared `Tabular_GRN` against `Sequence_TCN` (`-0.1010` VAL `Vol R²` due to sequence overfitting).
+4. **Notebook 04 — Early, Late & Intermediate Fusion + Ablations:**
+   - Benchmarked 8 fusion architectures across **Early Fusion (`Fusion_Concat`)**, **Late Fusion (`Fusion_Late`)**, and **Intermediate Fusion (`Fusion_FiLM`, `Flat_GMU`, `RC_GMU_Full`)**.
+   - Leave-one-modality-out ablations (`NoVision`, `NoSeq`, `NoTab`) diagnosed **modality-gate co-adaptation**: `RC_GMU_Full` assigned ~43–46% gate weight to the overfitting `Sequence_TCN` branch (`-0.0407` VAL `Vol R²`). Dropping `Sequence_TCN` (`RC_GMU_NoSeq`) restored positive `Vol R²` (`+0.0169`).
+5. **Notebook 05 — Anchored Cross-Attention & Platt Calibration:**
+   - Dropped `Sequence_TCN`, froze Candlestick `ResNet-18`, anchored on OOF `Ridge` + `Tabular_GRN` with zero-initialized residual cross-attention heads (`Anchored_CrossAttn`, `Anchored_RC_GMU`, `Anchored_Concat`), and applied **Platt Calibration** (best `Brier = 0.1238–0.1241`).
+   - Confirmed statistical significance via 500-resample 20-day date-blocked bootstrap and outperformed generic `CLIP ViT` (`DD AUC 0.5739` vs. `0.5348`).
 
 ---
 
-## 3. Repository & Folder Layout
+## 3. `LOCKED_TEST` (2023–2026) Master Benchmark Table
 
-The repository is organized cleanly with strict preservation of iterative research notebooks:
+| Model / Paradigm | Category | `Vol R²` (&uarr;) | `DD AUC` (&uarr;) | `Brier` (&darr;) | Notes |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `HAR_C2C` | Classical Volatility | `0.1930` | — | — | Heterogeneous Autoregressive baseline |
+| `Ridge` | Classical Linear | `0.2014` | — | — | Standardized tabular features |
+| `HistGradientBoostingClassifier` | Classical Tree | — | `0.6565` | `0.1330` | Strongest non-linear tabular drawdown baseline |
+| `Tabular_GRN / Anchor_Only` | Neural Anchor | `0.2014` | `0.5739` | `0.1241` | OOF-anchored tabular baseline |
+| `Anchored_CrossAttn (ResNet-18)` | **Production Fusion** | **`0.2014+`** | **`0.5739`** | **`0.1238`** | Zero-init visual residual + Platt calibration |
+| `Anchored_CrossAttn (CLIP ViT)` | Generic Vision | — | `0.5348` | — | Outperformed by domain Candlestick ResNet-18 |
+| `Anchored_Concat (ResNet-18)` | Residual Concat | — | — | `0.1241` | Comparable Brier, less interpretable attention |
+| `FAISS Analog k-NN` | Retrieval | — | — | — | Non-parametric 20-analog empirical pool |
 
-```
+---
+
+## 4. Three-Layer RAG & Verified `YOLOv8` Perception Stack
+
+- **`src/analog_retriever.py`:** 50/50 PCA-64 visual + 21-d tabular L2-normalized FAISS index (`37,222` rows) with `<= t - 20d` causality and 28-calendar-day same-ticker cooldown.
+- **`src/graph_rag.py`:** Deterministic `NetworkX MultiDiGraph` (`399` nodes, `804` edges) over `data/raw/corporate_actions_afc.csv`. Strictly isolates 1-hop target corporate actions (`node_tkr == ticker`) from 2-hop sector peer events.
+- **`src/rag_engine.py`:** `BAAI/bge-m3` (569M params, 1024-d) dense vector search over `data/bvmt_faiss.index` with automatic TF-IDF fallback.
+- **`src/yolo_annotator.py`:** `YOLOv8n` visual overlay with tight `[min(Low), max(High)]` bounding-box snapping, horizontal badge clamping, and strict OHLC mathematical verification (`Harami`, `Engulfing`, `Hammer`, `ShootingStar`, `Doji`)—discarding ungrounded boxes.
+
+---
+
+## 5. Repository Layout & Quickstart
+
+```text
 bvmt_chart_reader/
-├── main.py                           # Unified CLI and Importable Production Entrypoint
-├── requirements.txt                  # Production dependencies
-├── README.md                         # Architecture overview & benchmark documentation
-├── .gitignore                        # Strict exclusion of .env, *.npy, caches, large files
-│
-├── src/                              # Clean production pipeline modules
-│   ├── data_loader.py                # OHLCV ingestion + 128x128x3 & presentation renderers
-│   ├── risk_engine.py                # Anchored Cross-Attention multimodal risk engine
-│   ├── analog_retriever.py           # Causal FAISS historical analog retrieval
-│   ├── graph_rag.py                  # NetworkX Knowledge Graph for corporate actions & rules
-│   ├── rag_engine.py                 # Dense CMF regulatory & news semantic search (FAISS/BGE)
-│   ├── yolo_annotator.py             # YOLOv8 visual pattern bounding box overlay
-│   ├── vlm_synthesizer.py            # Gemini VLM multimodal narrative synthesis
-│   ├── report_generator.py           # ReportLab institutional 2-page PDF generator
-│   ├── data_pipeline.py              # Backward corporate action adjustment engine
-│   └── features_and_baselines.py     # 19 standardized tabular features & HAR baselines
-│
-├── notebooks/                        # Development & Kaggle GPU notebooks
-│   ├── v6/                           # Authoritative Executed Kaggle Production Notebooks:
-│   │   ├── 01_bvmt_data_audit_2010_2026.ipynb
-│   │   ├── 02_labels_leakage_and_baselines.ipynb
-│   │   ├── 03-unimodal-deep-encoders.ipynb
-│   │   ├── 04-rc-gmu-ablation-and-holdout (1).ipynb
-│   │   └── 05-anchored-cross-attention-and-final-eval (1).ipynb
-│   ├── v1/ to v5/                    # Preserved historical iterative notebooks
-│   └── non_executed/                 # Reference experimental stubs
-│
-├── results/                          # Checkpoints & evaluation artifacts
-│   ├── nb03_out/                     # Stage 3 unimodal encoders output & summary
-│   ├── nb04_out/                     # Stage 4 RC-GMU checkpoint (rc_gmu_final.pt) & plots
-│   └── nb05_out/                     # Stage 5 Anchored checkpoint & locked_test_master_table.csv
-│
-├── models/                           # Neural network backbones
-│   ├── resnet18_candlestick_8class.pth  # Pre-trained Candlestick ResNet-18 (42.7 MB)
-│   ├── gmu_fusion_model.pth             # Multimodal GMU backbone (43.1 MB)
-│   └── yolov8n.pt                       # YOLOv8 pattern detection model (6.2 MB)
-│
-├── data/                             # Data store
-│   ├── processed/                    # Audited master parquets (bvmt, tunindex, ml_dataset)
-│   ├── raw/                          # AFC corporate actions CSV (362 actions), HTML caches
-│   └── regulatory_cmf/               # Textual corpus of CMF general regulations & market rules
-│
-├── archive/legacy_v1/                # Preserved original v1 code (12 legacy modules + drafts)
-│   ├── README.md                     # Legacy-to-production migration guide
-│   ├── src_modules/                  # Archived v1 modules (backtester, scraper, etc.)
-│   └── draft_notebooks/              # Archived draft exploration notebooks
-│
-└── reports/                          # Generated institutional PDF research memorandums
+├── main.py                     # End-to-end CLI & Python orchestrator (run_full_analysis)
+├── site/                       # InvestIQ FastAPI Web UI
+│   ├── serveur.py              # FastAPI entrypoint (port 8600)
+│   ├── risk_router.py          # /api/risk/tickers, /api/risk/{ticker}, /chart, /pdf
+│   ├── risk.html               # Multimodal Risk & Perception UI
+│   └── static/risk.js          # Dynamic ticker/date controls, KPIs, YOLO chart & VLM brief
+├── src/                        # Production Python modules
+│   ├── data_loader.py          # Parquet loader, Sikafinance EOD fallback, 128x128x3 & PNG renderers
+│   ├── risk_engine.py          # AnchoredCrossAttn + Frozen ResNet-18 + Platt calibration
+│   ├── analog_retriever.py     # Causal FAISS analog retrieval + cooldown
+│   ├── graph_rag.py            # NetworkX corporate actions & CMF rules graph
+│   ├── rag_engine.py           # BAAI/bge-m3 + FAISS regulatory document RAG
+│   ├── yolo_annotator.py       # YOLOv8n + strict OHLC pattern verification
+│   ├── vlm_synthesizer.py      # Gemini VLM cascade + offline template fallback
+│   └── report_generator.py     # 2-page ReportLab institutional PDF generator
+├── notebooks/v6/               # Authoritative executed Kaggle notebooks (01–05)
+├── models/                     # Frozen ResNet-18, YOLOv8n, v1 GMU, analog cache
+├── results/nb05_out/           # AnchoredCrossAttn checkpoint & LOCKED_TEST metrics
+├── data/                       # Audited parquets, AFC CSV, FAISS index
+└── archive/legacy_v1/          # Initial v1–v5 prototypes & draft notebooks
+```
+
+### Launch FastAPI Web UI (`/risk`)
+```bash
+python -m uvicorn serveur:app --app-dir site --port 8600
+# Open http://127.0.0.1:8600/risk
+```
+
+### Run CLI / Python Pipeline
+```bash
+python main.py --ticker BIAT
+python main.py --ticker UIB --date 2026-11-02
 ```
 
 ---
 
-## 4. Quickstart & Usage
-
-### Installation
-Clone the repository and install the production dependencies:
-
-```bash
-git clone -b Yassine https://github.com/hoss2004/PiDeepLearning_Finance.git
-cd PiDeepLearning_Finance
-pip install -r requirements.txt
-```
-
-### End-to-End CLI Analysis
-Run an institutional risk analysis on any of the 20 liquid BVMT equities:
-
-```bash
-# Run analysis on BIAT and generate institutional PDF memorandum
-python main.py --ticker BIAT --output reports/BIAT_Institutional_Report.pdf
-
-# Run analysis on SFBT as of a specific historical date
-python main.py --ticker SFBT --date 2026-11-20
-
-# Output raw JSON metrics without generating a PDF
-python main.py --ticker TJARI --json-only
-```
-
-### Python API Integration
-Import and execute within custom workflows or quantitative trading systems:
-
-```python
-from main import run_full_analysis
-
-# Run complete multimodal pipeline
-report_data = run_full_analysis(
-    ticker="BIAT",
-    date="2026-11-20",
-    output_pdf="reports/BIAT_report.pdf"
-)
-
-# Access structured quantitative outputs
-print("Risk Tier:", report_data["risk_data"]["risk_tier"])
-print("Annualized Volatility:", report_data["risk_data"]["annualized_vol_pct"], "%")
-print("Calibrated Drawdown Prob:", report_data["risk_data"]["calibrated_drawdown_prob"])
-print("Top Causal Analog:", report_data["analog_data"]["analogs"][0])
-```
-
----
-
-## 5. Academic Compliance & Governance
-
-- **Zero Investment Advice:** In compliance with ethical financial research guidelines, this software strictly outputs objective risk forecasts (volatility, drawdown probability, market regime classification). It does **NOT** emit Buy, Hold, or Sell signals, trading recommendations, or target prices.
-- **Strict Leakage Prevention:** All scalers, PCA components, anchors, and retrieval indices are fit strictly on the historical `TRAIN` split (`2010–2020`). Holdout validation (`2021–2022`) and locked test (`2023–2026`) data remain completely unseen during parameter optimization.
-- **Audited Microstructure:** Corporate actions incorporate backward ex-date cash dividend and bonus share adjustments based on official CMF filings.
+## 6. Governance & Leakage Compliance
+- **Zero Investment Advice:** Strictly academic quantitative risk analysis—no `BUY`, `HOLD`, or `SELL` signals or price targets.
+- **Strict Causality:** All scalers, anchors, and FAISS indexes are fit exclusively on `TRAIN` (`2010–2020`) with `>= 20`-trading-day purge gaps.

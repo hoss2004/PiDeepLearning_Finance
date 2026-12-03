@@ -68,6 +68,8 @@ def run_full_analysis(
     print(f"[*] Running Anchored Cross-Attention Risk Engine...")
     risk_data = predict_risk(ticker, as_of_date=date)
     as_of = risk_data["as_of_date"]
+    import pandas as pd
+    ticker_df = ticker_df[ticker_df["Date"] <= pd.Timestamp(as_of)].copy()
     print(f"    - Predicted Log-Vol: {risk_data['predicted_log_vol']:.6f} (Annualized: {risk_data['annualized_vol_pct']:.2f}%)")
     print(f"    - Calibrated Drawdown Prob: {risk_data['calibrated_drawdown_prob']*100:.1f}%")
     print(f"    - Anchor vs Residual Delta: {risk_data['anchor_vs_residual_delta']:.6f} (raw: {risk_data.get('raw_anchor_delta_unrounded', 0.0):.8f})")

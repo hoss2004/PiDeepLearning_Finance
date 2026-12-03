@@ -138,10 +138,16 @@ DOSSIER:
 5. REGULATORY & NEWS EVIDENCE:
    - Docs: {json.dumps([d.get('title') for d in rag_docs[:2]])}
 
-Provide a structured 3-paragraph synthesis:
-Paragraph 1: Executive Quantitative Risk Summary & Regime Analysis.
-Paragraph 2: Multimodal Perception & Empirical Historical Analog Precedents.
-Paragraph 3: Regulatory Microstructure, Corporate Action Grounding, and Institutional Conclusion."""
+Provide a concise, plain-English analysis in EXACTLY 3 short sections (max ~140 words total).
+Do NOT output 'EXECUTIVE INSTITUTIONAL RESEARCH MEMORANDUM', 'TO:', 'FROM:', 'SUBJECT:', 'Paragraph 1:', 'Paragraph 2:', or 'Paragraph 3:'.
+
+**Bottom Line:** 2 clear sentences explaining the risk level, expected 20-day price swing, and >5% drop probability.
+
+**Chart & Historical Context:**
+- 2–3 short bullet points covering any verified chart pattern and how often similar past setups dropped >5%.
+
+**Dividends & Market Regime:**
+- 2 short bullet points covering the latest verified dividends/corporate actions and current liquidity/market stress."""
 
         payload = {
             "contents": [{

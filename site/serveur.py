@@ -28,6 +28,7 @@ import moteur as m  # noqa: E402
 import portefeuille_llm as pl  # noqa: E402
 sys.path.insert(0, str(ICI))
 import trading as tr  # noqa: E402
+import risk_router  # noqa: E402
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -37,6 +38,7 @@ PROFILS = {                      # profil de risque → réglages de l'optimiseu
 }
 
 app = FastAPI(title="InvestIQ")
+app.include_router(risk_router.router)
 
 
 # --------------------------------------------------------------------------- #
@@ -64,11 +66,15 @@ def _charger_rag():
 
 @app.on_event("startup")
 def _demarrage():
-    P(), MK(), futur(), liquidite()
+    for fn in (P, MK, futur, liquidite):
+        _safe(fn)
     threading.Thread(target=_charger_rag, daemon=True).start()
-    qw = m.modeles_qwen_ollama()
-    if qw:
-        threading.Thread(target=lambda: _safe(m.prechauffer, qw[0][0]), daemon=True).start()
+    try:
+        qw = m.modeles_qwen_ollama()
+        if qw:
+            threading.Thread(target=lambda: _safe(m.prechauffer, qw[0][0]), daemon=True).start()
+    except Exception:
+        pass
 
 
 def _safe(f, *a):
@@ -525,3 +531,8 @@ def page_module(n: int):
     if not 1 <= n <= 9:
         raise HTTPException(404, "Module inconnu")
     return _page("module.html")
+
+
+@app.get("/risk")
+def page_risk():
+    return _page("risk.html")

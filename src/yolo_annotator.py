@@ -88,7 +88,7 @@ class CandlestickYOLOAnnotator:
             upper_wick = h_curr - max(o_curr, c_curr)
 
             # Hammer
-            if lower_wick >= 2.0 * body and upper_wick <= 0.25 * body and c_curr > o_curr:
+            if body > 0 and lower_wick >= 2.0 * body and upper_wick <= 0.25 * body and c_curr > o_curr:
                 detections.append({
                     "pattern_name": "Hammer",
                     "confidence": 0.88,
@@ -97,7 +97,7 @@ class CandlestickYOLOAnnotator:
                     "color": "#10B981"
                 })
             # Shooting Star
-            elif upper_wick >= 2.0 * body and lower_wick <= 0.25 * body and c_curr < o_curr:
+            elif body > 0 and upper_wick >= 2.0 * body and lower_wick <= 0.25 * body and c_curr < o_curr:
                 detections.append({
                     "pattern_name": "ShootingStar",
                     "confidence": 0.85,
@@ -106,7 +106,7 @@ class CandlestickYOLOAnnotator:
                     "color": "#EF4444"
                 })
             # Bullish Engulfing
-            elif c_prev < o_prev and c_curr > o_curr and c_curr >= o_prev and o_curr <= c_prev:
+            elif c_prev < o_prev and c_curr > o_curr and c_curr >= o_prev and o_curr <= c_prev and body > prev_body:
                 detections.append({
                     "pattern_name": "BullishEngulfing",
                     "confidence": 0.92,
@@ -115,7 +115,7 @@ class CandlestickYOLOAnnotator:
                     "color": "#10B981"
                 })
             # Bearish Engulfing
-            elif c_prev > o_prev and c_curr < o_curr and c_curr <= o_prev and o_curr >= c_prev:
+            elif c_prev > o_prev and c_curr < o_curr and c_curr <= o_prev and o_curr >= c_prev and body > prev_body:
                 detections.append({
                     "pattern_name": "BearishEngulfing",
                     "confidence": 0.90,
@@ -123,14 +123,29 @@ class CandlestickYOLOAnnotator:
                     "candles": 2,
                     "color": "#EF4444"
                 })
-            # Harami
-            elif body < 0.5 * prev_body and min(o_curr, c_curr) >= min(o_prev, c_prev) and max(o_curr, c_curr) <= max(o_prev, c_prev):
+            # Strict Harami: substantial Candle 1 (>= 1.8x Candle 2), opposite directions, strictly inside
+            elif (
+                body > 0
+                and prev_body >= 1.8 * body
+                and ((c_prev > o_prev and c_curr < o_curr) or (c_prev < o_prev and c_curr > o_curr))
+                and min(o_curr, c_curr) > min(o_prev, c_prev)
+                and max(o_curr, c_curr) < max(o_prev, c_prev)
+            ):
                 detections.append({
                     "pattern_name": "Harami",
                     "confidence": 0.78,
                     "index": i,
                     "candles": 2,
                     "color": "#00E5FF"
+                })
+            # Doji
+            elif rng > 0 and body <= 0.10 * rng:
+                detections.append({
+                    "pattern_name": "Doji",
+                    "confidence": 0.75,
+                    "index": i,
+                    "candles": 1,
+                    "color": "#F59E0B"
                 })
 
         # Filter strictly above threshold
@@ -181,7 +196,17 @@ class CandlestickYOLOAnnotator:
             x_start = 0.08 * w
             x_end   = 0.95 * w
             x_range = x_end - x_start
-            n_bars  = min(window, len(ticker_df))
+            y_top   = 0.09 * h
+            y_bot   = 0.68 * h
+            y_range = y_bot - y_top
+
+            df_win = ticker_df.sort_values("Date").tail(window).reset_index(drop=True)
+            n_bars = len(df_win)
+            h_col = "adj_high" if "adj_high" in df_win.columns else "High"
+            l_col = "adj_low" if "adj_low" in df_win.columns else "Low"
+            p_min = float(df_win[l_col].min())
+            p_max = float(df_win[h_col].max())
+            p_span = max(p_max - p_min, 1e-4)
 
             for det in detections:
                 idx = det["index"]
@@ -190,12 +215,16 @@ class CandlestickYOLOAnnotator:
                 pat_name = det["pattern_name"]
                 conf = det["confidence"]
 
-                # Pixel coordinates mapping
+                # Pixel coordinates mapping snapped tightly to [min(Low), max(High)]
                 bar_start = max(0, idx - candles + 1)
-                bx1 = int(x_start + (bar_start / n_bars) * x_range - 10)
-                bx2 = int(x_start + ((idx + 1) / n_bars) * x_range + 10)
-                by1 = int(0.18 * h)
-                by2 = int(0.68 * h)
+                span_df = df_win.iloc[bar_start:idx + 1]
+                span_low = float(span_df[l_col].min()) if not span_df.empty else p_min
+                span_high = float(span_df[h_col].max()) if not span_df.empty else p_max
+
+                bx1 = int(x_start + (bar_start / max(n_bars, 1)) * x_range - 10)
+                bx2 = int(x_start + ((idx + 1) / max(n_bars, 1)) * x_range + 10)
+                by1 = int(y_bot - ((span_high - p_min) / p_span) * y_range - 8)
+                by2 = int(y_bot - ((span_low - p_min) / p_span) * y_range + 8)
 
                 # Clamp
                 bx1, bx2 = max(0, bx1), min(w - 1, bx2)
