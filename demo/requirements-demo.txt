@@ -1,0 +1,17 @@
+streamlit
+pandas
+pyarrow
+numpy
+scipy
+scikit-learn==1.6.1    # même version que sur Kaggle : nécessaire pour charger modele.joblib
+joblib
+jinja2>=3.1.6
+altair
+sentence-transformers
+faiss-cpu
+ollama
+kaggle
+six
+fastapi                # site InvestIQ
+uvicorn
+# torch (CPU) : python -m pip install --user --index-url https://download.pytorch.org/whl/cpu torch

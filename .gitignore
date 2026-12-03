@@ -2,6 +2,8 @@
 .env
 .env.*
 *.secret
+kaggle.json
+access_token
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -36,6 +38,13 @@ data/candlesticks_repo.zip
 data/candlesticks_repo/
 data/international_candle_images/
 data/farshid_candle_dataset/
+data/trading/
+
+# Local tools & screenshots
+.claude/
+.agents/
+shots/
+skills-lock.json
 
 # OS artifacts
 .DS_Store
