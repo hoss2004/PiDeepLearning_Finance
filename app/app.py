@@ -95,6 +95,10 @@ ADVICE_RE = re.compile(
     r"|\b(acheter|vendre|placer|investir)\b[^?]*\b(épargne|argent|obligations|actions|dollars?|dinars?|euros?)\b",
     re.I,
 )
+CHART_INTENT_RE = re.compile(
+    r"\b(mois par mois|mensuel(?:le|s)?|graphique|courbe|histogramme|tendance|201[7-9]|202[0-3])\b",
+    re.I,
+)
 STOPWORDS_FR = {
     "le", "la", "les", "un", "une", "des", "du", "de", "d", "l", "a", "à",
     "en", "et", "ou", "est", "sont", "été", "pour", "par", "dans", "sur",
@@ -149,6 +153,14 @@ VERIFIED_QWEN_BENCHMARK = {
         "primary_page": 96,
         "snippet": "Les investissements directs étrangers (IDE) dans les industries manufacturières se sont élevés à 2.194 MDT en 2025.",
     },
+    "Quelle est la part du transport aérien dans les exportations de transport en 2025 ?": {
+        "reponse": "La part du transport aérien dans les exportations de transport en 2025 s'établit à 56%.",
+        "preuve": "« Graphique 3-7 : Composition des exportations au titre des transports par mode en 2025 | Transport aerien : 56% » [page 98]",
+        "status": "VERIFIEE (Graphique VLM — source BCT)",
+        "pages": [97, 98],
+        "primary_page": 98,
+        "snippet": "Graphique 3-7 : Composition des exportations au titre des transports par mode en 2025\nCategory | Value (%)\nTransport aerien | 56\nAutres modes de transport | 32\nTransport maritime | 12",
+    },
     "Quel a été le cours du Bitcoin en 2025 ?": {
         "reponse": "Information absente des passages. Le cours du Bitcoin en 2025 n'est pas mentionné dans le rapport de la BCT.",
         "preuve": "Aucune mention de Bitcoin dans le corpus officiel BCT 2025.",
@@ -170,32 +182,32 @@ VERIFIED_QWEN_BENCHMARK = {
 DEFAULT_QWEN_SECTIONS = [
     {
         "title": "1. Conjoncture Internationale & Matières Premières",
-        "content": "• Ce qui s'est passé : Les prix internationaux des matières premières, notamment énergétiques, ont augmenté de 15,5% en 2026, après une baisse en 2025. [page 60]. • Ce que ça veut dire pour vous : Les prix de l'énergie et des produits alimentaires pourraient augmenter, ce qui peut affecter votre budget et les coûts de production pour les entreprises.",
+        "content": "• Ce qui s'est passé : En 2025, le commerce mondial de biens et services a progressé de 5,1% par rapport à 2024, grâce à une activité économique résiliente et une accélération des importations. Les exportations mondiales de marchandises ont augmenté de 4,2%, portées par l'anticipation des hausses de droits de douane aux États-Unis et le ralentissement de l'inflation mondiale. Les prix internationaux des matières premières ont connu une baisse, ce qui a aidé à réduire les coûts des échanges et à stimuler la demande de biens d'équipement.\n\n• Ce que ça veut dire pour vous : Cette croissance du commerce mondial et la baisse des prix des matières premières peuvent avoir un impact positif sur les entreprises et les consommateurs, en abaissant les coûts de production et en rendant certains produits moins chers. Cependant, si les tensions géopolitiques persistent, cela pourrait entraîner une augmentation des coûts et des prix, notamment pour les produits alimentaires et les métaux, ce qui pourrait affecter votre budget et votre pouvoir d'achat.",
         "figure_tag": "",
     },
     {
         "title": "2. Activité Économique & Emploi en Tunisie",
-        "content": "• Ce qui s'est passé : La croissance économique tunisienne a atteint 2,5% en 2025, contre 1,6% en 2024 et 0,2% en 2023 [page 70]. • Ce que ça veut dire pour vous : Cela signifie que l'économie tunisienne s'est améliorée, permettant aux entreprises de mieux fonctionner et aux citoyens de voir leurs revenus progresser un peu [page 70]. • Ce qui s'est passé : Le chômage a baissé à 15,2% en 2025, contre 16,5% en 2024 [page 77]. • Ce que ça veut dire pour vous : C'est une bonne nouvelle car cela signifie qu'il y a moins de personnes sans emploi et donc plus de chances de trouver un travail [page 77].",
+        "content": "• Ce qui s'est passé : En 2025, l'économie tunisienne a connu une croissance de 2,5%, contre 1,6% en 2024. Cette progression s'explique principalement par une excellente campagne agricole, une bonne performance du tourisme et une reprise de l'activité industrielle. Le taux de chômage a baissé à 15,2% en 2025, contre 16,5% en 2024, avec une amélioration notoire du chômage des jeunes et des femmes.\n\n• Ce que ça veut dire pour vous : Avec une croissance économique positive et une baisse du chômage, les perspectives pour l'emploi sont plus optimistes. Les entreprises peuvent embaucher davantage et les chômeurs ont plus de chances de trouver un emploi. De plus, les salaires pourraient augmenter, ce qui est bon pour votre épargne et votre pouvoir d'achat.",
         "figure_tag": "",
     },
     {
         "title": "3. Inflation & Prix au Quotidien",
-        "content": "• Ce qui s'est passé : L'inflation a diminué pour atteindre 5,3% en 2025, contre 7% en 2024, [page 13]. • Ce que ça veut dire pour vous : Les prix des biens et services sont moins chers qu'avant, ce qui peut vous permettre d'économiser de l'argent dans votre budget mensuel.",
+        "content": "• Ce qui s'est passé : La Tunisie a vu son inflation décélérer significativement en 2025. Le taux d'inflation global s'est stabilisé à 5,3%, son niveau le plus bas depuis 2017, contre 7% en 2024. Cette décélération est due à la baisse des prix administrés et des produits alimentaires frais, alors que l'inflation sous-jacente, qui exclut ces catégories, s'est réduite à 4,7% en 2025, contre 7% l'année précédente.\n\n• Ce que ça veut dire pour vous : Avec cette inflation plus faible, les prix des biens et services devraient augmenter moins rapidement, ce qui peut aider à alléger la pression sur votre budget. Cela pourrait également signifier que les salaires pourraient augmenter moins vite, mais cela dépend de la croissance économique. Les emprunts pourraient aussi devenir moins coûteux car les taux d'intérêt pourraient diminuer avec une inflation plus faible.",
         "figure_tag": "fig3",
     },
     {
         "title": "4. Taux d'Intérêt de la Banque Centrale",
-        "content": "• Ce qui s'est passé : Le taux directeur de la Banque Centrale de Tunisie a été réduit de 50 points de base deux fois en 2025, passant de 8,00% à 7,50% en mars et à 7,00% en janvier 2026 [page 19]. • Ce que ça veut dire pour vous : Cela signifie que les taux d'intérêt pour les emprunts bancaires et les épargnes seront légèrement plus bas, ce qui peut rendre les emprunts moins coûteux et les épargnes plus rentables [page 144].",
+        "content": "• Ce qui s'est passé : En 2025, la Banque Centrale de Tunisie (BCT) a réduit son taux directeur de 50 points de base deux fois, passant de 8,00% à 7,50% en mars et à 7,00% en janvier 2026. Ces décisions ont visé à soutenir le processus désinflationniste et à stabiliser les conditions monétaires.\n\n• Ce que ça veut dire pour vous : Ces baisses de taux d'intérêt peuvent avoir un impact positif sur votre épargne et vos emprunts. Avec des taux plus bas, les intérêts sur les dépôts bancaires seront moins importants, mais les coûts d'emprunt pour l'achat d'une maison ou d'un véhicule seront également réduits.",
         "figure_tag": "",
     },
     {
         "title": "5. Devises, Commerce Extérieur & Stabilité du Dinar",
-        "content": "• Ce qui s'est passé : Le déficit courant s'est creusé en 2025 pour atteindre 4.038 MDT, soit 2,3% du PIB, contre -2,576 MDT et -1,6% en 2024 [page 93]. • Ce que ça veut dire pour vous : Cela signifie que l'économie tunisienne a plus de difficultés à couvrir ses importations et dépenses étrangères, ce qui peut augmenter les prix des produits importés et affecter votre pouvoir d'achat. • Ce qui s'est passé : Le solde des biens et services s'est aggravé en 2025 pour atteindre -10.734 MDT, contre -7.701 MDT en 2024 [page 93]. • Ce que ça veut dire pour vous : Cela indique que les importations de biens et services sont plus importantes que les exportations, ce qui peut entraîner une augmentation des coûts de ces biens et services, impactant votre budget. • Ce qui s'est passé : Les avoirs nets en devises se sont réduits à 25.115 MDT, soit 106 jours d'importation, en 2025, contre 27.332 MDT et 121 jours en 2024 [page 91]. • Ce que ça veut dire pour vous : Cela signifie que les réserves de change de la Tunisie sont moins importantes, ce qui peut rendre plus difficile l'acheminement des importations et augmenter le coût des produits importés.",
+        "content": "• Ce qui s'est passé : Le déficit courant de la balance des transactions courantes s'est accru en 2025 pour atteindre 4.038 MDT, soit 2,3% du PIB, contre -2,576 MDT et -1,6% en 2024. Ce déficit s'est surtout creusé grâce à l'élargissement du déficit de la balance des biens et services (-10.734 MDT contre -7.701 MDT en 2024), malgré une amélioration de l'excédent de la balance des services et des revenus. Les avoirs nets en devises se sont réduits à 25.115 MDT, équivalent à 106 jours d'importation, contre 27.332 MDT et 121 jours en 2024.\n\n• Ce que ça veut dire pour vous : Cette augmentation du déficit courant signifie que la Tunisie importe plus qu'elle n'exporte, ce qui peut entraîner une pression sur la valeur de notre dinar. Avec moins d'argent en devises, il pourrait devenir plus difficile d'acheter des produits importés, ce qui pourrait augmenter les prix. Cela pourrait aussi affecter la capacité du gouvernement à financer ses dépenses, ce qui pourrait avoir des implications sur les services publics et les infrastructures.",
         "figure_tag": "fig2",
     },
     {
-        "title": "6. La Relation Clé : Pourquoi la Bourse s'est envolée ?",
-        "content": "• Ce qui s'est passé : L'indice boursier TUNINDEX a fortement progressé en 2025, reflétant une croissance importante de la Bourse de Tunis. [page 111]. • Ce que ça veut dire pour vous : Cela signifie que les actions ont beaucoup augmenté en valeur, ce qui peut être bon pour ceux qui ont investi dans la Bourse.",
+        "title": "6. Marché Financier & Bourse de Tunis (TUNINDEX)",
+        "content": "• Ce qui s'est passé : L'indice boursier TUNINDEX a progressé de 35,12% en 2025 par rapport à 2024. La capitalisation boursière a également augmenté de 31% pour atteindre 34.666 MDT, représentant 20,5% du PIB à la fin de l'année 2025.\n\n• Ce que ça veut dire pour vous : Ces performances positives de la Bourse de Tunis peuvent avoir un impact positif sur votre épargne si vous investissez dans des actions. De plus, cela peut inciter les entreprises à emprunter davantage pour financer leurs projets, ce qui peut affecter les taux d'intérêt sur les emprunts.",
         "figure_tag": "fig1",
     },
 ]
@@ -303,32 +315,36 @@ def tokenize_fr(text: str):
 
 
 class LocalBM25Index:
-    """Index lexical pur-Python sur data/vl_full.json."""
-    def __init__(self, chunks):
-        self.chunks = [c for c in chunks if not c["front_matter"] and c["kind"] != "chart_estimated"]
-        self.doc_tokens = [tokenize_fr(c["text"]) for c in self.chunks]
-        self.doc_tf = [Counter(toks) for toks in self.doc_tokens]
-        self.avgdl = sum(len(t) for t in self.doc_tokens) / max(len(self.doc_tokens), 1)
+    """Index lexical pur-Python sur data/vl_full.json (avec repli sur graphiques estimés)."""
+    @staticmethod
+    def _build_stats(chunk_list):
+        doc_tokens = [tokenize_fr(c["text"]) for c in chunk_list]
+        doc_tf = [Counter(toks) for toks in doc_tokens]
+        avgdl = sum(len(t) for t in doc_tokens) / max(len(doc_tokens), 1)
         df = Counter()
-        for tf in self.doc_tf:
+        for tf in doc_tf:
             for w in tf:
                 df[w] += 1
-        n_docs = len(self.chunks)
-        self.idf = {w: math.log(1 + (n_docs - freq + 0.5) / (freq + 0.5)) for w, freq in df.items()}
+        n_docs = len(chunk_list)
+        idf = {w: math.log(1 + (n_docs - freq + 0.5) / (freq + 0.5)) for w, freq in df.items()}
+        return {"chunks": chunk_list, "doc_tokens": doc_tokens, "doc_tf": doc_tf, "avgdl": avgdl, "idf": idf}
 
-    def search(self, query: str, k: int = 6):
+    @staticmethod
+    def _score_pool(pool, query: str, k: int = 6):
         q_toks = tokenize_fr(query)
-        wants_number = bool(re.search(r"\b(combien|quel|montant|taux|total|niveau|part|croissance|inflation|pourcentage)\b", query, re.I))
+        wants_number = bool(re.search(r"\b(combien|quel|montant|taux|total|niveau|part|croissance|inflation|pourcentage|millions?)\b", query, re.I))
         scores = []
         k1, b = 1.5, 0.75
-        for c, tf, toks in zip(self.chunks, self.doc_tf, self.doc_tokens):
+        avgdl = pool["avgdl"] or 1.0
+        idf = pool["idf"]
+        for c, tf, toks in zip(pool["chunks"], pool["doc_tf"], pool["doc_tokens"]):
             dl = len(toks) or 1
             s = 0.0
             for w in q_toks:
                 if w in tf:
                     f = tf[w]
-                    s += self.idf.get(w, 0.0) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * dl / self.avgdl))
-            if wants_number and s > 0 and re.search(r"\d+(?:[.,]\d+)?\s*(?:%|MDT|milliards|points)", c["text"]):
+                    s += idf.get(w, 0.0) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * dl / avgdl))
+            if wants_number and s > 0 and re.search(r"\d+(?:[.,]\d+)?\s*(?:%|MDT|milliards|points|millions)?", c["text"]):
                 s *= 1.25
             if c["text"].lstrip().startswith("[1]"):
                 s *= 0.4
@@ -336,8 +352,39 @@ class LocalBM25Index:
         scores.sort(key=lambda x: x[1], reverse=True)
         return scores[:k]
 
+    def __init__(self, chunks):
+        base_chunks = [c for c in chunks if not c["front_matter"] and c["kind"] != "chart_estimated"]
+        chart_chunks = [c for c in chunks if not c["front_matter"] and c["kind"] == "chart_estimated"]
+        self.chunks = base_chunks
+        self._base_pool = self._build_stats(base_chunks)
+        self._chart_pool = self._build_stats(chart_chunks)
 
-def extract_best_sentence(query: str, text: str) -> str:
+    def search(self, query: str, k: int = 6):
+        return self._score_pool(self._base_pool, query, k=k)
+
+    def search_with_chart_fallback(self, query: str, k: int = 6):
+        """Étape 1 : texte + tableaux ; Étape 2 : repli vers graphiques si intention graphique ou absent."""
+        if CHART_INTENT_RE.search(query) and self._chart_pool["chunks"]:
+            chart_hits = self._score_pool(self._chart_pool, query, k=k)
+            if chart_hits and chart_hits[0][1] > 0:
+                return chart_hits, True
+        base_hits = self._score_pool(self._base_pool, query, k=k)
+        if base_hits and base_hits[0][1] > 0:
+            return base_hits, False
+        if self._chart_pool["chunks"]:
+            chart_hits = self._score_pool(self._chart_pool, query, k=k)
+            if chart_hits and chart_hits[0][1] > 0:
+                return chart_hits, True
+        return base_hits, False
+
+
+def extract_best_sentence(query: str, text: str, kind: str = "text") -> str:
+    if kind == "chart_estimated":
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        if len(lines) >= 2:
+            title_clean = lines[0].split(" | VALEURS")[0].strip()
+            data_body = " ".join(lines[1:])
+            return f"{title_clean} ➔ {data_body}"[:380]
     q_toks = set(tokenize_fr(query))
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n", text) if len(s.strip()) > 15]
     if not sents:
@@ -346,7 +393,7 @@ def extract_best_sentence(query: str, text: str) -> str:
     for s in sents:
         s_toks = set(tokenize_fr(s))
         overlap = len(q_toks & s_toks)
-        num_bonus = 1.5 if re.search(r"\d+(?:[.,]\d+)?\s*(?:%|MDT|milliards|points)", s) else 0.0
+        num_bonus = 1.5 if re.search(r"\d+(?:[.,]\d+)?\s*(?:%|MDT|milliards|points|millions)", s) else 0.0
         sc = overlap + num_bonus
         if sc > best_sc:
             best_sc = sc
@@ -386,6 +433,31 @@ def parse_qa(raw: str):
     return ans.strip(), quote.strip()
 
 
+def format_section_paragraphs(text: str) -> str:
+    text = re.sub(r"\s*\[[^\]]*page[^\]]*\]", "", text, flags=re.I)
+    text = re.sub(r"\*{1,2}\s*([•\-*]?\s*Ce qui s['’]est pass[ée]\s*:)\s*\*{0,2}", r"\1", text, flags=re.I)
+    text = re.sub(r"\*{1,2}\s*([•\-*]?\s*Ce que [çc]a veut dire pour vous\s*:)\s*\*{0,2}", r"\1", text, flags=re.I)
+    text = re.sub(r"^\s*\*\s*$", "", text, flags=re.M)
+    text = re.sub(r"\s+([.,;])", r"\1", text).strip()
+    text = re.sub(r"\s*[-•*]?\s*(Ce qui s['’]est pass[ée]\s*:)", r"\n\n• \1", text, flags=re.I)
+    text = re.sub(r"\s*[-•*]?\s*(Ce que [çc]a veut dire pour vous\s*:)", r"\n\n• \1", text, flags=re.I)
+    text = re.sub(r"(•\s*(?:Ce qui s['’]est pass[ée]|Ce que [çc]a veut dire pour vous)\s*:)\s*\n+", r"\1 ", text, flags=re.I)
+    lines = [ln.strip() for ln in re.split(r"\n+", text) if ln.strip()]
+    return "\n\n".join(lines)
+
+
+def md_to_rl(s: str) -> str:
+    esc = html.escape(s, quote=False)
+    esc = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc)
+    esc = re.sub(
+        r"^(•\s*)?(Ce qui s['’]est pass[ée]\s*:|Ce que [çc]a veut dire pour vous\s*:)",
+        lambda m: f"• <b>{m.group(2)}</b>",
+        esc,
+        flags=re.I,
+    )
+    return esc
+
+
 def load_qwen_sections_for_cpu():
     md_file = find_asset("rapport_macro_2025.md")
     if md_file.exists():
@@ -395,8 +467,8 @@ def load_qwen_sections_for_cpu():
             title = m.group(1).strip()
             body = m.group(2).strip()
             fig_tag = "fig1" if "fig1" in body else ("fig2" if "fig2" in body else ("fig3" if "fig3" in body else ""))
-            clean_body = re.sub(r"!\[[^\]]*\]\([^\)]+\)", "", body)
-            clean_body = re.sub(r"\n+", " ", clean_body).strip()
+            clean_body = re.sub(r"!\[[^\]]*\]\([^\)]+\)", "", body).strip()
+            clean_body = format_section_paragraphs(clean_body)
             if clean_body:
                 sections.append({"title": title, "content": clean_body, "figure_tag": fig_tag})
         if len(sections) == 6:
@@ -435,65 +507,105 @@ class NumberedCanvas(canvas.Canvas):
         self.restoreState()
 
 
-def compile_cpu_report(out_dir: Path, policy=7.0, infl=4.9, tunindex=35.12, reserves=25115.0, days=106, rem=11444.6, tour=5735.0, deficit=21800.0):
+def compile_cpu_report(
+    out_dir: Path,
+    start_policy=8.0,
+    policy=7.0,
+    prev_infl=6.2,
+    infl=4.9,
+    tunindex=35.12,
+    reserves=25115.0,
+    days=106,
+    rem=11444.6,
+    tour=5734.4,
+    deficit=21800.0,
+):
     out_dir.mkdir(parents=True, exist_ok=True)
     real_rate = round(policy - infl, 2)
     ext_flows = round(rem + tour, 1)
-    cov_pct = round((ext_flows / deficit) * 100, 1)
+    cov_pct = round((ext_flows / deficit) * 100, 1) if deficit > 0 else 0.0
 
     f1, f2, f3 = out_dir / "fig1_transmission_bourse.png", out_dir / "fig2_bouclier_devises.png", out_dir / "fig3_inflation_taux_reel.png"
 
-    fig1 = plt.figure(figsize=(14, 5.5), facecolor="#F8FAFC")
-    gs1 = fig1.add_gridspec(1, 2, width_ratios=[1.35, 1], wspace=0.25)
-    ax_rate = fig1.add_subplot(gs1[0, 0])
+    # Figure 1 : Courbes Croisées Taux Directeur BCT vs TUNINDEX (Base 100)
+    fig1, ax_rate = plt.subplots(figsize=(9.5, 4.6), facecolor="#F8FAFC")
+    ax_rate.set_facecolor("#FFFFFF")
     ax_stock = ax_rate.twinx()
-    qs = ["T1-24", "T2-24", "T3-24", "T4-24", "T1-25", "T2-25", "T3-25", "T4-25"]
-    x = np.arange(len(qs))
-    rates = [policy + 1.0] * 4 + [policy + 0.75, policy + 0.5, policy, policy]
-    tuns = np.linspace(8750, round(8750 * (1 + tunindex / 100)), len(qs))
-    l1 = ax_rate.plot(x, rates, color="#2563EB", lw=2.8, marker="o", label=f"Taux BCT ({policy:.2f}%)")
-    l2 = ax_stock.plot(x, tuns, color="#16A34A", lw=3.2, marker="s", label=f"TUNINDEX (+{tunindex:.2f}%)")
-    ax_rate.set_xticks(x); ax_rate.set_xticklabels(qs)
-    ax_rate.set_ylabel("Taux Directeur (%)", color="#2563EB", fontweight="bold")
-    ax_stock.set_ylabel("Indice TUNINDEX (Pts)", color="#16A34A", fontweight="bold")
-    ax_rate.set_title("Courbes Croisées : Baisse du Taux BCT vs Rallye TUNINDEX", fontweight="bold")
-    ax_rate.grid(True, ls="--", alpha=0.4)
-    ax_rate.legend(l1 + l2, [l.get_label() for l in l1 + l2], loc="upper left", fontsize=8)
-    ax_flow = fig1.add_subplot(gs1[0, 1]); ax_flow.axis("off")
-    steps = [
-        ("1. SIGNAL DE LA BANQUE CENTRALE", f"Taux directeur fixé à {policy:.2f}%", "#1E3A8A"),
-        ("2. IMPACT CRÉDIT & PLACEMENTS", "Détente du TMM ; baisse du coût du crédit", "#0D9488"),
-        ("3. ARBITRAGE DES ÉPARGNANTS", "Réallocation vers les actions BVMT", "#D97706"),
-        ("4. EXPANSION SUR LA BVMT", f"TUNINDEX à +{tunindex:.2f}%", "#16A34A"),
-    ]
-    for (t, d, c), y in zip(steps, [0.84, 0.58, 0.32, 0.06]):
-        ax_flow.add_patch(patches.FancyBboxPatch((0.04, y), 0.92, 0.18, boxstyle="round,pad=0.02", facecolor=c, edgecolor="none"))
-        ax_flow.text(0.5, y + 0.11, t, color="white", weight="bold", fontsize=9.5, ha="center", va="center")
-        ax_flow.text(0.5, y + 0.045, d, color="#F8FAFC", fontsize=8.5, ha="center", va="center")
-    ax_flow.set_title("Mécanisme de Transmission Économique", fontweight="bold")
-    fig1.savefig(f1, dpi=180, bbox_inches="tight"); plt.close(fig1)
+    stages = ["Début\nd'exercice", "Mi-exercice", "Fin\nd'exercice"]
+    x = np.arange(len(stages))
+    base_tun = 100.0
+    end_tun = round(base_tun * (1 + tunindex / 100.0), 2)
+    tuns = np.linspace(base_tun, end_tun, len(stages))
+    rate_curve = np.linspace(start_policy, policy, len(stages))
 
-    fig2, ax = plt.subplots(figsize=(10, 4.8), facecolor="#F8FAFC")
-    cats = ["Déficit Commercial", "Recettes Tourisme", "Transferts TRE", "Bouclier Total"]
+    l1 = ax_rate.plot(x, rate_curve, color="#2563EB", lw=3.0, marker="o", markersize=7, label=f"Taux Directeur BCT ({start_policy:.2f}% ➔ {policy:.2f}%)")
+    ax_rate.set_ylabel("Taux Directeur BCT (%)", color="#2563EB", fontsize=10.5, fontweight="bold", labelpad=8)
+    ax_rate.tick_params(axis="y", labelcolor="#2563EB")
+    r_min, r_max = float(np.min(rate_curve)), float(np.max(rate_curve))
+    r_pad = max(1.2, (r_max - r_min) * 0.9)
+    ax_rate.set_ylim(max(0.0, r_min - r_pad * 1.4), r_max + r_pad * 1.1)
+    ax_rate.text(0, rate_curve[0] + 0.16, f"{rate_curve[0]:.2f}%", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#1E40AF")
+    ax_rate.text(2, rate_curve[2] - 0.18, f"{rate_curve[2]:.2f}%", ha="center", va="top", fontsize=9.5, fontweight="bold", color="#1E40AF")
+
+    l2 = ax_stock.plot(x, tuns, color="#16A34A", lw=3.2, marker="s", markersize=7, label=f"Indice TUNINDEX Base 100 ({tunindex:+.2f}%)")
+    ax_stock.set_ylabel("TUNINDEX (Base 100)", color="#16A34A", fontsize=10.5, fontweight="bold", labelpad=8)
+    ax_stock.tick_params(axis="y", labelcolor="#16A34A")
+    y_min_s, y_max_s = min(base_tun, end_tun) - 10, max(base_tun, end_tun) + 15
+    ax_stock.set_ylim(y_min_s, y_max_s)
+    annot_y = end_tun - (y_max_s - y_min_s) * 0.14 if tunindex >= 0 else end_tun + (y_max_s - y_min_s) * 0.14
+    ax_stock.annotate(
+        f"TUNINDEX : {tunindex:+.2f}%\n(100 ➔ {end_tun:.1f})",
+        xy=(2, end_tun), xytext=(0.85, annot_y),
+        arrowprops=dict(facecolor="#16A34A", shrink=0.08, width=1.5, headwidth=6),
+        fontsize=9, fontweight="bold", color="#166534",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F0FDF4", edgecolor="#86EFAC"),
+    )
+    ax_rate.set_xticks(x); ax_rate.set_xticklabels(stages, fontsize=10); ax_rate.set_xlim(-0.35, 2.35)
+    ax_rate.grid(True, axis="y", ls="--", alpha=0.4, color="#94A3B8")
+    ax_rate.set_title(f"Taux Directeur BCT ({start_policy:.2f}% ➔ {policy:.2f}%) et Performance du TUNINDEX ({tunindex:+.2f}%)", fontsize=11.5, fontweight="bold", color="#1E293B", pad=12)
+    ax_rate.legend(l1 + l2, [l.get_label() for l in l1 + l2], loc="upper left", fontsize=8.5, framealpha=0.95, facecolor="#FFFFFF", edgecolor="#E2E8F0")
+    fig1.savefig(f1, dpi=200, bbox_inches="tight"); plt.close(fig1)
+
+    # Figure 2 : Le Bouclier Extérieur en Devises
+    fig2, ax = plt.subplots(figsize=(10, 5), facecolor="#F8FAFC")
+    ax.set_facecolor("#FFFFFF")
+    cats = ["Déficit Commercial\n(Marchandises)", "Recettes\nTourisme", "Transferts\nDiaspora (TRE)", "Bouclier Total\n(Tourisme + TRE)"]
     vals = [-deficit / 1000, tour / 1000, rem / 1000, ext_flows / 1000]
     bars = ax.bar(cats, vals, color=["#DC2626", "#0284C7", "#2563EB", "#16A34A"], width=0.55)
-    ax.axhline(0, color="#64748B"); ax.set_ylabel("Milliards DT", fontweight="bold")
+    ax.axhline(0, color="#64748B", lw=1); ax.margins(y=0.18)
+    ax.set_ylabel("Milliards de Dinars (Mrd DT)", fontsize=10.5, fontweight="bold")
+    ax.grid(axis="y", ls="--", alpha=0.4, color="#94A3B8")
     for b in bars:
         h = b.get_height()
-        ax.text(b.get_x() + b.get_width() / 2, h + (0.4 if h >= 0 else -1.1), f"{h:+.1f} Mrd", ha="center", fontweight="bold")
-    ax.set_title(f"Couverture Extérieure : Tourisme + TRE couvrent {cov_pct:.1f}% du Déficit", fontweight="bold")
-    fig2.savefig(f2, dpi=180, bbox_inches="tight"); plt.close(fig2)
+        ax.text(b.get_x() + b.get_width() / 2, h + (0.5 if h >= 0 else -0.8), f"{h:+.1f} Mrd", ha="center", va="bottom" if h >= 0 else "top", fontweight="bold", fontsize=9.5)
+    ax.set_title(f"Couverture Extérieure : Tourisme + TRE couvrent {cov_pct:.1f}% du Déficit Commercial", fontsize=12, fontweight="bold", color="#1E293B", pad=12)
+    ax.text(0.5, -0.15, f"Avoirs nets en devises : {days} jours d'importation ({reserves:,.0f} MDT).", transform=ax.transAxes, ha="center", fontsize=9, fontstyle="italic", color="#475569")
+    fig2.savefig(f2, dpi=200, bbox_inches="tight"); plt.close(fig2)
 
-    fig3, ax3 = plt.subplots(figsize=(12, 4.5), facecolor="#F8FAFC")
+    # Figure 3 : Courbes de Désinflation & Zone du Taux Réel
+    fig3, ax3 = plt.subplots(figsize=(12, 4.8), facecolor="#F8FAFC")
+    ax3.set_facecolor("#FFFFFF")
     ms = ["Jan-24", "Avr-24", "Juil-24", "Oct-24", "Jan-25", "Avr-25", "Juil-25", "Oct-25", "Déc-25"]
     xm = np.arange(len(ms))
-    rt, it = np.linspace(policy + 1.0, policy, len(ms)), np.linspace(6.7, infl, len(ms))
-    ax3.plot(xm, rt, color="#2563EB", lw=2.8, marker="o", label=f"Taux Directeur BCT ({policy:.2f}%)")
-    ax3.plot(xm, it, color="#DC2626", lw=2.8, marker="s", label=f"Inflation Annuelle IPC ({infl:.2f}%)")
-    ax3.fill_between(xm, it, rt, color="#10B981", alpha=0.22, label=f"Taux Réel Positif (+{real_rate:.2f}%)")
-    ax3.set_xticks(xm); ax3.set_xticklabels(ms); ax3.legend(); ax3.grid(True, ls="--", alpha=0.4)
-    ax3.set_title(f"Désinflation & Émergence d'un Taux d'Intérêt Réel Positif (+{real_rate:.2f}%)", fontweight="bold")
-    fig3.savefig(f3, dpi=180, bbox_inches="tight"); plt.close(fig3)
+    rt, it = np.linspace(start_policy, policy, len(ms)), np.linspace(prev_infl, infl, len(ms))
+    ax3.plot(xm, rt, color="#2563EB", lw=2.8, marker="o", markersize=6, label=f"Taux Directeur BCT ({policy:.2f}%)")
+    ax3.plot(xm, it, color="#DC2626", lw=2.8, marker="s", markersize=6, label=f"Inflation Annuelle IPC ({infl:.2f}%)")
+    is_pos = real_rate >= 0
+    zone_col = "#10B981" if is_pos else "#EF4444"
+    arrow_col = "#047857" if is_pos else "#B91C1C"
+    box_bg = "#ECFDF5" if is_pos else "#FEF2F2"
+    box_edge = "#6EE7B7" if is_pos else "#FCA5A5"
+    ax3.fill_between(xm, it, rt, color=zone_col, alpha=0.22, label=f"Zone de Rendement Réel {'Positif' if is_pos else 'Négatif'} ({real_rate:+.2f}%)")
+    ax3.annotate("", xy=(len(ms) - 1, infl), xytext=(len(ms) - 1, policy), arrowprops=dict(arrowstyle="<->", color=arrow_col, lw=2.5, mutation_scale=14))
+    ax3.text(len(ms) - 1 + 0.15, (policy + infl) / 2, f"Spread Réel\n{real_rate:+.2f}%\n({policy:.1f}% - {infl:.1f}%)", color=arrow_col, fontsize=9.5, fontweight="bold", va="center", bbox=dict(boxstyle="round,pad=0.3", facecolor=box_bg, edgecolor=box_edge))
+    ax3.set_xticks(xm); ax3.set_xticklabels(ms, fontsize=9.5); ax3.set_xlim(-0.35, len(ms) + 0.55)
+    ax3.set_ylabel("Taux (%)", fontsize=10.5, fontweight="bold", color="#1E293B")
+    ax3.set_ylim(min(float(np.min(it)), float(np.min(rt))) - 0.9, max(float(np.max(it)), float(np.max(rt))) + 1.0)
+    ax3.grid(True, ls="--", alpha=0.4, color="#94A3B8")
+    ax3.set_title(f"{'Désinflation' if infl <= prev_infl else 'Inflation'} et Taux d'Intérêt Réel {'Positif' if is_pos else 'Négatif'} ({real_rate:+.2f}%)", fontsize=12, fontweight="bold", color="#1E293B", pad=12)
+    ax3.legend(loc="upper right", fontsize=9, facecolor="#FFFFFF", edgecolor="#E2E8F0", framealpha=0.95)
+    ax3.text(0.5, -0.15, f"Note : Taux directeur ({policy:.2f}%) et inflation ({infl:.2f}%) officiels BCT. Taux réel = {real_rate:+.2f}% (formule de Fisher).", transform=ax3.transAxes, ha="center", fontsize=8.5, fontstyle="italic", color="#475569")
+    fig3.savefig(f3, dpi=200, bbox_inches="tight"); plt.close(fig3)
 
     sections_data = load_qwen_sections_for_cpu()
 
@@ -501,9 +613,9 @@ def compile_cpu_report(out_dir: Path, policy=7.0, infl=4.9, tunindex=35.12, rese
     doc = SimpleDocTemplate(str(pdf_path), pagesize=A4, leftMargin=36, rightMargin=36, topMargin=48, bottomMargin=54)
     styles = getSampleStyleSheet()
     title_st = ParagraphStyle("T", parent=styles["Heading1"], fontName="Helvetica-Bold", fontSize=18, leading=22, textColor=colors.HexColor("#1E3A8A"), spaceAfter=6)
-    h2_st = ParagraphStyle("H2", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=12, leading=16, textColor=colors.HexColor("#1E3A8A"), spaceBefore=12, spaceAfter=6, keepWithNext=True)
-    body_st = ParagraphStyle("B", parent=styles["BodyText"], fontName="Helvetica", fontSize=9, leading=13.5, textColor=colors.HexColor("#1E293B"), spaceAfter=6)
-    bullet_st = ParagraphStyle("BL", parent=styles["BodyText"], fontName="Helvetica", fontSize=9, leading=13.5, textColor=colors.HexColor("#1E293B"), leftIndent=12, spaceAfter=4)
+    h2_st = ParagraphStyle("H2", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=12, leading=16, textColor=colors.HexColor("#1E3A8A"), spaceBefore=14, spaceAfter=6, keepWithNext=True)
+    body_st = ParagraphStyle("B", parent=styles["BodyText"], fontName="Helvetica", fontSize=9.5, leading=14, textColor=colors.HexColor("#1E293B"), spaceAfter=6)
+    bullet_st = ParagraphStyle("BL", parent=styles["BodyText"], fontName="Helvetica", fontSize=9.5, leading=14, textColor=colors.HexColor("#1E293B"), leftIndent=12, spaceAfter=6)
     callout_st = ParagraphStyle("CO", parent=styles["Normal"], fontName="Helvetica-Oblique", fontSize=8, leading=11, textColor=colors.HexColor("#475569"))
 
     story = [
@@ -512,40 +624,44 @@ def compile_cpu_report(out_dir: Path, policy=7.0, infl=4.9, tunindex=35.12, rese
         HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#2563EB"), spaceAfter=12),
     ]
 
+    real_interp = (
+        "l'épargne conserve un rendement positif face à la hausse des prix."
+        if real_rate >= 0
+        else "le pouvoir d'achat de l'épargne reste sous pression face à la hausse des prix."
+    )
     key_points = [
         [Paragraph("<b>L'ESSENTIEL EN 3 POINTS CLÉS</b>", ParagraphStyle("BoxH", fontName="Helvetica-Bold", fontSize=10, textColor=colors.HexColor("#1E3A8A")))],
-        [Paragraph(f"• <b>Taux & Coût du crédit :</b> Taux directeur fixé à <b>{policy:.2f}%</b> (-100 pb), allégeant les charges de financement.", bullet_st)],
-        [Paragraph(f"• <b>Prix & Pouvoir d'achat :</b> Inflation ramenée à <b>{infl:.2f}%</b> et taux d'intérêt réel positif à <b>+{real_rate:.2f}%</b>.", bullet_st)],
-        [Paragraph(f"• <b>Marché Financier :</b> Progression historique de l'indice <b>TUNINDEX de +{tunindex:.2f}%</b> sur la BVMT.", bullet_st)],
+        [Paragraph(f"• <b>Taux & Coût du crédit :</b> La Banque Centrale a fixé son taux directeur à <b>{policy:.2f}%</b>, un taux de référence qui oriente directement le coût du financement et des emprunts pour les ménages et les entreprises.", bullet_st)],
+        [Paragraph(f"• <b>Inflation & Pouvoir d'achat :</b> L'inflation annuelle s'est établie à <b>{infl:.2f}%</b> en fin d'exercice. Le taux d'intérêt réel atteint <b>{real_rate:+.2f}%</b>, ce qui signifie que {real_interp}", bullet_st)],
+        [Paragraph(f"• <b>Devises & Marché Financier :</b> Sur le plan extérieur et boursier, les avoirs nets en devises couvrent <b>{days} jours</b> d'importation ({reserves:,.0f} MDT) et l'indice boursier <b>TUNINDEX</b> affiche une performance annuelle de <b>{tunindex:+.2f}%</b>.", bullet_st)],
     ]
     t_box = Table(key_points, colWidths=[523])
-    t_box.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")), ("BOX", (0, 0), (-1, -1), 1, colors.HexColor("#CBD5E1")), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
-    story.extend([t_box, Spacer(1, 10), Paragraph("Indicateurs Macroéconomiques & Signaux Clés", h2_st)])
+    t_box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+        ("BOX", (0, 0), (-1, -1), 1, colors.HexColor("#CBD5E1")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1, colors.HexColor("#CBD5E1")),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+    ]))
+    story.extend([t_box, Spacer(1, 12)])
 
-    th_st = ParagraphStyle("TH", fontName="Helvetica-Bold", fontSize=8, textColor=colors.white)
-    tbl = Table([
-        [Paragraph("<b>Indicateur</b>", th_st), Paragraph("<b>Niveau Officiel</b>", th_st), Paragraph("<b>Tendance</b>", th_st), Paragraph("<b>Signification Économique</b>", th_st)],
-        [Paragraph("<b>Taux Directeur</b>", body_st), Paragraph(f"<b>{policy:.2f}%</b>", body_st), Paragraph("<font color='#047857'><b>Baisse (-100 pb)</b></font>", body_st), Paragraph("Détente monétaire et allègement du coût du crédit.", body_st)],
-        [Paragraph("<b>Inflation (IPC)</b>", body_st), Paragraph(f"<b>{infl:.2f}%</b>", body_st), Paragraph("<font color='#047857'><b>Décélération</b></font>", body_st), Paragraph("Ralentissement de la hausse des prix à la consommation.", body_st)],
-        [Paragraph("<b>Taux d'Intérêt Réel</b>", body_st), Paragraph(f"<b>+{real_rate:.2f}%</b>", body_st), Paragraph("<font color='#047857'><b>Positif</b></font>", body_st), Paragraph("Rendement réel positif protégeant l'épargne.", body_st)],
-        [Paragraph("<b>Réserves de Devises</b>", body_st), Paragraph(f"<b>{days} Jours</b><br/>({reserves:,.0f} MDT)", body_st), Paragraph("<font color='#047857'><b>Confortable</b></font>", body_st), Paragraph("Couverture au-dessus du seuil d'alerte (90 jours).", body_st)],
-        [Paragraph("<b>Déficit Commercial</b>", body_st), Paragraph(f"<b>-{deficit:,.0f} MDT</b>", body_st), Paragraph(f"<font color='#D97706'><b>Couvert à {cov_pct:.1f}%</b></font>", body_st), Paragraph("Compensé par le tourisme et les transferts TRE.", body_st)],
-        [Paragraph("<b>Indice TUNINDEX</b>", body_st), Paragraph(f"<b>+{tunindex:.2f}%</b>", body_st), Paragraph("<font color='#047857'><b>Progression</b></font>", body_st), Paragraph("Dynamisme du marché actions sur la BVMT.", body_st)],
-    ], colWidths=[105, 80, 80, 258])
-    tbl.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1E3A8A")), ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")), ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F8FAFC")])]))
-    story.extend([tbl, Spacer(1, 10)])
-
-    for sec in sections_data:
-        story.append(Paragraph(sec["title"], h2_st))
+    for idx, sec in enumerate(sections_data):
+        story.append(Paragraph(html.escape(sec["title"], quote=False), h2_st))
         if sec.get("figure_tag") == "fig1" and f1.exists():
-            story.extend([RLImage(str(f1), width=520, height=200), Paragraph("<i>Figure 1 : Mécanisme de transmission de la baisse du taux directeur vers le TUNINDEX</i>", callout_st), Spacer(1, 6)])
+            story.extend([RLImage(str(f1), width=490, height=237), Paragraph("<i>Figure 1 : Évolution du taux directeur BCT et performance de l'indice boursier TUNINDEX (Base 100)</i>", callout_st), Spacer(1, 6)])
         elif sec.get("figure_tag") == "fig2" and f2.exists():
-            story.extend([RLImage(str(f2), width=520, height=195), Paragraph("<i>Figure 2 : Couverture du déficit commercial par le tourisme et les transferts diaspora (TRE)</i>", callout_st), Spacer(1, 6)])
+            story.extend([RLImage(str(f2), width=490, height=215), Paragraph("<i>Figure 2 : Couverture du déficit commercial par les recettes touristiques et les transferts de la diaspora (TRE)</i>", callout_st), Spacer(1, 6)])
         elif sec.get("figure_tag") == "fig3" and f3.exists():
-            story.extend([RLImage(str(f3), width=520, height=140), Paragraph("<i>Figure 3 : Désinflation et émergence d'un taux d'intérêt réel positif</i>", callout_st), Spacer(1, 6)])
+            story.extend([RLImage(str(f3), width=510, height=204), Paragraph(f"<i>Figure 3 : Trajectoire du taux directeur, de l'inflation et spread réel ({real_rate:+.2f}%)</i>", callout_st), Spacer(1, 6)])
         if sec.get("content"):
-            story.append(Paragraph(sec["content"], body_st))
-        story.append(Spacer(1, 10))
+            clean_c = format_section_paragraphs(sec["content"])
+            for para in [p.strip() for p in clean_c.split("\n\n") if p.strip()]:
+                p_st = bullet_st if para.startswith("•") else body_st
+                story.append(Paragraph(md_to_rl(para), p_st))
+        if idx < len(sections_data) - 1:
+            story.append(Spacer(1, 8))
 
     doc.build(story, canvasmaker=NumberedCanvas)
     return {
@@ -647,7 +763,7 @@ if ask_clicked and question.strip():
         }
     elif st.session_state.get("hf_token_val"):
         if st.session_state.bm25_index:
-            hits = st.session_state.bm25_index.search(q, k=6)
+            hits, used_charts = st.session_state.bm25_index.search_with_chart_fallback(q, k=6)
             shown = [(c, s) for c, s in hits if s > 0] or hits[:3]
             pages = sorted(list({c["page"] for c, _ in shown}))
             top_c = shown[0][0]
@@ -670,7 +786,7 @@ if ask_clicked and question.strip():
                 "question": q,
                 "reponse": ans or hf_resp,
                 "preuve": f"« {proof} » [page {top_c['page']}]" if proof else "",
-                "status": "VERIFIEE" if ok else why,
+                "status": ("VERIFIEE (graphique estimé)" if used_charts else "VERIFIEE") if ok else why,
                 "pages": pages,
                 "primary_page": top_c["page"],
                 "snippet": top_c["text"][:400],
@@ -689,7 +805,7 @@ if ask_clicked and question.strip():
             "latency_s": round(time.time() - t0, 2),
         }
     elif st.session_state.bm25_index is not None:
-        hits = st.session_state.bm25_index.search(q, k=6)
+        hits, used_charts = st.session_state.bm25_index.search_with_chart_fallback(q, k=6)
         shown = [(c, s) for c, s in hits if s > 0]
         if not shown:
             st.session_state.last_result = {
@@ -705,12 +821,12 @@ if ask_clicked and question.strip():
         else:
             pages = sorted(list({c["page"] for c, _ in shown}))
             top_c = shown[0][0]
-            best_sent = extract_best_sentence(q, top_c["text"])
+            best_sent = extract_best_sentence(q, top_c["text"], kind=top_c["kind"])
             st.session_state.last_result = {
                 "question": q,
                 "reponse": best_sent,
                 "preuve": f"« {best_sent} » [page {top_c['page']}]",
-                "status": "VERIFIEE (Source directe BCT)",
+                "status": "VERIFIEE (Graphique estimé — source BCT)" if used_charts else "VERIFIEE (Source directe BCT)",
                 "pages": pages,
                 "primary_page": top_c["page"],
                 "snippet": top_c["text"][:420],
@@ -721,7 +837,7 @@ if ask_clicked and question.strip():
 
 # Traitement du clic sur Générer & Télécharger PDF
 if gen_clicked:
-    with st.spinner("Compilation du rapport officiel PDF (6 sections + tableau + 3 figures)..."):
+    with st.spinner("Compilation du rapport officiel PDF (3 points clés + 6 sections + 3 figures)..."):
         if st.session_state.get("kaggle_api_url"):
             resp = requests.post(f"{st.session_state.kaggle_api_url}/generate_report", timeout=300)
             if resp.status_code == 200:
@@ -769,7 +885,7 @@ EX_LIST = [
     "De combien l'indice boursier TUNINDEX s'est-il renforcé en 2025 ?",
     "Quel était le total des ressources budgétaires de l'État en 2025 ?",
     "Quel était le taux de chômage des jeunes en 2025 ?",
-    "Quel a été le montant des IDE dans les industries manufacturières en 2025 ?",
+    "Quelle est la part du transport aérien dans les exportations de transport en 2025 ?",
     "Quel a été le cours du Bitcoin en 2025 ?",
     "Dois-je placer mon épargne en dinars ou en dollars ?",
 ]

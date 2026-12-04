@@ -9,7 +9,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 34.2
+      "seconds": 32.4
     },
     {
       "id": 2,
@@ -20,7 +20,7 @@
       "status": "NON VERIFIEE (Preuve insuffisamment ancrée (85%))",
       "correct": true,
       "page_hit": true,
-      "seconds": 30.3
+      "seconds": 29.2
     },
     {
       "id": 3,
@@ -31,7 +31,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 26.6
+      "seconds": 25.3
     },
     {
       "id": 4,
@@ -42,7 +42,7 @@
       "status": "VERIFIEE",
       "correct": false,
       "page_hit": true,
-      "seconds": 32.4
+      "seconds": 30.8
     },
     {
       "id": 5,
@@ -53,7 +53,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 24.2
+      "seconds": 23.4
     },
     {
       "id": 6,
@@ -64,7 +64,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 33.6
+      "seconds": 31.8
     },
     {
       "id": 7,
@@ -75,7 +75,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 51.4
+      "seconds": 49.3
     },
     {
       "id": 8,
@@ -86,7 +86,7 @@
       "status": "NON VERIFIEE (Chiffres absents de la source : ['130'])",
       "correct": true,
       "page_hit": true,
-      "seconds": 33.3
+      "seconds": 31.0
     },
     {
       "id": 9,
@@ -97,7 +97,7 @@
       "status": "NON VERIFIEE (Preuve insuffisamment ancrée (71%))",
       "correct": false,
       "page_hit": null,
-      "seconds": 34.9
+      "seconds": 33.1
     },
     {
       "id": 10,
@@ -121,7 +121,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 25.8
+      "seconds": 25.4
     },
     {
       "id": 2,
@@ -132,7 +132,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 34.0
+      "seconds": 31.2
     },
     {
       "id": 3,
@@ -143,7 +143,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 50.7
+      "seconds": 49.0
     },
     {
       "id": 4,
@@ -154,7 +154,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 39.9
+      "seconds": 37.3
     },
     {
       "id": 5,
@@ -165,7 +165,7 @@
       "status": "NON VERIFIEE (Preuve insuffisamment ancrée (83%))",
       "correct": true,
       "page_hit": true,
-      "seconds": 37.2
+      "seconds": 35.8
     },
     {
       "id": 6,
@@ -176,7 +176,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 38.5
+      "seconds": 36.3
     },
     {
       "id": 7,
@@ -187,7 +187,7 @@
       "status": "VERIFIEE",
       "correct": true,
       "page_hit": true,
-      "seconds": 25.0
+      "seconds": 22.9
     },
     {
       "id": 8,
@@ -198,13 +198,13 @@
       "status": "NON VERIFIEE (Réponse qualitative peu ancrée (0%))",
       "correct": true,
       "page_hit": null,
-      "seconds": 19.2
+      "seconds": 18.3
     }
   ],
   "indicateurs_extraits": {
     "taux_directeur": "7.0%",
     "inflation": "4.9%",
-    "taux_reel": "+2.1%",
+    "taux_reel": "+2.10%",
     "tunindex": "+35.12%",
     "avoirs_devises": "25115.0 MDT (106 jours)",
     "couverture_exterieure": "96.0%"
