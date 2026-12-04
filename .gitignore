@@ -1,4 +1,4 @@
-# Python & Jupyter
+# Python and Jupyter
 __pycache__/
 *.py[cod]
 *.pyo
@@ -12,7 +12,19 @@ venv/
 download_me*
 RA_2025_fr.pdf
 
-# OS & Editor Artifacts
+# Data produced by Kaggle notebooks (site/demo)
+data/
+
+# Local tools and secrets
+.claude/
+.env
+kaggle.json
+access_token
+shots/
+.agents/
+skills-lock.json
+
+# OS and Editor Artifacts
 .DS_Store
 Thumbs.db
 desktop.ini

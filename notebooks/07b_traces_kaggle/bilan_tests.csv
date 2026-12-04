@@ -1,0 +1,11 @@
+,valeur
+LLM,transformers · Qwen/Qwen2.5-3B-Instruct · cuda
+Demandes comprises — LLM seul (validation),60% (6/10)
+Demandes comprises — LLM + règles (validation),70% (7/10)
+Demandes comprises — LLM + règles (conception),100%
+JSON lisible,100%
+Fidélité des chiffres (explications),100%
+Explications avec source citée,0%
+Alertes signalées par le LLM,2 sur 14
+… dont prouvées (citation exacte et cohérente),50%
+Temps de réponse médian,4.5 s

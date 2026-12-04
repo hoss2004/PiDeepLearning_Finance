@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assistant — InvestIQ</title>
+<meta name="description" content="Posez une question sur une société cotée : l'assistant InvestIQ cherche dans 33 637 extraits des bulletins du CMF et répond en citant ses sources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=12">
+</head>
+<body data-page="assistant" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><span>Conseiller</span><span>/</span><span class="mod-tag">Conseiller conversationnel · RAG en français</span></div>
+    <h1 data-in>Demandez. Il répond avec ses <em>sources</em>.</h1>
+    <p class="lede" data-in>L'assistant cherche dans 33 637 extraits des bulletins officiels du CMF, puis un modèle Qwen, qui tourne sur ce PC, rédige la réponse en citant chaque extrait. La version en derja, avec la voix, est en cours de construction.</p>
+  </div>
+</div>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="chat">
+      <div class="panel chat-main" data-reveal>
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <span class="astatus" id="aStatus"><i></i>Chargement de l'assistant…</span>
+          <span class="note">Réponses tirées des bulletins, jamais un conseil</span>
+        </div>
+        <div class="msgs" id="msgs" aria-live="polite">
+          <div class="msg a hello">Bonjour. Posez une question précise sur une société cotée : un dividende voté, une date de paiement, une augmentation de capital, une assemblée… Je réponds uniquement à partir des bulletins du CMF, et je montre les extraits utilisés à droite.</div>
+        </div>
+        <div class="chips" id="aChips" style="margin-top:0"></div>
+        <form class="ask" id="askForm">
+          <input id="askInput" placeholder="Ex. : Quel dividende la SFBT a-t-elle versé pour 2024 ?" aria-label="Votre question">
+          <button class="btn btn-accent btn-sm" type="submit">Envoyer</button>
+        </form>
+      </div>
+      <div class="panel chat-src" id="chatSrc" data-reveal>
+        <span class="eyebrow">Extraits utilisés</span>
+        <p class="note">Les passages retrouvés s'affichent ici, avec leur bulletin, leur page et leur score de proximité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="/static/commun.js?v=12"></script>
+<script src="/static/assistant.js?v=12"></script>
+</body>
+</html>
