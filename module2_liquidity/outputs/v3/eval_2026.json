@@ -1,0 +1,156 @@
+{
+  "evaluation": "historical Kaggle H=5 reference; separate 2026 v3-data sufficiency check",
+  "target": {
+    "name": "y5",
+    "definition": "mean(log(1 + value_tnd)) over the next 5 trading sessions; zero-turnover days contribute 0",
+    "mae_log": "mean absolute error in natural-log TND turnover against y5",
+    "hurdle_event": "at least one traded day in the next 5 trading sessions",
+    "conditional_target": "mean(log(1 + value_tnd)) over only traded days in the next 5 sessions"
+  },
+  "protocol": {
+    "horizon_sessions": 5,
+    "train_end": "2021-06-24",
+    "calib_start": "2021-07-09",
+    "calib_end": "2021-12-24",
+    "test_start": "2022-01-03",
+    "train_to_calib_embargo_sessions": 10,
+    "calib_to_test_embargo_sessions": 5,
+    "embargo_minimum_sessions": 5,
+    "test_tuning": false,
+    "fixed_seed": 7,
+    "stacker_fit": {
+      "train_rows": 9513,
+      "weights": [
+        6.8050565820233535,
+        2.0318738037150896,
+        0.34166699463754563,
+        1.1499213179953638
+      ]
+    }
+  },
+  "models": [
+    {
+      "model": "persistence",
+      "mae_log": 2.1909600176337602,
+      "n_test": 20329,
+      "hurdle": {
+        "brier": 0.2248015573820812,
+        "log_loss": 3.1057552761520832,
+        "n_probability": 20329,
+        "conditional_mae_log": 1.5971132797806409,
+        "n_traded_horizons": 18006
+      }
+    },
+    {
+      "model": "mean_last_5",
+      "mae_log": 1.5039347939553611,
+      "n_test": 20329,
+      "hurdle": {
+        "brier": 0.1494927370756993,
+        "log_loss": 1.0048002812272314,
+        "n_probability": 20329,
+        "conditional_mae_log": 1.1464232849564344,
+        "n_traded_horizons": 18006
+      }
+    },
+    {
+      "model": "MA20",
+      "mae_log": 1.4166709917474982,
+      "n_test": 20329,
+      "hurdle": {
+        "brier": 0.1377577214389992,
+        "log_loss": 0.48185901119622304,
+        "n_probability": 20329,
+        "conditional_mae_log": 1.084381635336107,
+        "n_traded_horizons": 18006
+      }
+    },
+    {
+      "model": "EWMA",
+      "mae_log": 1.3476317349303253,
+      "n_test": 20329,
+      "hurdle": {
+        "brier": 0.13393990313253842,
+        "log_loss": 0.4111551391392458,
+        "n_probability": 20329,
+        "conditional_mae_log": 1.0461728818498983,
+        "n_traded_horizons": 18006
+      }
+    },
+    {
+      "model": "kaggle_stacker",
+      "implementation": "ridge meta-stack over archived LightGBM, persistence and Chronos forecasts",
+      "mae_log": 1.354337808687493,
+      "n_test": 20329,
+      "hurdle": {
+        "status": "not_available",
+        "reason": "The stored regression forecasts do not provide P(trade) or conditional-value forecasts."
+      }
+    },
+    {
+      "model": "ts_adapter",
+      "status": "not_evaluated",
+      "reason": "No row-level predictions are available for the strict time-ordered split."
+    },
+    {
+      "model": "multimodal_fused",
+      "status": "not_trained_insufficient_verified_dates",
+      "reason": "Only 3 gate-passing dates with row_verified observations are available; insufficient for an embargoed H=5 train/calib/test evaluation.",
+      "hurdle": "not_evaluated"
+    }
+  ],
+  "hurdle_evaluation": "P(trade) uses past-only trade rates; conditional value is scored only when the future horizon contains a trade.",
+  "conformal": {
+    "method": "rolling split-conformal, 80% target, high/low trailing-volatility regimes",
+    "calibration_window_dates": 60,
+    "minimum_regime_calibration_rows": 20,
+    "coverage": 0.7886270844606228,
+    "date_block_bootstrap_95ci": [
+      0.7768756477526394,
+      0.8003215358456937
+    ],
+    "bootstrap_block_days": 5,
+    "bootstrap_seed": 7,
+    "n_test_rows": 20329
+  },
+  "ablation": {
+    "page2_numeric_aggregates_used_in_legacy_run": [
+      "mkt_principal_value_tnd",
+      "mkt_g99_share",
+      "mkt_hhi_concentration",
+      "mkt_top5_share",
+      "mkt_zero_trade_share"
+    ],
+    "investor_flows_used": [],
+    "vlm_chart_features_used": [],
+    "conclusion": "Only page-2 numeric aggregates were used; no investor-flow or VLM chart ablation is available, so no multimodal gain can be claimed."
+  },
+  "legacy_multimodal_snapshot": {
+    "metrics": [
+      {
+        "model": "kaggle_stacker",
+        "mae_log": 1.7967,
+        "sp_daily": 0.7941
+      },
+      {
+        "model": "ts_adapter",
+        "mae_log": 2.1523,
+        "sp_daily": 0.757
+      },
+      {
+        "model": "multimodal_fused",
+        "mae_log": 2.1956,
+        "sp_daily": 0.7448
+      }
+    ],
+    "fusion_conclusion": "Legacy multimodal_fused did not beat kaggle_stacker.",
+    "valid_for_strict_comparison": false,
+    "reason": "Archived ablation did not train the fused model only on row_verified rows or apply the requested embargo."
+  },
+  "current_2026_data": {
+    "gate_passing_dates": 3,
+    "row_verified_dates": 3,
+    "fused_model_trained_only_on_row_verified": false,
+    "reason": "Current v3 panel is too short for a leakage-safe five-session 2026 evaluation."
+  }
+}

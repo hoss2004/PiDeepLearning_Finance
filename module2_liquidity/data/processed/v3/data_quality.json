@@ -1,0 +1,1494 @@
+{
+  "n_full_sessions": 110,
+  "gate_pass_before_repair": {
+    "dates": 3,
+    "rate": 0.027273
+  },
+  "gate_pass_after_repair": {
+    "dates": 3,
+    "rate": 0.027273
+  },
+  "remaining_failing_dates": [
+    {
+      "date": "2026-04-15",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-04-23",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-04-27",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-04-29",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "reason_codes": [
+        "Z"
+      ]
+    },
+    {
+      "date": "2026-05-04",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-06",
+      "reason_codes": [
+        "Z"
+      ]
+    },
+    {
+      "date": "2026-05-07",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-11",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-12",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-13",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-14",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "reason_codes": [
+        "Z"
+      ]
+    },
+    {
+      "date": "2026-05-19",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-20",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-21",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-22",
+      "reason_codes": [
+        "Z"
+      ]
+    },
+    {
+      "date": "2026-05-25",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-26",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-05-29",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-03",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-04",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-05",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-08",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-10",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-11",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-12",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-06-24",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-07",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-09",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-10",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-13",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-17",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-20",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-21",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-22",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-23",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-24",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-27",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-28",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-07-31",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-03",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-04",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-06",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-10",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-11",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-12",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-14",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-17",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-18",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-19",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-20",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-24",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-28",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "reason_codes": [
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-04",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-07",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-08",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "reason_codes": [
+        "Z"
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "reason_codes": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "reason_codes": [
+        "A",
+        "E"
+      ]
+    }
+  ],
+  "completeness": {
+    "expected_equities_per_date": 75,
+    "mean_rows_per_full_session": 25.0182,
+    "by_date": [
+      {
+        "date": "2026-04-02",
+        "rows": 75,
+        "expected": 75,
+        "fraction": 1.0
+      },
+      {
+        "date": "2026-04-14",
+        "rows": 75,
+        "expected": 75,
+        "fraction": 1.0
+      },
+      {
+        "date": "2026-04-15",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-04-23",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-04-24",
+        "rows": 75,
+        "expected": 75,
+        "fraction": 1.0
+      },
+      {
+        "date": "2026-04-27",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-04-28",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-04-29",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-04-30",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-05-01",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-05-04",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-05-05",
+        "rows": 4,
+        "expected": 75,
+        "fraction": 0.0533
+      },
+      {
+        "date": "2026-05-06",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-05-07",
+        "rows": 4,
+        "expected": 75,
+        "fraction": 0.0533
+      },
+      {
+        "date": "2026-05-08",
+        "rows": 4,
+        "expected": 75,
+        "fraction": 0.0533
+      },
+      {
+        "date": "2026-05-11",
+        "rows": 4,
+        "expected": 75,
+        "fraction": 0.0533
+      },
+      {
+        "date": "2026-05-12",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-05-13",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-05-14",
+        "rows": 21,
+        "expected": 75,
+        "fraction": 0.28
+      },
+      {
+        "date": "2026-05-15",
+        "rows": 21,
+        "expected": 75,
+        "fraction": 0.28
+      },
+      {
+        "date": "2026-05-18",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-05-19",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-05-20",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-05-21",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-05-22",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-05-25",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-05-26",
+        "rows": 19,
+        "expected": 75,
+        "fraction": 0.2533
+      },
+      {
+        "date": "2026-05-29",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-06-01",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-06-02",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-06-03",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-06-04",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-06-05",
+        "rows": 16,
+        "expected": 75,
+        "fraction": 0.2133
+      },
+      {
+        "date": "2026-06-08",
+        "rows": 17,
+        "expected": 75,
+        "fraction": 0.2267
+      },
+      {
+        "date": "2026-06-09",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-06-10",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-06-11",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-06-12",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-06-24",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-06",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-07",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-07-08",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-09",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-10",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-07-13",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-14",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-15",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-16",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-17",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-20",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-21",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-22",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-23",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-24",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-27",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-28",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-29",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-30",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-07-31",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-03",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-08-04",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-08-05",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-08-06",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-08-07",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-10",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-11",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-12",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-14",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-08-17",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-18",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-19",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-20",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-21",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-24",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-08-26",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-08-27",
+        "rows": 3,
+        "expected": 75,
+        "fraction": 0.04
+      },
+      {
+        "date": "2026-08-28",
+        "rows": 3,
+        "expected": 75,
+        "fraction": 0.04
+      },
+      {
+        "date": "2026-08-31",
+        "rows": 1,
+        "expected": 75,
+        "fraction": 0.0133
+      },
+      {
+        "date": "2026-09-01",
+        "rows": 68,
+        "expected": 75,
+        "fraction": 0.9067
+      },
+      {
+        "date": "2026-09-02",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-09-04",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-09-07",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-09-08",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-09-09",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-09-11",
+        "rows": 0,
+        "expected": 75,
+        "fraction": 0.0
+      },
+      {
+        "date": "2026-09-15",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-09-16",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-09-17",
+        "rows": 70,
+        "expected": 75,
+        "fraction": 0.9333
+      },
+      {
+        "date": "2026-09-18",
+        "rows": 74,
+        "expected": 75,
+        "fraction": 0.9867
+      },
+      {
+        "date": "2026-09-21",
+        "rows": 73,
+        "expected": 75,
+        "fraction": 0.9733
+      },
+      {
+        "date": "2026-09-23",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-09-24",
+        "rows": 70,
+        "expected": 75,
+        "fraction": 0.9333
+      },
+      {
+        "date": "2026-09-25",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-09-29",
+        "rows": 70,
+        "expected": 75,
+        "fraction": 0.9333
+      },
+      {
+        "date": "2026-10-01",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-10-02",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-10-06",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-10-07",
+        "rows": 73,
+        "expected": 75,
+        "fraction": 0.9733
+      },
+      {
+        "date": "2026-10-08",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-10-09",
+        "rows": 70,
+        "expected": 75,
+        "fraction": 0.9333
+      },
+      {
+        "date": "2026-10-12",
+        "rows": 73,
+        "expected": 75,
+        "fraction": 0.9733
+      },
+      {
+        "date": "2026-10-13",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-10-14",
+        "rows": 70,
+        "expected": 75,
+        "fraction": 0.9333
+      },
+      {
+        "date": "2026-10-16",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-10-19",
+        "rows": 69,
+        "expected": 75,
+        "fraction": 0.92
+      },
+      {
+        "date": "2026-10-21",
+        "rows": 73,
+        "expected": 75,
+        "fraction": 0.9733
+      },
+      {
+        "date": "2026-10-22",
+        "rows": 71,
+        "expected": 75,
+        "fraction": 0.9467
+      },
+      {
+        "date": "2026-10-23",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-10-26",
+        "rows": 72,
+        "expected": 75,
+        "fraction": 0.96
+      },
+      {
+        "date": "2026-10-27",
+        "rows": 70,
+        "expected": 75,
+        "fraction": 0.9333
+      }
+    ]
+  },
+  "unmatched_counts": {
+    "total_full_session_rows": 3969,
+    "by_date": {
+      "2026-04-15": 64,
+      "2026-04-23": 63,
+      "2026-04-27": 64,
+      "2026-04-28": 65,
+      "2026-04-29": 57,
+      "2026-04-30": 64,
+      "2026-05-04": 78,
+      "2026-05-05": 79,
+      "2026-05-07": 79,
+      "2026-05-08": 79,
+      "2026-05-11": 79,
+      "2026-05-12": 78,
+      "2026-05-13": 34,
+      "2026-05-14": 38,
+      "2026-05-15": 47,
+      "2026-05-19": 32,
+      "2026-05-20": 32,
+      "2026-05-21": 32,
+      "2026-05-25": 32,
+      "2026-05-26": 40,
+      "2026-05-29": 33,
+      "2026-06-01": 32,
+      "2026-06-02": 32,
+      "2026-06-03": 32,
+      "2026-06-04": 33,
+      "2026-06-05": 22,
+      "2026-06-08": 35,
+      "2026-06-09": 61,
+      "2026-06-10": 62,
+      "2026-06-11": 67,
+      "2026-06-12": 59,
+      "2026-06-24": 55,
+      "2026-07-06": 54,
+      "2026-07-07": 58,
+      "2026-07-08": 55,
+      "2026-07-09": 58,
+      "2026-07-10": 56,
+      "2026-07-13": 58,
+      "2026-07-14": 58,
+      "2026-07-15": 58,
+      "2026-07-16": 65,
+      "2026-07-17": 59,
+      "2026-07-20": 57,
+      "2026-07-21": 59,
+      "2026-07-22": 58,
+      "2026-07-23": 58,
+      "2026-07-24": 60,
+      "2026-07-27": 60,
+      "2026-07-28": 59,
+      "2026-07-29": 52,
+      "2026-07-30": 53,
+      "2026-07-31": 57,
+      "2026-08-03": 41,
+      "2026-08-04": 60,
+      "2026-08-05": 24,
+      "2026-08-06": 35,
+      "2026-08-07": 57,
+      "2026-08-10": 57,
+      "2026-08-11": 61,
+      "2026-08-12": 53,
+      "2026-08-14": 57,
+      "2026-08-17": 54,
+      "2026-08-18": 52,
+      "2026-08-19": 64,
+      "2026-08-20": 53,
+      "2026-08-21": 55,
+      "2026-08-24": 54,
+      "2026-08-26": 51,
+      "2026-08-27": 50,
+      "2026-08-28": 50,
+      "2026-08-31": 55,
+      "2026-09-01": 16,
+      "2026-09-02": 7,
+      "2026-09-04": 6,
+      "2026-09-07": 4,
+      "2026-09-08": 6,
+      "2026-09-09": 6,
+      "2026-09-15": 5,
+      "2026-09-16": 6,
+      "2026-09-17": 4,
+      "2026-09-18": 1,
+      "2026-09-21": 6,
+      "2026-09-23": 5,
+      "2026-09-24": 7,
+      "2026-09-25": 5,
+      "2026-09-29": 7,
+      "2026-10-01": 6,
+      "2026-10-02": 4,
+      "2026-10-06": 7,
+      "2026-10-07": 3,
+      "2026-10-08": 6,
+      "2026-10-09": 8,
+      "2026-10-12": 4,
+      "2026-10-13": 6,
+      "2026-10-14": 7,
+      "2026-10-16": 3,
+      "2026-10-19": 9,
+      "2026-10-21": 2,
+      "2026-10-22": 6,
+      "2026-10-23": 4,
+      "2026-10-26": 3,
+      "2026-10-27": 6
+    }
+  },
+  "panel_rows": 225,
+  "panel_gate_passing_dates": 3,
+  "panel_row_verified": 207
+}

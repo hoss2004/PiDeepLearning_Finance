@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09111f">
+  <title>BVMT Intelligence Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09111f;
+      --panel: rgba(17, 29, 49, .88);
+      --panel-2: #101c30;
+      --line: rgba(160, 185, 218, .12);
+      --text: #edf4ff;
+      --muted: #8da1bd;
+      --teal: #54e0c1;
+      --blue: #70a7ff;
+      --violet: #ad91ff;
+      --amber: #ffc96a;
+      --red: #ff8290;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 68% -12%, rgba(52, 112, 190, .19), transparent 42%),
+        radial-gradient(ellipse at 0% 50%, rgba(37, 144, 131, .09), transparent 36%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+    .rail {
+      position: sticky; top: 0; height: 100vh; padding: 26px 17px;
+      border-right: 1px solid var(--line); background: rgba(8, 15, 28, .76);
+      backdrop-filter: blur(18px); z-index: 4;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 10px 26px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+      color: #07151a; font-weight: 900; background: linear-gradient(145deg, #75f0d2, #65a7ff);
+      box-shadow: 0 8px 26px rgba(84, 224, 193, .18);
+    }
+    .brand-title { font-size: 13px; font-weight: 800; letter-spacing: .03em; }
+    .brand-sub { margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .nav-label { padding: 13px 11px 8px; color: #647a99; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav button {
+      display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 12px;
+      border: 1px solid transparent; border-radius: 11px; color: #9dafc8; background: transparent;
+      text-align: left; cursor: pointer; transition: .22s ease;
+    }
+    .nav button:hover, .nav button.active { color: var(--text); border-color: rgba(112, 167, 255, .16); background: rgba(112, 167, 255, .09); transform: translateX(2px); }
+    .nav-icon { display: inline-grid; place-items: center; width: 20px; color: var(--teal); font-size: 15px; }
+    .rail-bottom { position: absolute; right: 17px; bottom: 20px; left: 17px; }
+    .local-card { padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(18, 33, 54, .7); }
+    .local-indicator { display: flex; align-items: center; gap: 8px; color: #b7c8de; font-size: 11px; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(84, 224, 193, .55); animation: pulse 2s infinite; }
+    .local-caption { margin: 8px 0 0 16px; color: #7288a6; font-size: 10px; }
+    main { min-width: 0; padding: 25px clamp(18px, 3.2vw, 48px) 60px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 34px; }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; color: #b9c9de; background: rgba(17, 29, 49, .65); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+    .pill .pulse { width: 6px; height: 6px; }
+    .hero {
+      position: relative; overflow: hidden; padding: clamp(24px, 4vw, 48px); border: 1px solid rgba(112, 167, 255, .18);
+      border-radius: 25px; background: linear-gradient(118deg, rgba(20, 42, 69, .94), rgba(15, 29, 49, .82) 62%, rgba(24, 39, 67, .8));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .2); animation: rise .65s both;
+    }
+    .hero::after { content: ""; position: absolute; right: -80px; top: -160px; width: 390px; height: 390px; border: 1px solid rgba(84, 224, 193, .12); border-radius: 50%; box-shadow: 0 0 0 30px rgba(84, 224, 193, .025), 0 0 0 70px rgba(84, 224, 193, .02); pointer-events: none; }
+    .eyebrow { color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 15px 0 12px; font-size: clamp(30px, 4.3vw, 52px); line-height: 1.08; letter-spacing: -.045em; }
+    .hero p { max-width: 690px; margin: 0; color: #a7bad3; font-size: 14px; line-height: 1.75; }
+    .hero-bottom { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    .tag { padding: 7px 10px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: #bdcce1; background: rgba(255,255,255,.035); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+    .tag.teal { color: var(--teal); border-color: rgba(84,224,193,.2); background: rgba(84,224,193,.07); }
+    .section { scroll-margin-top: 24px; margin-top: 34px; animation: rise .55s both; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
+    .section-title { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .section-note { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .grid { display: grid; gap: 13px; }
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(18, 31, 51, .92), rgba(13, 24, 41, .85)); box-shadow: 0 12px 35px rgba(0,0,0,.1); }
+    .stat { min-height: 128px; padding: 17px; transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; animation: rise .5s both; }
+    .stat:hover, .card:hover { transform: translateY(-3px); border-color: rgba(84,224,193,.28); box-shadow: 0 18px 38px rgba(0,0,0,.2); }
+    .stat-label { display: flex; justify-content: space-between; align-items: center; color: #9cafc9; font-size: 11px; }
+    .stat-glyph { color: var(--teal); font-size: 16px; }
+    .stat-value { margin-top: 15px; font-size: 30px; font-weight: 750; letter-spacing: -.05em; }
+    .stat-foot { margin-top: 5px; color: #7288a6; font-size: 10px; }
+    .columns { grid-template-columns: minmax(0, 1.3fr) minmax(270px, .7fr); }
+    .panel { padding: 20px; }
+    .panel-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 17px; font-size: 13px; font-weight: 750; }
+    .tiny { color: var(--muted); font-size: 10px; font-weight: 500; }
+    .work-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+    .work-item { min-height: 88px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: rgba(5, 14, 26, .22); transition: .2s ease; }
+    .work-item:hover { transform: translateY(-2px); border-color: rgba(112,167,255,.27); }
+    .work-id { color: var(--blue); font-size: 10px; font-weight: 850; letter-spacing: .08em; }
+    .work-name { min-height: 28px; margin: 6px 0 8px; color: #c2d0e3; font-size: 10px; line-height: 1.35; }
+    .status { display: inline-flex; align-items: center; gap: 5px; color: var(--teal); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status.blocked, .status.limited { color: var(--amber); }
+    .status.not_started { color: #8190a6; }
+    .callout { padding: 15px; border: 1px solid rgba(255,201,106,.2); border-radius: 14px; color: #d7c6a5; background: rgba(255,201,106,.055); font-size: 11px; line-height: 1.65; }
+    .callout strong { color: var(--amber); }
+    .quality-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr); }
+    .meter-row { display: grid; grid-template-columns: 106px 1fr 54px; align-items: center; gap: 12px; margin: 13px 0; color: #a9bad0; font-size: 11px; }
+    .meter { height: 8px; overflow: hidden; border-radius: 9px; background: #1c2a40; }
+    .meter > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--teal), var(--blue)); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+    .meter > span.amber { background: linear-gradient(90deg, #edb554, #ff8190); }
+    .reason-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reason-chip { padding: 7px 9px; border: 1px solid rgba(255,130,144,.15); border-radius: 9px; color: #e4a6ad; background: rgba(255,130,144,.055); font-size: 10px; }
+    .table-tools { display: flex; gap: 9px; flex-wrap: wrap; }
+    .control { min-width: 170px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); outline: none; background: #0c1728; font-size: 11px; }
+    .control:focus { border-color: rgba(84,224,193,.55); box-shadow: 0 0 0 3px rgba(84,224,193,.08); }
+    .table-wrap { max-height: 410px; overflow: auto; border: 1px solid var(--line); border-radius: 13px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; color: #8da1bd; background: #111f34; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; z-index: 1; }
+    td, th { padding: 10px 12px; border-bottom: 1px solid rgba(160,185,218,.08); }
+    td { color: #c6d3e5; font-size: 11px; }
+    tbody tr { transition: background .16s ease; }
+    tbody tr:hover { background: rgba(112,167,255,.06); }
+    .mono { color: #82e8d0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 750; }
+    .eval-grid { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); }
+    .bar-row { display: grid; grid-template-columns: 125px minmax(90px, 1fr) 64px; align-items: center; gap: 12px; margin: 14px 0; color: #bac8db; font-size: 11px; }
+    .bar { height: 9px; overflow: hidden; border-radius: 10px; background: #1c2a40; }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6ea7ff, #a18bff); transition: width .8s ease; }
+    .bar-row.best .bar span { background: linear-gradient(90deg, var(--teal), #73b9ff); }
+    .metric { text-align: right; color: #d9e5f4; font-family: ui-monospace, monospace; font-size: 10px; }
+    .check-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .check-card { display: flex; flex-direction: column; min-height: 145px; padding: 16px; }
+    .check-card h3 { margin: 0; font-size: 12px; }
+    .check-card p { flex: 1; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(84,224,193,.25); border-radius: 10px; color: #c6fff0; background: rgba(84,224,193,.09); cursor: pointer; transition: .2s ease; font-size: 10px; font-weight: 750; }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(84,224,193,.55); background: rgba(84,224,193,.15); }
+    .btn:disabled { opacity: .5; cursor: wait; transform: none; }
+    .test-output { display: none; max-height: 240px; overflow: auto; margin-top: 13px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; color: #a8c8bc; background: #07101d; font: 10px/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+    .feature-list { display: grid; gap: 10px; }
+    .feature-line { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 9px; border-bottom: 1px solid var(--line); color: #b6c4d7; font-size: 10px; }
+    .feature-line span:last-child { color: var(--teal); text-align: right; }
+    .footer { margin-top: 34px; padding: 15px 0; border-top: 1px solid var(--line); color: #6e829d; font-size: 10px; }
+    .loading { color: var(--muted); font-size: 12px; }
+    .error { color: var(--red); }
+    .portfolio-grid { grid-template-columns: minmax(0, 1fr) minmax(270px, .82fr); }
+    .portfolio-input { width: 100%; min-height: 100px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); outline: none; background: #0a1627; font: 12px/1.7 ui-monospace, Consolas, monospace; }
+    .portfolio-input:focus { border-color: rgba(84,224,193,.5); box-shadow: 0 0 0 3px rgba(84,224,193,.08); }
+    .form-label { display: block; margin: 0 0 8px; color: #a9bad0; font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .input-row { display: grid; grid-template-columns: 1fr 150px; gap: 12px; align-items: end; margin-top: 14px; }
+    .primary-btn { min-height: 42px; padding: 11px 16px; border: 0; border-radius: 11px; color: #061714; background: linear-gradient(110deg, #70efd0, #8cb6ff); box-shadow: 0 8px 24px rgba(84,224,193,.16); cursor: pointer; font-size: 11px; font-weight: 850; transition: transform .2s ease, box-shadow .2s ease; }
+    .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(84,224,193,.24); }
+    .primary-btn:disabled { opacity: .58; cursor: wait; transform: none; }
+    .secondary-btn { min-height: 40px; padding: 10px 14px; border: 1px solid rgba(173,145,255,.28); border-radius: 10px; color: #d3c5ff; background: rgba(173,145,255,.08); cursor: pointer; font-size: 10px; font-weight: 750; transition: .2s ease; }
+    .secondary-btn:hover { border-color: rgba(173,145,255,.65); background: rgba(173,145,255,.14); transform: translateY(-1px); }
+    .secondary-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .form-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 13px; color: #7186a1; font-size: 10px; }
+    .analysis-status { min-height: 16px; margin-top: 10px; color: var(--muted); font-size: 10px; }
+    .score-panel { display: flex; align-items: center; gap: 21px; min-height: 234px; }
+    .score-ring { display: grid; place-items: center; flex: 0 0 144px; width: 144px; height: 144px; border-radius: 50%; background: conic-gradient(var(--teal) 0%, #24344a 0); transition: background 1s ease; }
+    .score-ring-inner { display: grid; align-content: center; justify-items: center; width: 118px; height: 118px; border-radius: 50%; background: #101c30; }
+    .score-value { font-size: 31px; font-weight: 850; letter-spacing: -.06em; }
+    .score-unit { color: var(--muted); font-size: 9px; }
+    .score-copy h3 { margin: 0 0 8px; font-size: 14px; }
+    .score-copy p { margin: 0; color: #9dafc8; font-size: 11px; line-height: 1.65; }
+    .result-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .ladder-card { padding: 15px; }
+    .ladder-head { display: flex; justify-content: space-between; color: #9dafc8; font-size: 10px; }
+    .ladder-value { margin: 9px 0; font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
+    .ladder-track { height: 6px; overflow: hidden; border-radius: 8px; background: #1c2a40; }
+    .ladder-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--teal),var(--blue)); transition: width .9s ease; }
+    .bottleneck { margin-top: 14px; padding: 12px 14px; border: 1px solid rgba(112,167,255,.17); border-radius: 12px; color: #c4d5ec; background: rgba(112,167,255,.05); font-size: 11px; line-height: 1.6; }
+    .position-wrap { max-height: 390px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .position-wrap td, .position-wrap th { padding: 9px 10px; }
+    .llm-card { border-color: rgba(173,145,255,.2); background: linear-gradient(140deg,rgba(29,30,58,.68),rgba(14,25,43,.9)); }
+    .llm-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .llm-badge { color: #c6b5ff; border-color: rgba(173,145,255,.25); background: rgba(173,145,255,.07); }
+    .verdict-text { margin: 16px 0 0; color: #d4dfef; font-size: 13px; line-height: 1.75; white-space: pre-wrap; }
+    .verdict-meta { margin-top: 10px; color: #8d9fba; font-size: 10px; }
+    .secondary-details { margin-top: 34px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(11,20,34,.5); }
+    .secondary-details > summary { padding: 16px 19px; color: #a9bad0; cursor: pointer; font-size: 11px; font-weight: 750; list-style-position: inside; }
+    .secondary-details[open] > summary { border-bottom: 1px solid var(--line); color: var(--text); }
+    .secondary-details .section { margin: 20px; }
+    .secondary-details .section:first-of-type { margin-top: 8px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(84,224,193,.45); } 70% { box-shadow: 0 0 0 8px rgba(84,224,193,0); } 100% { box-shadow: 0 0 0 0 rgba(84,224,193,0); } }
+    @media (max-width: 1100px) {
+      .shell { grid-template-columns: 205px minmax(0,1fr); }
+      .work-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+      .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      .shell { display: block; }
+      .rail { position: sticky; display: flex; align-items: center; width: 100%; height: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { padding: 0 8px 0 0; }
+      .brand-mark { width: 34px; height: 34px; }
+      .nav-label, .rail-bottom { display: none; }
+      .nav { display: flex; flex: 1; justify-content: flex-end; gap: 3px; overflow-x: auto; }
+      .nav button { width: auto; padding: 8px; font-size: 0; }
+      .nav-icon { font-size: 14px; }
+      main { padding: 17px 14px 40px; }
+      .topbar { margin-bottom: 20px; }
+      .columns, .quality-grid, .eval-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .score-panel { justify-content: center; }
+      .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .check-grid { grid-template-columns: 1fr; }
+      .hero::after { opacity: .4; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div><div class="brand-title">BVMT STUDIO</div><div class="brand-sub">research console</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Dashboard sections">
+        <button class="active" data-target="portfolio"><span class="nav-icon">◉</span>Exit planner</button>
+        <button data-target="overview"><span class="nav-icon">◈</span>Project work</button>
+        <button data-target="quality"><span class="nav-icon">⌁</span>Quality gates</button>
+        <button data-target="universe"><span class="nav-icon">▦</span>Equity universe</button>
+        <button data-target="evaluation"><span class="nav-icon">⌗</span>Evaluation</button>
+        <button data-target="checks"><span class="nav-icon">✓</span>Test bench</button>
+      </nav>
+      <div class="rail-bottom">
+        <div class="local-card">
+          <div class="local-indicator"><span class="pulse"></span> Local workspace</div>
+          <div class="local-caption">Local analysis · optional Ollama verdict</div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="crumb">BVMT portfolio studio <span style="color:#536a88">/</span> Exit planning</div>
+        <div class="top-actions"><span class="pill"><span class="pulse"></span>local data</span><span class="pill" id="asof">loading data…</span></div>
+      </div>
+
+      <section id="overview" class="hero">
+        <div class="eyebrow">A clear view of your exit plan</div>
+        <h1>Know your route out.<br><span style="color:var(--teal)">Move with confidence.</span></h1>
+        <p>Explore modeled exit horizons for a BVMT portfolio, identify the positions that may take longest, and request a fact-grounded local analyst verdict when you are ready.</p>
+        <div class="hero-bottom">
+          <span class="tag teal">BVMT · LOCAL MODELS</span><span class="tag">1 / 5 / 10 SESSION LADDER</span><span class="tag">75 LISTED EQUITIES</span><span class="tag">OPTIONAL LOCAL VERDICT</span>
+        </div>
+      </section>
+
+      <section class="section" id="portfolio">
+        <div class="section-head"><div><h2 class="section-title">Portfolio exit planner</h2><p class="section-note">Enter order values in TND. Estimates use the local exit-risk model and your selected participation cap.</p></div><span class="pill">Deterministic analysis · no model call</span></div>
+        <div class="grid portfolio-grid">
+          <article class="card panel">
+            <label class="form-label" for="holdings-input">Your positions · one TICKER: amount per line</label>
+            <textarea id="holdings-input" class="portfolio-input" spellcheck="false" aria-label="Portfolio holdings">SFBT:10000
+BNA:5000
+BIAT:5000
+ATB:3000</textarea>
+            <div class="input-row">
+              <div><label class="form-label" for="cap-select">Daily participation cap</label><select class="control" id="cap-select"><option value="0.05">5% · cautious</option><option value="0.10">10% · balanced</option><option value="0.15" selected>15% · standard</option></select></div>
+              <button class="primary-btn" id="analyze-portfolio">Analyze portfolio</button>
+            </div>
+            <div class="form-foot"><span>Up to 15 positions · listed equities only</span><span>Amounts: TND</span></div>
+            <div class="analysis-status" id="analysis-status" aria-live="polite">Preparing your local portfolio analysis…</div>
+          </article>
+          <article class="card panel score-panel">
+            <div class="score-ring" id="score-ring"><div class="score-ring-inner"><span class="score-value" id="score-value">—</span><span class="score-unit">exitable in 10 sessions</span></div></div>
+            <div class="score-copy"><h3 id="score-title">Your 10-session exitability</h3><p id="verdict-preview">Add positions to see the modeled share of your portfolio exitable within 10 sessions.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="portfolio-results" hidden>
+        <div class="section-head"><div><h2 class="section-title">Your modeled exit route</h2><p class="section-note" id="portfolio-summary">Loading portfolio results…</p></div><span class="pill" id="horizon-pill">90% horizon · —</span></div>
+        <div class="grid result-grid" id="ladder-cards"></div>
+        <div class="bottleneck" id="bottleneck-note"></div>
+        <article class="card panel" style="margin-top:16px">
+          <div class="panel-title">Position-by-position outlook <span class="tiny">slowest modeled exits shown first</span></div>
+          <div class="position-wrap"><table><thead><tr><th>Ticker</th><th>Order · TND</th><th>p50 sessions</th><th>p90 sessions</th><th>Exit ≤10 sessions</th><th>Trapped</th></tr></thead><tbody id="position-rows"></tbody></table></div>
+        </article>
+        <article class="card panel llm-card" style="margin-top:16px">
+          <div class="llm-header"><div><div class="panel-title" style="margin:0">Local analyst verdict <span class="tiny">generated only when you click</span></div><div class="verdict-meta">One Ollama text call, with at most one fact-check repair. No tool selection or external provider.</div></div><button class="secondary-btn" id="generate-verdict" disabled>Generate final verdict ↗</button></div>
+          <div class="verdict-text" id="verdict-text">Your deterministic portfolio analysis is ready. Generate a local analyst memo when you want a written interpretation.</div>
+          <div class="verdict-meta" id="verdict-meta" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <details class="secondary-details">
+        <summary>Project work, evaluation &amp; data-quality details</summary>
+      <section class="grid stats" id="stats">
+        <article class="card stat"><div class="stat-label">Canonical equities <span class="stat-glyph">◉</span></div><div class="stat-value" id="stat-stocks">—</div><div class="stat-foot">closed-set master · groups 11 / 12 / 99</div></article>
+        <article class="card stat"><div class="stat-label">Full-session dates <span class="stat-glyph">◷</span></div><div class="stat-value" id="stat-sessions">—</div><div class="stat-foot">pass-rate denominator excludes non-sessions</div></article>
+        <article class="card stat"><div class="stat-label">Gate-passing dates <span class="stat-glyph">⌁</span></div><div class="stat-value" id="stat-gates">—</div><div class="stat-foot" id="stat-gate-rate">after deterministic repair</div></article>
+        <article class="card stat"><div class="stat-label">Verified panel rows <span class="stat-glyph">▤</span></div><div class="stat-value" id="stat-rows">—</div><div class="stat-foot">no imputation · row-level verification flag</div></article>
+      </section>
+
+      <section class="section grid columns">
+        <article class="card panel">
+          <div class="panel-title">Work that shipped <span class="tiny">T0—T9 · current workspace state</span></div>
+          <div class="work-grid" id="work-grid"><div class="loading">Loading work map…</div></div>
+        </article>
+        <article class="card panel">
+          <div class="panel-title">Research integrity <span class="tiny">what the numbers say</span></div>
+          <div class="callout" id="integrity-note">Loading gate and evaluation notes…</div>
+          <div class="feature-list" style="margin-top:15px" id="feature-list"></div>
+        </article>
+      </section>
+
+      <section class="section" id="quality">
+        <div class="section-head"><div><h2 class="section-title">Quality gates</h2><p class="section-note">The denominator is full-session dates only; failed dates stay visible with reason codes.</p></div><span class="pill">No tolerance changes</span></div>
+        <div class="grid quality-grid">
+          <article class="card panel">
+            <div class="panel-title">Session classification <span class="tiny" id="status-total">— PDFs</span></div>
+            <div id="status-bars"></div>
+            <div class="panel-title" style="margin-top:22px">Reconciliation failures <span class="tiny">reason-code count</span></div>
+            <div class="reason-list" id="gate-reasons"></div>
+          </article>
+          <article class="card panel">
+            <div class="panel-title">Identity matching <span class="tiny">canonicalization audit</span></div>
+            <div id="identity-note" class="callout" style="border-color:rgba(112,167,255,.2);background:rgba(112,167,255,.05);color:#bacce5">Loading unmatched-row summary…</div>
+            <div class="panel-title" style="margin-top:20px">Blockers &amp; limits <span class="tiny">honest by design</span></div>
+            <div class="feature-list" id="blocker-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="universe">
+        <div class="section-head"><div><h2 class="section-title">Canonical equity universe</h2><p class="section-note">Search and filter the 75-name master. Secondary lines are not promoted into the universe.</p></div><span class="pill" id="universe-count">— equities</span></div>
+        <article class="card panel">
+          <div class="table-tools" style="margin-bottom:13px">
+            <input id="stock-search" class="control" type="search" placeholder="Search ticker, name, ISIN…" aria-label="Search equities">
+            <select id="group-filter" class="control" aria-label="Filter by group"><option value="">All equity groups</option><option value="11">Group 11 · continuous</option><option value="12">Group 12 · fixing</option><option value="99">Group 99</option></select>
+            <select id="sector-filter" class="control" aria-label="Filter by sector"><option value="">All sectors</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Order</th><th>Ticker</th><th>Company</th><th>ISIN</th><th>Group</th><th>Mode</th><th>ISO 6166</th></tr></thead><tbody id="stock-rows"><tr><td colspan="7" class="loading">Loading master list…</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="section" id="evaluation">
+        <div class="section-head"><div><h2 class="section-title">Evaluation, without the hype</h2><p class="section-note">H=5 natural-log turnover target · strict temporal order · five-session embargo.</p></div><span class="pill">test not tuned</span></div>
+        <div class="grid eval-grid">
+          <article class="card panel">
+            <div class="panel-title">Historical Kaggle reference · MAE log <span class="tiny">lower is better</span></div>
+            <div id="mae-bars"></div>
+            <div class="tiny" style="margin-top:15px">T6’s 2026 fused model is not evaluated: only three gate-passing dates remain.</div>
+          </article>
+          <article class="card panel">
+            <div class="panel-title">Hurdle &amp; uncertainty <span class="tiny">test protocol</span></div>
+            <div class="feature-list" id="eval-facts"></div>
+            <div class="callout" style="margin-top:15px" id="fusion-note">Loading model comparison…</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="checks">
+        <div class="section-head"><div><h2 class="section-title">Offline test bench</h2><p class="section-note">Buttons run allowlisted local checks only; no install, OCR rerun, or model/API call.</p></div><span class="pill">Python stdlib server</span></div>
+        <div class="grid check-grid">
+          <article class="card check-card"><h3>Artifact integrity</h3><p>Master cardinality, closed-set panel, gate dates and embargo metadata.</p><button class="btn" data-check="artifacts">Run integrity check ↗</button></article>
+          <article class="card check-card"><h3>Panel behavior</h3><p>Gate-date selection, row verification flag and no-imputation behavior.</p><button class="btn" data-check="panel">Run panel tests ↗</button></article>
+          <article class="card check-card"><h3>Evaluation helpers</h3><p>Hurdle labels and reproducible block-bootstrap checks.</p><button class="btn" data-check="evaluation">Run evaluation tests ↗</button></article>
+          <article class="card check-card"><h3>Fact-grounded analyst</h3><p>Direct Python facts, no reachable tool loop, one text call plus at most one repair.</p><button class="btn" data-check="analyst">Run analyst tests ↗</button></article>
+          <article class="card check-card"><h3>Golden OCR rows</h3><p>Previously failed twice on dense 2026-10-27 OCR. Kept out of the runnable checks.</p><button class="btn" disabled>Blocked · see BLOCKERS.md</button></article>
+          <article class="card check-card"><h3>Scope honesty</h3><p>T7 deterministic investor-flow extraction and T9 generated report are not implemented.</p><button class="btn" disabled>Not implemented</button></article>
+        </div>
+        <pre class="test-output" id="test-output" aria-live="polite"></pre>
+      </section>
+      </details>
+      <div class="footer">BVMT Intelligence Studio · local-only research interface · data and metrics are read from this workspace.</div>
+    </main>
+  </div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+    let dashboard = null;
+    let stocks = [];
+    let activePortfolio = null;
+
+    document.querySelectorAll(".nav button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".nav button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        const target = document.getElementById(button.dataset.target);
+        const details = target.closest("details");
+        if (details) details.open = true;
+        target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    function parsePortfolioInput() {
+      const holdings = {};
+      const lines = $("#holdings-input").value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      if (!lines.length) throw new Error("Enter at least one position as TICKER: amount.");
+      for (const line of lines) {
+        const match = line.match(/^([A-Za-z0-9]{2,10})\s*:\s*([\d, ]+(?:\.\d+)?)$/);
+        if (!match) throw new Error(`Use TICKER: amount format. Could not read “${line}”.`);
+        const ticker = match[1].toUpperCase();
+        const amountText = match[2].trim();
+        if (amountText.includes(",") && !/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(amountText.replace(/ /g, ""))) {
+          throw new Error(`${ticker} amount uses invalid thousands separators.`);
+        }
+        if (amountText.includes(" ") && !/^\d{1,3}(?: \d{3})+(?:\.\d+)?$/.test(amountText)) {
+          throw new Error(`${ticker} amount uses invalid thousands separators.`);
+        }
+        const amount = Number(amountText.replace(/[ ,]/g, ""));
+        if (!Number.isFinite(amount) || amount <= 0) throw new Error(`${ticker} needs a positive TND amount.`);
+        if (Object.hasOwn(holdings, ticker)) throw new Error(`${ticker} appears more than once.`);
+        holdings[ticker] = amount;
+      }
+      return { holdings, participation_cap: Number($("#cap-select").value) };
+    }
+
+    async function postJson(url, body) {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || `Local service returned ${response.status}`);
+      return result;
+    }
+
+    function formatTnd(value) {
+      return value == null ? "—" : `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value)} TND`;
+    }
+
+    function formatSessions(value) {
+      return value == null ? "Beyond 10 sessions" : `${value} session${value === 1 ? "" : "s"}`;
+    }
+
+    function renderPortfolio(result) {
+      activePortfolio = result.portfolio;
+      $("#portfolio-results").hidden = false;
+      $("#score-value").textContent = `${result.score.toFixed(1)}%`;
+      $("#score-ring").style.background = `conic-gradient(var(--teal) 0% ${result.score}%, #24344a ${result.score}% 100%)`;
+      $("#verdict-preview").textContent = result.verdict_preview;
+      $("#portfolio-summary").textContent = `${result.portfolio.holdings ? Object.keys(result.portfolio.holdings).length : 0} positions · ${formatTnd(result.total_tnd)} total order value · ${result.as_of_date}`;
+      $("#horizon-pill").textContent = `90% exit horizon · ${result.ninety_percent_horizon}`;
+      $("#ladder-cards").innerHTML = ["1", "5", "10"].map((sessions) => {
+        const value = Number(result.ladder_pct[sessions]);
+        return `<article class="card ladder-card"><div class="ladder-head"><span>Within ${sessions} session${sessions === "1" ? "" : "s"}</span><span>Exit ladder</span></div><div class="ladder-value">${value.toFixed(1)}%</div><div class="ladder-track"><span style="width:${Math.max(0, Math.min(100, value))}%"></span></div></article>`;
+      }).join("");
+      const bottleneck = result.bottleneck;
+      $("#bottleneck-note").innerHTML = bottleneck
+        ? `<strong>Slowest modeled exit · ${esc(bottleneck.ticker)}</strong> — p90 ${esc(formatSessions(bottleneck.sessions_p90))}. Use this as a planning signal, not a guaranteed fill time.`
+        : "No position-level exit horizons were returned.";
+      $("#position-rows").innerHTML = result.positions.map((position) => `
+        <tr><td class="mono">${esc(position.ticker)}</td><td>${esc(formatTnd(position.order_tnd))}</td>
+        <td>${esc(formatSessions(position.sessions_p50))}</td><td>${esc(formatSessions(position.sessions_p90))}</td>
+        <td>${Number(position.p_exit_10_pct).toFixed(1)}%</td><td>${Number(position.p_trapped_pct).toFixed(1)}%</td></tr>
+      `).join("");
+      $("#verdict-text").textContent = "Your deterministic portfolio analysis is ready. Generate a local analyst memo when you want a written interpretation.";
+      $("#verdict-meta").textContent = "";
+      $("#generate-verdict").disabled = false;
+    }
+
+    async function runPortfolioAnalysis() {
+      const button = $("#analyze-portfolio");
+      const status = $("#analysis-status");
+      button.disabled = true;
+      $("#generate-verdict").disabled = true;
+      status.textContent = "Calculating position horizons and portfolio ladder locally…";
+      try {
+        const portfolio = parsePortfolioInput();
+        const result = await postJson("/api/portfolio", portfolio);
+        renderPortfolio(result);
+        status.textContent = `Analysis ready · ${result.as_of_date} · local exit-risk model`;
+      } catch (error) {
+        activePortfolio = null;
+        status.textContent = error.message;
+        $("#generate-verdict").disabled = true;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function runLocalVerdict() {
+      if (!activePortfolio) return;
+      const button = $("#generate-verdict");
+      button.disabled = true;
+      $("#verdict-text").textContent = "Requesting a fact-grounded memo from local Ollama…";
+      $("#verdict-meta").textContent = "No external provider is used. This may take a little while.";
+      try {
+        const result = await postJson("/api/verdict", activePortfolio);
+        $("#verdict-text").textContent = result.memo || "The local analyst returned no memo.";
+        const grounding = result.numeric_ok
+          ? "Grounding check passed."
+          : `Grounding needs review: ${result.ungrounded_numbers.join(", ") || "unverified figures"}.`;
+        $("#verdict-meta").textContent = `${result.model || "Local model"} · ${grounding}`;
+      } catch (error) {
+        $("#verdict-text").textContent = "The deterministic exit plan remains available; the local verdict could not be generated.";
+        $("#verdict-meta").textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function renderWork(items) {
+      $("#work-grid").innerHTML = items.map((item, index) => `
+        <div class="work-item" style="animation:rise .45s ${index * 35}ms both">
+          <div class="work-id">${esc(item.id)}</div><div class="work-name">${esc(item.name)}</div>
+          <span class="status ${esc(item.status)}">${esc(item.status.replaceAll("_", " "))}</span>
+        </div>`).join("");
+    }
+
+    function renderStocks() {
+      const query = $("#stock-search").value.trim().toLowerCase();
+      const group = $("#group-filter").value;
+      const sector = $("#sector-filter").value;
+      const filtered = stocks.filter((row) =>
+        (!group || row.group === group) &&
+        (!sector || row.sector === sector) &&
+        (!query || [row.mnemo, row.name, row.isin, row.sector].join(" ").toLowerCase().includes(query))
+      );
+      $("#universe-count").textContent = `${filtered.length} / ${stocks.length} equities`;
+      $("#stock-rows").innerHTML = filtered.length ? filtered.map((row) => `
+        <tr><td>${esc(row.row_order)}</td><td class="mono">${esc(row.mnemo)}</td><td>${esc(row.name)}</td>
+        <td class="mono">${esc(row.isin)}</td><td>${esc(row.group)}</td><td>${esc(row.mode)}</td>
+        <td>${row.iso6166_ok === "True" ? '<span style="color:var(--teal)">valid</span>' : '<span style="color:var(--amber)">soft exception</span>'}</td></tr>`).join("") :
+        '<tr><td colspan="7" class="tiny">No master rows match the filters.</td></tr>';
+    }
+
+    function renderBars(data) {
+      const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
+      const max = Math.max(1, ...entries.map((entry) => entry[1]));
+      return entries.map(([name, value]) => `
+        <div class="meter-row"><span>${esc(name.replaceAll("_", " "))}</span>
+        <div class="meter"><span style="width:${Math.max(3, 100 * value / max)}%"></span></div>
+        <strong class="metric">${esc(value)}</strong></div>`).join("");
+    }
+
+    function renderEvaluation(evaluation) {
+      const validModels = evaluation.models.filter((model) => Number.isFinite(model.mae_log));
+      const max = Math.max(1, ...validModels.map((model) => model.mae_log));
+      const min = Math.min(...validModels.map((model) => model.mae_log));
+      $("#mae-bars").innerHTML = validModels.map((model) => `
+        <div class="bar-row ${model.mae_log === min ? "best" : ""}">
+          <span>${esc(model.model.replaceAll("_", " "))}</span>
+          <div class="bar"><span style="width:${100 * model.mae_log / max}%"></span></div>
+          <strong class="metric">${model.mae_log.toFixed(3)}</strong>
+        </div>`).join("");
+      const p = evaluation.protocol;
+      const conformal = evaluation.conformal;
+      const lines = [
+        ["Train → calib embargo", `${p.train_to_calib_embargo_sessions} sessions`],
+        ["Calib → test embargo", `${p.calib_to_test_embargo_sessions} sessions`],
+        ["Brier · EWMA", evaluation.models.find((m) => m.model === "EWMA")?.hurdle?.brier?.toFixed(3) ?? "n/a"],
+        ["Log loss · EWMA", evaluation.models.find((m) => m.model === "EWMA")?.hurdle?.log_loss?.toFixed(3) ?? "n/a"],
+        ["80% coverage", `${(100 * conformal.coverage).toFixed(1)}%`],
+        ["5-day block CI", conformal.date_block_bootstrap_95ci.map((n) => `${(100 * n).toFixed(1)}%`).join("–")]
+      ];
+      $("#eval-facts").innerHTML = lines.map(([label, value]) =>
+        `<div class="feature-line"><span>${esc(label)}</span><span>${esc(value)}</span></div>`
+      ).join("");
+      $("#fusion-note").innerHTML = `<strong>Negative result:</strong> ${esc(evaluation.legacy_multimodal_snapshot.fusion_conclusion)} The archived comparison is explicitly non-comparable; the strict 2026 fusion run is blocked by the three-date sample.`;
+    }
+
+    function render(data) {
+      dashboard = data;
+      stocks = data.master;
+      const quality = data.quality;
+      const evaluation = data.evaluation;
+      const full = quality.n_full_sessions;
+      const passed = quality.gate_pass_after_repair.dates;
+      $("#asof").textContent = `data through ${esc(data.dates[data.dates.length - 1]?.date ?? "unknown")}`;
+      $("#stat-stocks").textContent = data.master.length;
+      $("#stat-sessions").textContent = full;
+      $("#stat-gates").textContent = `${passed} / ${full}`;
+      $("#stat-gate-rate").textContent = `${(100 * quality.gate_pass_after_repair.rate).toFixed(1)}% after repair · unchanged`;
+      $("#stat-rows").textContent = quality.panel_rows;
+      renderWork(data.work);
+      $("#status-total").textContent = `${data.dates.length} PDFs`;
+      $("#status-bars").innerHTML = renderBars(data.statuses);
+      $("#gate-reasons").innerHTML = Object.entries(data.gate_reason_counts).map(([code, count]) =>
+        `<span class="reason-chip">Gate ${esc(code)} · ${esc(count)} dates</span>`
+      ).join("") || '<span class="tiny">No remaining gate failures.</span>';
+      $("#identity-note").innerHTML = `<strong>${esc(Object.values(data.unmatched_reason_counts).reduce((a, b) => a + b, 0))}</strong> dropped rows logged with reasons. Canonical tickers remain inside the <strong>${stocks.length}</strong>-equity master.`;
+      $("#blocker-list").innerHTML = data.blockers.map((text) =>
+        `<div class="feature-line"><span>${esc(text)}</span></div>`
+      ).join("");
+      $("#feature-list").innerHTML = [
+        ["Secret scan", data.security.working_tree_scan],
+        ["Historical secret", data.security.historical_match_documented ? "documented · rotate externally" : "none recorded"],
+        ["Repair tolerances", "centralized · unchanged"],
+        ["Unmatched rows", Object.values(data.unmatched_reason_counts).reduce((a, b) => a + b, 0)],
+        ["R4 YTD identity", "soft unless empirically confirmed"]
+      ].map(([label, value]) => `<div class="feature-line"><span>${esc(label)}</span><span>${esc(value)}</span></div>`).join("");
+      renderEvaluation(evaluation);
+      const sectors = [...new Set(stocks.map((row) => row.sector))].sort();
+      $("#sector-filter").innerHTML = '<option value="">All sectors</option>' + sectors.map((value) =>
+        `<option value="${esc(value)}">${esc(value)}</option>`
+      ).join("");
+      renderStocks();
+      runPortfolioAnalysis();
+    }
+
+    async function loadDashboard() {
+      try {
+        const response = await fetch("/api/dashboard", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Local dashboard API returned ${response.status}`);
+        render(await response.json());
+      } catch (error) {
+        $("#integrity-note").innerHTML = `<span class="error">${esc(error.message)}</span>`;
+        $("#status-bars").innerHTML = `<span class="error">Could not load local artifacts.</span>`;
+      }
+    }
+
+    document.querySelectorAll("[data-check]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const output = $("#test-output");
+        button.disabled = true;
+        output.style.display = "block";
+        output.textContent = `Running ${button.textContent.trim()} locally…`;
+        try {
+          const response = await fetch("/api/run-check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ check: button.dataset.check })
+          });
+          const result = await response.json();
+          output.textContent = `${result.ok ? "PASS" : "FAIL"} · ${result.name ?? "Artifact integrity"}\n\n${result.output ?? JSON.stringify(result, null, 2)}`;
+          output.style.color = result.ok ? "#a8c8bc" : "#ff9ba5";
+        } catch (error) {
+          output.textContent = `Check could not run: ${error.message}`;
+          output.style.color = "#ff9ba5";
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+
+    $("#stock-search").addEventListener("input", renderStocks);
+    $("#group-filter").addEventListener("change", renderStocks);
+    $("#sector-filter").addEventListener("change", renderStocks);
+    $("#analyze-portfolio").addEventListener("click", runPortfolioAnalysis);
+    $("#generate-verdict").addEventListener("click", runLocalVerdict);
+    loadDashboard();
+  </script>
+</body>
+</html>
