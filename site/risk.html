@@ -56,11 +56,21 @@
 
       <div id="riskResults" style="display:none;">
         <div class="risk-kpis">
-          <div class="risk-kpi"><small>20-Day Volatility (Annualized)</small><strong id="kpiVol">—</strong><small id="kpiVolSub" style="margin-top:4px;margin-bottom:0;"></small></div>
+          <div class="risk-kpi">
+            <small>20-Day Volatility (Annualized)</small>
+            <strong id="kpiVol">—</strong>
+            <small id="kpiVolSub" style="margin-top:4px;margin-bottom:6px;"></small>
+            <div style="position:relative;height:6px;border-radius:999px;background:linear-gradient(90deg,#10b981 0%,#f59e0b 55%,#ef4444 100%);margin-bottom:4px;">
+              <div id="kpiVolMarker" style="position:absolute;top:-3px;width:4px;height:12px;border-radius:2px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,0.8);left:50%;transform:translateX(-50%);"></div>
+            </div>
+            <small id="kpiVolPct" style="margin:0;font-size:11px;color:#b9a6ff;"></small>
+          </div>
           <div class="risk-kpi"><small>Drop Risk (&gt;5% in 20d)</small><strong id="kpiDd">—</strong><small style="margin-top:4px;margin-bottom:0;">Calibrated probability of a &gt;5% fall</small></div>
           <div class="risk-kpi"><small>Risk Level &amp; Market State</small><strong id="kpiTier">—</strong><small style="margin-top:4px;margin-bottom:0;">Stock risk tier · broader BVMT regime</small></div>
           <div class="risk-kpi"><small>Chart vs. Stats Adjustment</small><strong id="kpiDelta">—</strong><small id="kpiDeltaSub" style="margin-top:4px;margin-bottom:0;"></small></div>
         </div>
+
+        <div id="outcomeStrip" class="panel" style="padding:12px 16px;margin-bottom:18px;font-size:13.5px;color:#f4f2fa;background:rgba(139,108,255,0.09);border-left:3px solid #8b6cff;display:none;"></div>
 
         <div class="risk-grid">
           <div class="panel" style="padding:16px;">
@@ -75,7 +85,8 @@
 
         <div class="risk-grid">
           <div class="panel" style="padding:16px;">
-            <h3 style="margin-top:0;">Causal Historical Analogs (t &minus; 20d)</h3>
+            <h3 style="margin-top:0;margin-bottom:4px;">Causal Historical Analogs (t &minus; 20d)</h3>
+            <p class="note" style="margin:0 0 6px 0;font-size:12px;">Contextual similarity for visual explainability only — historical analogs are not standalone risk forecasts.</p>
             <p id="analogPoolSummary" class="note" style="margin:0 0 10px 0;"></p>
             <table class="risk-table">
               <thead><tr><th>Ticker</th><th>Date</th><th>Similarity</th><th>Log-Vol</th><th>DD &gt;5%</th></tr></thead>

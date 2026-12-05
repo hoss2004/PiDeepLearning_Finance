@@ -58,13 +58,33 @@
       document.getElementById('kpiVol').textContent = `${annVol.toFixed(2)}%`;
       document.getElementById('kpiVolSub').textContent = `Est. 20d swing: ±${swing20d.toFixed(1)}%`;
 
-      document.getElementById('kpiDd').textContent = `${(Number(r.calibrated_drawdown_prob || 0) * 100).toFixed(1)}%`;
+      const vp = data.vol_percentile_data || {};
+      const pctVal = Number(vp.percentile ?? 50);
+      document.getElementById('kpiVolMarker').style.left = `${Math.max(0, Math.min(100, pctVal))}%`;
+      document.getElementById('kpiVolPct').textContent =
+        `${pctVal}th pct of history up to ${vp.as_of_date || data.as_of_date} (${vp.label || 'Normal'})`;
+
+      const ddPct = (Number(r.calibrated_drawdown_prob || 0) * 100).toFixed(1);
+      document.getElementById('kpiDd').textContent = `${ddPct}%`;
       document.getElementById('kpiTier').textContent = `${r.risk_tier || '—'} · ${r.market_regime || '—'}`;
 
       const deltaVal = Number(r.anchor_vs_residual_delta || 0);
       document.getElementById('kpiDelta').textContent = deltaVal.toFixed(2);
       document.getElementById('kpiDeltaSub').textContent =
         deltaVal < -0.01 ? 'Chart lowered risk vs. stats' : (deltaVal > 0.01 ? 'Chart raised risk vs. stats' : 'Neutral');
+
+      const ro = data.realized_outcome || {};
+      const strip = document.getElementById('outcomeStrip');
+      strip.style.display = 'block';
+      if (ro.available) {
+        const actVol = Number(ro.realized_annualized_vol_pct || 0).toFixed(2);
+        const actDd = ro.realized_dd_gt_5pct ? 'Yes (>5% drop)' : 'No (≤5%)';
+        strip.innerHTML =
+          `<b>20-Day Historical Outcome Verification:</b> Volatility: Predicted <b>${annVol.toFixed(2)}%</b> &rarr; Actual <b>${actVol}%</b> | Drop (&gt;5%): Predicted <b>${ddPct}%</b> &rarr; Actual: <b>${actDd}</b>`;
+      } else {
+        strip.innerHTML =
+          `<span style="color:#cbd5e1;"><b>20-Day Outcome Verification:</b> Pending (selected date is within the last 20 trading days).</span>`;
+      }
 
       const dets = data.yolo_detections || [];
       document.getElementById('yoloBadge').textContent = dets.length

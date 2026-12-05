@@ -41,7 +41,7 @@ Our initial prototype (`archive/legacy_v1/`) paired a standalone **Gated Multimo
    - Compared `Tabular_GRN` against `Sequence_TCN` (`-0.1010` VAL `Vol R²` due to sequence overfitting).
 4. **Notebook 04 — Early, Late & Intermediate Fusion + Ablations:**
    - Benchmarked 8 fusion architectures across **Early Fusion (`Fusion_Concat`)**, **Late Fusion (`Fusion_Late`)**, and **Intermediate Fusion (`Fusion_FiLM`, `Flat_GMU`, `RC_GMU_Full`)**.
-   - Leave-one-modality-out ablations (`NoVision`, `NoSeq`, `NoTab`) diagnosed **modality-gate co-adaptation**: `RC_GMU_Full` assigned ~43–46% gate weight to the overfitting `Sequence_TCN` branch (`-0.0407` VAL `Vol R²`). Dropping `Sequence_TCN` (`RC_GMU_NoSeq`) restored positive `Vol R²` (`+0.0169`).
+   - Leave-one-modality-out ablations (`NoVision`, `NoSeq`, `NoTab`) observed gating behavior consistent with **modality-gate co-adaptation**: `RC_GMU_Full` assigned ~43–46% gate weight to the overfitting `Sequence_TCN` branch (`-0.0407` VAL `Vol R²`). Dropping `Sequence_TCN` (`RC_GMU_NoSeq`) restored positive `Vol R²` (`+0.0169`).
 5. **Notebook 05 — Anchored Cross-Attention & Platt Calibration:**
    - Dropped `Sequence_TCN`, froze Candlestick `ResNet-18`, anchored on OOF `Ridge` + `Tabular_GRN` with zero-initialized residual cross-attention heads (`Anchored_CrossAttn`, `Anchored_RC_GMU`, `Anchored_Concat`), and applied **Platt Calibration** (best `Brier = 0.1238–0.1241`).
    - Confirmed statistical significance via 500-resample 20-day date-blocked bootstrap and outperformed generic `CLIP ViT` (`DD AUC 0.5739` vs. `0.5348`).
@@ -115,3 +115,4 @@ python main.py --ticker UIB --date 2026-11-02
 ## 6. Governance & Leakage Compliance
 - **Zero Investment Advice:** Strictly academic quantitative risk analysis—no `BUY`, `HOLD`, or `SELL` signals or price targets.
 - **Strict Causality:** All scalers, anchors, and FAISS indexes are fit exclusively on `TRAIN` (`2010–2020`) with `>= 20`-trading-day purge gaps.
+- **Vendor-Provenance Limitation:** Historical OHLCV transitions from Kaggle archives (`2010–2022`) to Sikafinance EOD (`2023–2026`) as an acknowledged vendor-provenance boundary.
