@@ -23,7 +23,7 @@ python -m uvicorn serveur:app --app-dir site --port 8600
 | Portefeuille | `/portefeuille` | ① décrire (LLM) ② calculer (Black-Litterman) ③ comprendre (explication vérifiée, veille des risques) ④ décider (retirer des actions, recalculer, investir ou non) | en ligne |
 | Marché | `/marche` | TUNINDEX et chaque action en bougies (TradingView Lightweight Charts), jour ou semaine, MM 20 / MM 50, volumes, plus haut / plus bas sur 1 an, volatilité, liquidité, dividende prévu. Données : `python telecharger_trading.py` les copie dans `data/trading/` | en ligne |
 | Assistant | `/assistant` | RAG sur 33 637 extraits du CMF + Qwen local, sources à côté | en ligne, français |
-| Modules | `/module/1` à `/module/9` | objectif, modèles prévus, avancement, liens entre modules (aperçu de liquidité, méthode charia) | en développement |
+| Modules | `/module/1` à `/module/9` | objectif, modèles prévus, avancement, liens entre modules; estimation des délais de vente pour le module 2 | en développement |
 
 La sélection d'actions (« Ajouter au portefeuille ») est gardée dans le navigateur et suit l'utilisateur d'une page à
 l'autre. « J'investis » télécharge un ordre d'achat en CSV : InvestIQ ne passe aucun ordre.
@@ -31,6 +31,27 @@ l'autre. « J'investis » télécharge un ordre d'achat en CSV : InvestIQ ne pas
 Fichiers : une page HTML par écran, et dans `static/` le design commun (`iq.css`), le code commun (`commun.js` :
 en-tête, recherche, sélection, animations GSAP) et un script par page. Les animations respectent
 `prefers-reduced-motion`.
+
+## Module 2 — liquidité et risque de négociation
+
+La page `/module/2` utilise les actions sélectionnées dans InvestIQ et le montant à vendre pour estimer les délais
+et les chances de vente sous 1, 5 et 10 séances de Bourse. Le seuil de 5 %, 10 % ou 15 % limite la part du volume
+quotidien que la simulation considère vendable. Le calcul fonctionne sans Ollama. Une analyse IA facultative,
+structurée en français, est disponible avec Ollama local : le moteur calcule les chiffres et l'IA les met en
+perspective avec la situation du marché.
+Les endpoints sont `GET /api/liquidite/univers`,
+`POST /api/liquidite/analyser` et `POST /api/liquidite/analyser/ia`.
+
+Les quatre fichiers de `site/liquidite_data/` sont nécessaires au module. Ils sont inclus dans le projet pour
+que l'installation locale puisse fonctionner sans chemin externe. Pour lancer les tests ciblés depuis la racine :
+
+```powershell
+python -m unittest discover -s site -p "test_*.py"
+```
+
+Le modèle embarqué est daté du 27 octobre 2026 et couvre 71 actions. Les résultats sont des estimations,
+pas des garanties d'exécution ou des conseils d'investissement. L'analyse IA utilise par défaut le modèle
+local `gemma3:4b`; il peut être remplacé avec la variable d'environnement `OLLAMA_MODEL`.
 
 ## Prévision sur plusieurs années
 

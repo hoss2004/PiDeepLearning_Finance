@@ -64,6 +64,9 @@ section{padding:120px 0 40px;position:relative}
 .burger{display:none}
 .panier-btn{position:relative}
 .panier-btn .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px}
+@media (max-width:1280px){
+  .nav a{padding:7px 9px;font-size:12.5px}
+}
 
 /* ---------- Entête de page intérieure ---------- */
 .page-head{padding:150px 0 30px;position:relative;overflow:hidden}
@@ -407,6 +410,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .row .c-tend,.row .c-liq{display:none}
   .mod-num{text-align:left}
   footer .cols{grid-template-columns:1fr 1fr}
+  .nav a{padding:7px 8px;font-size:12px}
   .nav a .m{display:none}
 }
 @media (max-width:900px){
@@ -574,4 +578,135 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .mk-canvas{height:340px}
   .mk-stats{grid-template-columns:1fr 1fr}
   .mk-chart{padding:16px 14px}
+}
+
+/* ---------- Module 2 : risque de liquidité ---------- */
+.liq-module{padding:clamp(20px,3vw,34px);margin-top:14px}
+.liq-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.liq-title{font-size:clamp(25px,3vw,38px);font-weight:500;letter-spacing:-.04em;line-height:1.08;margin-top:12px}
+.liq-intro{max-width:620px;color:var(--muted);font-size:14px;margin-top:10px}
+.liq-model{display:flex;flex-direction:column;gap:3px;min-width:190px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.liq-model small,.liq-model span{font-size:11.5px;color:var(--muted)}
+.liq-model b{font-size:17px;font-weight:500}
+.liq-disclaimer{margin-top:18px;padding:12px 14px;border:1px solid rgba(242,184,75,.25);border-radius:12px;background:rgba(242,184,75,.055);color:var(--fg2);font-size:12.5px}
+.liq-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(210px,.7fr);gap:10px;align-items:end;margin-top:22px}
+.liq-field,.liq-amount{display:flex;flex-direction:column;gap:7px;color:var(--fg2);font-size:12.5px}
+.liq-field-help{color:var(--muted);font-size:11px;line-height:1.4}
+.liq-field select{width:100%;height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:11px;background:var(--card2);font-size:13px}
+.liq-field select:focus-visible{outline-offset:2px}
+.liq-controls>.btn{height:44px}
+.liq-selection{margin-top:26px}
+.liq-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:12px}
+.liq-hint{margin-top:6px;color:var(--muted);font-size:12.5px}
+.liq-count,.liq-model-tag{padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.liq-positions{display:flex;flex-direction:column;gap:8px}
+.liq-position{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,260px) auto;gap:14px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02)}
+.liq-position-name{min-width:0}
+.liq-position-name b,.liq-result-heading b{display:block;font-size:14px;font-weight:500}
+.liq-position-name span,.liq-result-heading span{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.liq-money{display:flex;align-items:center;gap:8px;height:40px;padding:0 11px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.025)}
+.liq-money input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:14px}
+.liq-money i{font-style:normal;color:var(--muted);font-size:12px}
+.liq-remove{padding:8px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11.5px}
+.liq-remove:hover{border-color:rgba(255,107,94,.45);color:var(--down)}
+.liq-empty{padding:15px;border:1px dashed var(--line2);border-radius:12px;color:var(--muted);font-size:13px}
+.liq-warning,.liq-error{padding:11px 13px;border-radius:11px;background:rgba(255,107,94,.08);color:#ff9b91;font-size:12.5px}
+.liq-run-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.liq-run-row>span{color:var(--muted);font-size:12.5px}
+.liq-run-row>span.liq-error{color:#ff9b91}
+.liq-results{margin-top:25px;padding-top:22px;border-top:1px solid var(--line)}
+.liq-results[hidden]{display:none}
+.liq-result-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.liq-result-top p{color:var(--muted);font-size:12.5px;margin-top:6px}
+.liq-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
+.liq-kpi{min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.liq-kpi small,.liq-metrics small,.liq-bottleneck small{display:block;color:var(--muted);font-size:11.5px}
+.liq-kpi b{display:block;margin-top:5px;font-size:21px;font-weight:500;letter-spacing:-.025em}
+.liq-kpi em{display:block;margin-top:7px;color:var(--dim);font-size:10.5px;font-style:normal}
+.liq-meter{display:block;height:5px;margin-top:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.liq-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.liq-bottleneck{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;padding:13px 15px;border:1px solid rgba(139,108,255,.32);border-radius:12px;background:var(--accent-soft)}
+.liq-bottleneck small{margin-right:4px}
+.liq-bottleneck b{font-size:13.5px;font-weight:500}
+.liq-bottleneck span{margin-left:auto;color:var(--fg2);font-size:12px}
+.liq-result-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.liq-result-position{padding:15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.018)}
+.liq-result-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.liq-flag{padding:4px 8px;border:1px solid rgba(242,184,75,.35);border-radius:999px;color:var(--warn);font-size:10.5px}
+.liq-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:13px}
+.liq-metrics b{display:block;margin-top:4px;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.liq-metrics em{display:block;margin-top:4px;color:var(--muted);font-size:10.5px;line-height:1.35;font-style:normal}
+.liq-frequency,.liq-context{margin-top:12px;color:var(--muted);font-size:11.5px}
+.liq-disclaimer+.liq-controls{margin-top:18px}
+.liq-context{padding-top:12px;border-top:1px solid var(--line)}
+.liq-disclaimer+.liq-results{margin-top:25px}
+@media (max-width:900px){
+  .liq-controls{grid-template-columns:minmax(0,1fr) auto}
+  .liq-controls .liq-field:last-child{grid-column:1/-1}
+  .liq-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .liq-heading{flex-direction:column}
+  .liq-model{width:100%}
+  .liq-controls{grid-template-columns:1fr}
+  .liq-controls .liq-field:last-child{grid-column:auto}
+  .liq-controls>.btn{width:100%}
+  .liq-position{grid-template-columns:minmax(0,1fr) auto}
+  .liq-position-name{grid-column:1/-1}
+  .liq-amount{grid-column:1}
+}
+.liq-ai{margin-top:18px;padding:17px;border:1px solid rgba(139,108,255,.28);border-radius:14px;background:rgba(139,108,255,.045)}
+.liq-ai-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.liq-ai-heading h3{margin-top:5px;font-size:17px;font-weight:500}
+.liq-ai-help,.liq-ai-status{margin-top:8px;color:var(--muted);font-size:12.5px}
+.liq-ai-status:empty{display:none}
+.liq-ai-report{margin-top:16px}
+.liq-ai-report[hidden]{display:none}
+.liq-ai-report-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:11.5px}
+.liq-ai-model{padding:5px 9px;border:1px solid rgba(139,108,255,.3);border-radius:999px;color:var(--fg2)}
+.liq-ai-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}
+.liq-ai-overview>div,.liq-ai-insight{padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+.liq-ai-overview small,.liq-ai-insight small,.liq-ai-position small{display:block;color:var(--muted);font-size:10.5px;line-height:1.4}
+.liq-ai-overview b{display:block;margin-top:5px;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.liq-ai-reading{margin-top:12px;padding:15px 16px;border-left:2px solid var(--accent);border-radius:0 11px 11px 0;background:rgba(139,108,255,.075)}
+.liq-ai-reading p{margin-top:7px;color:var(--fg2);font-size:13px;line-height:1.7}
+.liq-ai-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.liq-ai-insight b{display:block;margin-top:5px;font-size:13px;font-weight:500}
+.liq-ai-insight b span{color:var(--muted);font-size:11px}
+.liq-ai-insight em{display:block;margin-top:5px;color:var(--muted);font-size:11px;font-style:normal}
+.liq-ai-positions,.liq-ai-context{margin-top:16px}
+.liq-ai-positions h4,.liq-ai-context h4{font-size:13px;font-weight:500}
+.liq-ai-position{margin-top:9px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.12)}
+.liq-ai-position-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.liq-ai-position-head h5{font-size:13px;font-weight:500}
+.liq-ai-position-head span{display:block;margin-top:3px;color:var(--muted);font-size:10.5px}
+.liq-ai-position-head>b{font-size:13px;font-weight:500}
+.liq-ai-position-time{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.liq-ai-position-time>div{padding:10px;border-radius:9px;background:rgba(255,255,255,.035)}
+.liq-ai-position-time b{display:block;margin-top:4px;font-size:12px;font-weight:500}
+.liq-ai-position-time em{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.4;font-style:normal}
+.liq-ai-position-chances{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:11px}
+.liq-ai-position-chances>small{color:var(--muted);font-size:10.5px}
+.liq-ai-position-chances span{color:var(--muted);font-size:10.5px}
+.liq-ai-position-chances b{margin-left:3px;color:var(--fg);font-weight:500}
+.liq-ai-position-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 14px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.liq-ai-position-details b{display:block;margin-top:4px;font-size:11.5px;font-weight:500}
+.liq-ai-context{padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.02)}
+.liq-ai-context p{margin-top:6px;color:var(--muted);font-size:11.5px;line-height:1.6}
+@media (max-width:900px){
+  .liq-ai-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .liq-ai-insights{grid-template-columns:1fr 1fr}
+  .liq-ai-insight:first-child{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .liq-ai-heading{align-items:stretch;flex-direction:column}
+  .liq-ai-heading .btn{width:100%}
+  .liq-ai-report-head{align-items:flex-start;flex-direction:column}
+  .liq-ai-insights,.liq-ai-position-time{grid-template-columns:1fr}
+  .liq-ai-insight:first-child{grid-column:auto}
+  .liq-ai-position-details{grid-template-columns:1fr 1fr}
+  .liq-remove{grid-column:2;grid-row:2}
+  .liq-kpis{grid-template-columns:1fr 1fr}
+  .liq-metrics{grid-template-columns:1fr 1fr;gap:11px}
+  .liq-bottleneck span{margin-left:0}
 }

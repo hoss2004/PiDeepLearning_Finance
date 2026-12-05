@@ -30,6 +30,7 @@ sys.path.insert(0, str(ICI))
 import trading as tr  # noqa: E402
 import risk_router  # noqa: E402
 import macro_router  # noqa: E402
+import liquidite_router  # noqa: E402
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -41,6 +42,7 @@ PROFILS = {                      # profil de risque → réglages de l'optimiseu
 app = FastAPI(title="InvestIQ")
 app.include_router(risk_router.router)
 app.include_router(macro_router.router)
+app.include_router(liquidite_router.router)
 
 
 # --------------------------------------------------------------------------- #

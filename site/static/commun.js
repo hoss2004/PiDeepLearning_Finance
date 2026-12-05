@@ -35,11 +35,11 @@
      apporte: ['Les dividendes votés, lus dans 33 637 extraits de bulletins', 'Les bénéfices et capitaux propres lus par TATR', 'Les cours et volumes 2025 de la BVMT'],
      nourrit: [2, 6, 8], deja: 'Les notebooks 01, 06a et 06b tournent déjà : leurs données alimentent les pages Dividendes et Portefeuille.'},
     {n: 2, pilier: 'Marché', titre: 'Liquidité et risques de négociation', court: 'Mesurer la liquidité',
-     etat: 'part', etat_txt: 'Aperçu : score 2025',
-     objectif: 'Calculer un score de liquidité hebdomadaire pour 100 % des actions cotées à la BVMT d\'ici mars 2027.',
-     modeles: ['LightGBM ou XGBoost pour le score de liquidité', 'Ratio d\'illiquidité d\'Amihud comme mesure d\'entrée', 'LSTM pour prévoir le nombre de séances pour sortir', 'Modèle d\'Almgren-Chriss pour l\'impact sur le prix'],
-     apporte: ['Savoir si l\'on peut revendre une action sans faire bouger son cours', 'Estimer le temps nécessaire pour sortir d\'une position'],
-     nourrit: [7], deja: 'Un premier score 0–100 (part des séances échangées et capitaux moyens en 2025) est déjà utilisé pour filtrer le portefeuille.'},
+     etat: 'part', etat_txt: 'Analyse locale disponible',
+     objectif: 'Estimer le temps nécessaire pour vendre des actions et la part qui pourrait être vendue selon le volume des échanges.',
+     modeles: ['Prévision des volumes échangés', 'Analyse de la fréquence des échanges et de la volatilité', 'Simulations de différents délais de vente'],
+     apporte: ['Comparer les chances de vente sur 1, 5 et 10 séances', 'Repérer les positions les plus lentes et leur impact potentiel'],
+     nourrit: [7], deja: 'Analyse de liquidité disponible localement pour 71 actions, à partir du modèle BVMT du 27 octobre 2026.'},
     {n: 3, pilier: 'Marché', titre: 'Contagion par l\'actionnariat', court: 'Liens d\'actionnariat',
      etat: 'dev', etat_txt: 'En développement',
      objectif: 'Détecter les risques de contagion financière qui passent par les liens d\'actionnariat entre sociétés cotées.',
@@ -114,7 +114,8 @@
 
   /* ---------------- En-tête et pied de page ---------------- */
   const PAGES = [['/', 'Accueil'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/marche', 'Marché'], ['/assistant', 'Assistant'], ['/risk', 'Risque IA'], ['/macro', 'Macro BCT'], ['/#plateforme', 'Modules']];
+                 ['/marche', 'Marché'], ['/module/2', 'Liquidité'], ['/assistant', 'Assistant'],
+                 ['/risk', 'Risque IA'], ['/macro', 'Macro BCT'], ['/#plateforme', 'Modules']];
   function entete() {
     const h = $('#header'); if (!h) return;
     const ici = location.pathname.replace(/\/$/, '') || '/';
@@ -122,7 +123,7 @@
     h.innerHTML = `
       <a href="/" class="logo" aria-label="InvestIQ, accueil">${logo} InvestIQ</a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        ${PAGES.map(([u, t, m]) => `<a href="${u}" class="${u === ici || (u.startsWith('/#') && ici.startsWith('/module')) ? 'on' : ''}">${t}${m ? `<span class="m">${m}</span>` : ''}</a>`).join('')}
+        ${PAGES.map(([u, t, m]) => `<a href="${u}" class="${u === ici || (u.startsWith('/#') && ici.startsWith('/module') && ici !== '/module/2') ? 'on' : ''}">${t}${m ? `<span class="m">${m}</span>` : ''}</a>`).join('')}
       </nav>
       <div class="cta">
         <a href="/portefeuille" class="btn btn-ghost btn-sm panier-btn" style="display:none" aria-label="Ma sélection">Sélection <span class="n" id="panierN">0</span></a>
@@ -266,7 +267,7 @@
   function init() {
     document.documentElement.classList.add('js');
     entete(); pied(); anim.transitions();
-    marche().catch(() => {});
+    if (document.body.dataset.page !== 'module') marche().catch(() => {});
     document.addEventListener('DOMContentLoaded', () => {});
   }
 

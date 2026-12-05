@@ -14,4 +14,5 @@ kaggle
 six
 fastapi                # site InvestIQ
 uvicorn
+openai>=1.0            # analyse IA locale du module Liquidité via Ollama
 # torch (CPU) : python -m pip install --user --index-url https://download.pytorch.org/whl/cpu torch
