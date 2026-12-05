@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InvestIQ — Comprendre la Bourse de Tunis avant d'investir</title>
+<meta name="description" content="InvestIQ lit les bulletins du CMF, prévoit les dividendes des sociétés cotées à la BVMT et construit un portefeuille diversifié, avec sources et niveau de confiance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=12">
+<script>
+  /* L'ouverture se joue quand on arrive sur le site, pas quand on revient d'une autre page du site,
+     ni si l'utilisateur préfère réduire les animations. */
+  (function () {
+    var interne = false;
+    try { interne = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    var rejouer = /[?&]intro\b/.test(location.search);
+    if ((interne && !rejouer) || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sans-intro');
+    else document.documentElement.classList.add('avec-intro');
+    // Sécurité : si GSAP ne se charge pas (hors ligne), l'ouverture ne bloque jamais la page.
+    setTimeout(function () {
+      var i = document.getElementById('intro');
+      if (i && !window.gsap) { i.remove(); document.documentElement.classList.replace('avec-intro', 'sans-intro'); }
+    }, 4000);
+    setTimeout(function () {
+      var i = document.getElementById('intro');
+      if (i) { i.remove(); document.documentElement.classList.replace('avec-intro', 'sans-intro'); document.dispatchEvent(new Event('iq:sans-intro')); }
+    }, 12000);
+  })();
+</script>
+</head>
+<body data-page="accueil" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ OUVERTURE ============ -->
+<div id="intro" aria-hidden="true">
+  <div class="io-blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="io-stage">
+    <div class="io-card c-div">
+      <div class="io-row"><span class="io-ic g1">DT</span><div><small>Dividende prévu <span id="ioEx">l'an prochain</span></small><b id="ioNom">BVMT</b></div></div>
+      <div class="io-big"><span id="ioVal">0,000</span><em>DT</em></div>
+      <div class="io-row"><span class="io-pill up" id="ioTend">hausse</span><span class="io-mute" id="ioConf">confiance —</span></div>
+      <svg class="io-spark" viewBox="0 0 220 56"><defs><linearGradient id="ioSg" x1="0" x2="1"><stop offset="0" stop-color="#3ad1ff"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs>
+        <path id="ioSpark" d="M4,46 C30,44 40,36 62,38 S96,24 118,28 S152,14 172,16 S204,6 216,8" fill="none" stroke="url(#ioSg)" stroke-width="3.5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="io-card c-pf">
+      <small>Mon portefeuille</small>
+      <svg class="io-donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16"/><g id="ioArcs"></g></svg>
+      <div class="io-legend" id="ioLeg"></div>
+    </div>
+    <div class="io-card c-bars">
+      <small>Rendement prévu</small>
+      <div class="io-bars" id="ioBars"></div>
+    </div>
+    <span class="io-chip k1" id="ioC1"></span><span class="io-chip k2" id="ioC2"></span><span class="io-chip k3" id="ioC3"></span>
+    <div class="io-logo">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="ioLg" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#8b6cff"/><stop offset=".5" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs>
+        <rect class="lb" x="3" y="12" width="4" height="9" rx="2" fill="url(#ioLg)"/><rect class="lb" x="10" y="7" width="4" height="14" rx="2" fill="url(#ioLg)"/><rect class="lb" x="17" y="3" width="4" height="18" rx="2" fill="url(#ioLg)"/></svg>
+      <div class="io-word"><span>InvestIQ</span></div>
+      <div class="io-tag"><span>Prévoir · Répartir · Décider</span></div>
+    </div>
+  </div>
+  <div class="io-foot"><div class="io-prog"><i id="ioProg"></i></div><button type="button" class="io-skip" id="inSkip">Passer</button></div>
+</div>
+
+<header id="header" class="header"></header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"
+    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4"></video>
+  <div class="hero-copy">
+    <div class="badge" data-h><b>Smart Investment</b><span>Bourse de Tunis<span class="long"> · 9 modules d'IA</span></span></div>
+    <h1>
+      <span class="l"><span>Comprendre la Bourse</span></span>
+      <span class="l"><span>de Tunis, <em>avant</em> d'investir.</span></span>
+    </h1>
+    <p class="lede" data-h>InvestIQ lit les bulletins officiels du CMF, prévoit le dividende de chaque action jusqu'à cinq ans et répartit votre argent avec méthode. Chaque chiffre vient avec sa source et son niveau de confiance.</p>
+    <div id="heroSearch" data-h style="width:min(640px,100%)"></div>
+    <div class="chips" id="heroChips" data-h aria-label="Actions populaires"></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+  <div class="stats">
+    <div class="stat" data-h><b class="num" id="sActions">75</b> actions de la BVMT suivies</div>
+    <div class="stat" data-h><b class="num">33 637</b> extraits de bulletins CMF lus par l'IA</div>
+    <div class="stat" data-h><b class="num" id="sPrev">44</b> dividendes prévus jusqu'en 2030</div>
+  </div>
+</section>
+
+<!-- ============ CONSTAT ============ -->
+<section id="constat">
+  <div class="glow" style="width:540px;height:540px;left:-260px;top:80px"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Le constat</span>
+    <h2 class="title" data-reveal>Le marché tunisien est petit,<br>concentré, et <em>mal expliqué</em>.</h2>
+    <p class="sub" data-reveal>Ce que notre phase d'investigation a mesuré : l'information existe, mais elle est éparpillée, en retard et difficile à lire pour un investisseur particulier.</p>
+    <div class="facts">
+      <div class="fact" data-reveal><b class="num"><span data-to="26.7" data-dec="1">26,7</span><small>%</small></b><p>des sociétés cotées (20 sur 75) ont publié leurs comptes semestriels 2026 en retard.</p><cite>Communiqué du CMF, 15 sept. 2026</cite></div>
+      <div class="fact" data-reveal><b class="num"><span data-to="56.2" data-dec="1">56,2</span><small>%</small></b><p>des volumes échangés se concentrent sur seulement 10 des 75 actions.</p><cite>Rapport d'activité BVMT 2025</cite></div>
+      <div class="fact" data-reveal><b class="num"><span data-to="54">54</span><small>%</small></b><p>des bénéfices des sociétés cotées en 2025 viennent des 12 banques.</p><cite>Note de résultats BVMT, 8 juil. 2026</cite></div>
+      <div class="fact" data-reveal><b class="num"><span data-to="1727">1 727</span><small>MD</small></b><p>de dividendes versés ou proposés par 51 sociétés pour l'exercice 2025 (1 588 MD en 2024).</p><cite>Note de résultats BVMT, 8 juil. 2026</cite></div>
+      <div class="fact" data-reveal><b class="num">~<span data-to="25000">25 000</span></b><p>actionnaires actifs : moins de 0,2 % de la population.</p><cite>Tunisie Numérique, mars 2026</cite></div>
+      <div class="fact" data-reveal><b class="num"><span data-to="3.4" data-dec="1">3,4</span><small>/ 7</small></b><p>score moyen de culture financière des adultes tunisiens.</p><cite>Enquête nationale 2018</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATEFORME (9 modules) ============ -->
+<section id="plateforme" class="platform">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>La plateforme</span>
+    <h2 class="title" data-reveal>Neuf modules, <em>un seul fil</em>,<br>des documents à la décision.</h2>
+    <p class="sub" data-reveal>Chaque module nourrit le suivant. Les modules marqués « en ligne » fonctionnent déjà sur les vraies données ; les autres sont en cours de construction.</p>
+  </div>
+  <div class="pin" id="pin">
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<!-- ============ EN DIRECT ============ -->
+<section id="direct">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+    <div>
+      <span class="eyebrow" data-reveal>En direct</span>
+      <h2 class="title" data-reveal>Les dividendes prévus<br>pour <em id="exPrevu">l'an prochain</em>.</h2>
+    </div>
+    <a class="btn btn-ghost" href="/dividendes" data-reveal>Voir les <span id="nbPrev">44</span> prévisions</a>
+  </div>
+  <div class="marquee" data-reveal><div class="marquee-in" id="marquee"><div class="tick" style="opacity:.4"><span class="t1">Chargement…</span></div></div></div>
+</section>
+
+<!-- ============ CHEMIN ============ -->
+<section id="chemin">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Votre chemin</span>
+    <h2 class="title" data-reveal>De la question <em>«&nbsp;combien&nbsp;?&nbsp;»</em><br>à la décision, en quatre gestes.</h2>
+    <div class="flow" id="flow">
+      <svg class="line" id="flowLine" aria-hidden="true"></svg>
+      <div class="flow-steps">
+        <a class="fstep" href="/dividendes" data-reveal>
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <span class="note">01</span><h3>Chercher une action</h3>
+          <p>Son dividende voté depuis 2016, lu dans les bulletins, puis prévu de 1 à 5 ans avec une fourchette.</p>
+          <span class="go">Prévoir un dividende <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="fstep" href="/dividendes#opportunites" data-reveal>
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/></svg></span>
+          <span class="note">02</span><h3>Comparer</h3>
+          <p>Toutes les actions classées par rendement prévu, face au taux sans risque, avec leur liquidité.</p>
+          <span class="go">Voir les opportunités <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="fstep" href="/portefeuille" data-reveal>
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>
+          <span class="note">03</span><h3>Répartir</h3>
+          <p>Décrivez votre objectif avec vos mots : le LLM le comprend, Black-Litterman calcule les parts.</p>
+          <span class="go">Construire un portefeuille <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="fstep" href="/portefeuille#decision" data-reveal>
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <span class="note">04</span><h3>Décider</h3>
+          <p>Retirez les actions que vous refusez, recalculez, puis investissez ou non. La décision reste la vôtre.</p>
+          <span class="go">Comprendre le résultat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIANCE ============ -->
+<section id="confiance">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Méthode et confiance</span>
+    <h2 class="title" data-reveal>La confiance se <em>montre</em>,<br>elle ne se promet pas.</h2>
+    <p class="sub" data-reveal>Nous testons le modèle comme un investisseur l'aurait utilisé : chaque année, il apprend uniquement sur le passé, puis prévoit l'année suivante. Voici le résultat, sans arrondi flatteur.</p>
+    <div class="facts" id="trust" style="margin-top:44px"></div>
+    <div class="disclaimer" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span>InvestIQ informe, il ne conseille pas. Les prévisions reposent sur les dividendes votés et les comptes publiés ; les comptes futurs sont des hypothèses. Plus l'horizon est lointain, plus la fourchette est large.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPEL FINAL ============ -->
+<section id="commencer">
+  <div class="wrap">
+    <div class="final" data-reveal>
+      <div class="glow" style="width:420px;height:420px;left:50%;top:-260px;transform:translateX(-50%)"></div>
+      <h2>Votre prochaine décision,<br><span class="serif">mieux comprise</span>.</h2>
+      <p>Cherchez une action, voyez son dividende sur cinq ans, puis construisez un portefeuille pour votre montant.</p>
+      <div class="row-btn">
+        <a class="btn btn-solid btn-lg" href="/dividendes">Prévoir un dividende</a>
+        <a class="btn btn-ghost btn-lg" href="/portefeuille">Construire un portefeuille</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="/static/commun.js?v=12"></script>
+<script src="/static/accueil.js?v=12"></script>
+</body>
+</html>

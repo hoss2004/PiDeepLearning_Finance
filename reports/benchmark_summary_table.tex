@@ -1,0 +1,14 @@
+\begin{table}[ht]
+\centering
+\caption{Comparative Academic Benchmark of Deep Learning Architectures on Isolated Candlestick Pattern Crops (Chen \& Tsai Formulation)}
+\label{tab:model_benchmark_cropped}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Model Architecture} & \textbf{Params (M)} & \textbf{Size (MB)} & \textbf{Train Time (s)} & \textbf{Latency (ms)} & \textbf{FPS} & \textbf{Accuracy} & \textbf{Macro F1} & \textbf{Weighted F1} \\
+\midrule
+Custom Baseline CNN  & 0.91M  & 3.5 MB  & 515.4s & 0.93 ms & 1074.2 & 97.20\% & 97.41\% & 97.15\% \\
+MobileNet-V3 Small   & 1.53M  & 6.0 MB  & 503.2s & 6.93 ms & 144.2  & 97.70\% & 97.87\% & 97.65\% \\
+\textbf{ResNet-18}   & 11.18M & 42.7 MB & 517.1s & 4.30 ms & 232.7  & \textbf{98.26\%} & \textbf{98.39\%} & \textbf{98.23\%} \\
+\bottomrule
+\end{tabular}
+\end{table}

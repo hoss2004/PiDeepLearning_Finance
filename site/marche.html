@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marché — InvestIQ</title>
+<meta name="description" content="Les cours de la Bourse de Tunis en bougies : TUNINDEX et chaque action, volumes, moyennes mobiles, liquidité et dividende prévu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=12">
+</head>
+<body data-page="marche" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head" style="padding-bottom:10px">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><span>Marché</span><span>/</span><span class="mod-tag">Graphiques de marché</span></div>
+    <h1 data-in>Le marché, <em>bougie</em> par bougie.</h1>
+    <p class="lede" data-in>Le TUNINDEX et chaque action de la Bourse de Tunis depuis 2010 : ouverture, plus haut, plus bas, clôture et volume de chaque séance, avec moyennes mobiles, liquidité et dividende prévu.</p>
+  </div>
+</div>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="mk-index panel" id="mkIndex" data-reveal>
+      <div><small>Indice de référence</small><b>TUNINDEX</b></div>
+      <div class="mk-val"><span class="num" id="ixVal">—</span><em id="ixVar" class="num"></em></div>
+      <div class="mk-range"><small>Plus bas · plus haut sur 1 an</small><div class="mk-rbar"><i id="ixPos"></i></div><div class="mk-rlab num"><span id="ixBas"></span><span id="ixHaut"></span></div></div>
+      <div><small>Sur 1 an</small><b class="num" id="ixAn">—</b></div>
+      <button class="btn btn-ghost btn-sm" id="ixBtn" type="button">Voir l'indice</button>
+    </div>
+
+    <div class="mk-grid">
+      <aside class="panel mk-list" data-reveal>
+        <div class="mk-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="mkQ" type="search" placeholder="Filtrer : SFBT, banque…" aria-label="Filtrer les actions" autocomplete="off"></div>
+        <div class="mk-head"><span>Action</span><span>Cours</span><span>1 an</span></div>
+        <div class="mk-rows" id="mkRows"><p class="note" style="padding:14px">Chargement…</p></div>
+      </aside>
+
+      <div class="panel mk-chart" data-reveal>
+        <div class="mk-top">
+          <div><h3 id="cNom">TUNINDEX</h3><span class="note" id="cSub"></span></div>
+          <div class="mk-price"><b class="num" id="cPrix">—</b><em class="num" id="cVar"></em></div>
+        </div>
+        <div class="mk-tools">
+          <div class="seg" id="periodes"><button data-p="21">1M</button><button data-p="63">3M</button><button data-p="126">6M</button><button data-p="252" class="on">1A</button><button data-p="756">3A</button><button data-p="1260">5A</button><button data-p="0">Tout</button></div>
+          <div class="seg" id="unite"><button data-u="j" class="on">Jour</button><button data-u="s">Semaine</button></div>
+          <div class="mk-toggles" id="calques">
+            <label><input type="checkbox" data-c="mm20" checked><i style="background:#f2b84b"></i>MM 20</label>
+            <label><input type="checkbox" data-c="mm50" checked><i style="background:#3ad1ff"></i>MM 50</label>
+            <label><input type="checkbox" data-c="vol" checked><i style="background:#8b6cff"></i>Volume</label>
+          </div>
+        </div>
+        <div class="mk-legend num" id="ohlc"></div>
+        <div class="mk-canvas" id="chart"></div>
+        <div class="mk-stats" id="cStats"></div>
+        <div id="cNotes"></div>
+        <div class="mk-div" id="cDiv"></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Données : TUNINDEX d'Investing.com et cours quotidiens BVMT (jeu Kaggle 2010–2022, puis 2022–2026) ; clôtures 2025 du notebook 02 en complément. Graphiques : <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener" style="color:var(--accent2)">TradingView Lightweight Charts</a>. Information, pas un conseil.</p>
+  </div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="/static/commun.js?v=12"></script>
+<script src="/static/marche.js?v=12"></script>
+</body>
+</html>

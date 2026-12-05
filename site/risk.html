@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multimodal Risk &amp; Perception — InvestIQ</title>
+<meta name="description" content="Anchored Cross-Attention, YOLOv8 Candlestick Perception, Causal FAISS Analogs, Knowledge Graph &amp; Gemini VLM.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=12">
+<style>
+  .risk-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+  .risk-select { background: #12101c; color: #f4f2fa; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px 14px; font-size: 14px; min-width: 180px; }
+  .risk-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .risk-kpi { padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+  .risk-kpi small { display: block; color: #a7a0bc; font-size: 12px; margin-bottom: 6px; }
+  .risk-kpi strong { font-size: 22px; color: #f4f2fa; }
+  .risk-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 20px; }
+  @media (max-width: 960px) { .risk-grid { grid-template-columns: 1fr; } }
+  .risk-chart-img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: #0b0914; }
+  .risk-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .risk-table th, .risk-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+  .risk-table th { color: #b9a6ff; font-weight: 600; }
+  .risk-narrative { white-space: pre-line; line-height: 1.65; color: #ded9ee; font-size: 14px; }
+  .risk-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(139,108,255,0.18); color: #d5c8ff; }
+</style>
+</head>
+<body data-page="risk" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head" style="padding-bottom:10px">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><span>Multimodal Risk</span></div>
+    <h1 data-in>Multimodal <em>Risk</em> &amp; Perception.</h1>
+    <p class="lede" data-in>20-Day Equity Risk Forecast, Verified Chart Patterns &amp; Corporate Action Context for BVMT Stocks.</p>
+  </div>
+</div>
+
+<section style="padding-top:16px">
+  <div class="wrap">
+    <div class="panel" style="padding:20px; margin-bottom:20px;">
+      <div class="risk-controls">
+        <select id="riskTicker" class="risk-select" aria-label="Ticker BVMT">
+          <option value="BIAT">Loading tickers...</option>
+        </select>
+        <input id="riskDate" type="date" class="risk-select" aria-label="As-of Date (EOD)" style="min-width:155px;">
+        <button id="riskRunBtn" class="btn btn-primary" type="button">Run Multimodal Analysis</button>
+        <a id="riskPdfBtn" class="btn btn-ghost" href="#" target="_blank" style="display:none;">Download 2-Page PDF Memorandum</a>
+        <span id="riskStatus" class="note" style="margin-left:auto;">Dataset Coverage: 2010–2026 | 15 Liquid BVMT Equities</span>
+      </div>
+
+      <div id="riskResults" style="display:none;">
+        <div class="risk-kpis">
+          <div class="risk-kpi"><small>20-Day Volatility (Annualized)</small><strong id="kpiVol">—</strong><small id="kpiVolSub" style="margin-top:4px;margin-bottom:0;"></small></div>
+          <div class="risk-kpi"><small>Drop Risk (&gt;5% in 20d)</small><strong id="kpiDd">—</strong><small style="margin-top:4px;margin-bottom:0;">Calibrated probability of a &gt;5% fall</small></div>
+          <div class="risk-kpi"><small>Risk Level &amp; Market State</small><strong id="kpiTier">—</strong><small style="margin-top:4px;margin-bottom:0;">Stock risk tier · broader BVMT regime</small></div>
+          <div class="risk-kpi"><small>Chart vs. Stats Adjustment</small><strong id="kpiDelta">—</strong><small id="kpiDeltaSub" style="margin-top:4px;margin-bottom:0;"></small></div>
+        </div>
+
+        <div class="risk-grid">
+          <div class="panel" style="padding:16px;">
+            <h3 style="margin-top:0;">YOLOv8 Candlestick Perception <span id="yoloBadge" class="risk-badge"></span></h3>
+            <img id="riskChartImg" class="risk-chart-img" alt="Annotated Candlestick Chart">
+          </div>
+          <div class="panel" style="padding:16px;">
+            <h3 style="margin-top:0;">Gemini VLM Research Commentary <span id="vlmBadge" class="risk-badge"></span></h3>
+            <div id="riskNarrative" class="risk-narrative"></div>
+          </div>
+        </div>
+
+        <div class="risk-grid">
+          <div class="panel" style="padding:16px;">
+            <h3 style="margin-top:0;">Causal Historical Analogs (t &minus; 20d)</h3>
+            <p id="analogPoolSummary" class="note" style="margin:0 0 10px 0;"></p>
+            <table class="risk-table">
+              <thead><tr><th>Ticker</th><th>Date</th><th>Similarity</th><th>Log-Vol</th><th>DD &gt;5%</th></tr></thead>
+              <tbody id="analogsBody"></tbody>
+            </table>
+          </div>
+          <div class="panel" style="padding:16px;">
+            <h3 style="margin-top:0;">Audited Direct Corporate Actions</h3>
+            <table class="risk-table">
+              <thead><tr><th>Ex-Date</th><th>Type</th><th>Value</th><th>Nature</th></tr></thead>
+              <tbody id="actionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="/static/commun.js?v=12"></script>
+<script src="/static/risk.js?v=1"></script>
+</body>
+</html>
