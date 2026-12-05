@@ -1,0 +1,250 @@
+ticker,ex_date,year,type,value,source,nature,status
+AB,2007-12-06,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+AB,2007-12-06,,bonus_issue,0.214286,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves,
+AB,2009-11-20,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+AB,2009-12-28,,bonus_issue,0.081081,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+AB,2011-05-25,2010.0,dividend,1.4,afc,,ORIGINAL
+AB,2012-03-05,2011.0,dividend,0.7,afc,,ORIGINAL
+AB,2012-06-14,,nominal_split,0.5,afc,division du nominal (split),
+AB,2013-06-11,,bonus_issue,0.1,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+AB,2013-06-12,,rights_or_other,0.0,afc,aug. de cap. en numéraire sans dps,
+AB,2013-06-27,2012.0,dividend,0.85,afc,,ALIGNED_POST_AGM
+AB,2014-06-26,2013.0,dividend,1.0,afc,,ALIGNED_POST_AGM
+AB,2016-08-01,,bonus_issue,0.041646,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+AB,2017-06-30,,bonus_issue,0.04,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+AB,2019-05-23,2018.0,dividend,1.35,afc,,ORIGINAL
+AB,2021-05-06,2020.0,dividend,2.15,afc,,ALIGNED_POST_AGM
+AB,2022-04-28,2021.0,dividend,1.45,afc,,ORIGINAL
+AB,2023-05-18,2022.0,dividend,2.047,afc,,ALIGNED_POST_AGM
+AB,2023-10-12,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+AB,2024-05-14,2023.0,dividend,3.22,afc,,ALIGNED_POST_AGM
+AB,2024-10-28,,bonus_issue,0.153846,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+AB,2025-05-20,2024.0,dividend,3.3,afc,,ALIGNED_POST_AGM
+AB,2026-05-29,2026.0,dividend,6.0,bourso.tn,,ORIGINAL
+ATB,2006-07-03,,nominal_split,0.5,afc,division du nominal (split),
+ATB,2008-12-15,,bonus_issue,0.333333,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves,
+ATB,2010-12-16,,bonus_issue,0.10256410256410264,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves,
+ATB,2011-08-01,2010.0,dividend,0.2,afc,,ALIGNED_POST_AGM
+ATB,2012-05-14,2011.0,dividend,0.2,afc,,ALIGNED_POST_AGM
+ATB,2013-07-26,2012.0,dividend,0.22,afc,,ALIGNED_POST_AGM
+ATB,2018-04-19,2017.0,dividend,0.23,afc,,ORIGINAL
+ATB,2019-05-09,2018.0,dividend,0.07,afc,,ORIGINAL
+BIAT,2007-12-25,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+BIAT,2011-07-04,2010.0,dividend,2.0,afc,,ALIGNED_POST_AGM
+BIAT,2012-03-27,2011.0,dividend,2.0,afc,,ALIGNED_POST_AGM
+BIAT,2013-07-02,2012.0,dividend,2.5,afc,,ALIGNED_POST_AGM
+BIAT,2014-06-06,2013.0,dividend,2.5,afc,,ALIGNED_POST_AGM
+BIAT,2018-06-28,2017.0,dividend,4.25,afc,,ALIGNED_POST_AGM
+BIAT,2019-05-10,2018.0,dividend,5.0,afc,,ORIGINAL
+BIAT,2020-06-29,,bonus_issue,0.05,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BIAT,2021-05-10,2020.0,dividend,5.0,afc,,ALIGNED_POST_AGM
+BIAT,2021-06-03,,nominal_split,0.5,cmf_filing,split 2:1,
+BIAT,2022-05-09,2021.0,dividend,5.2,afc,,ALIGNED_POST_AGM
+BIAT,2023-05-15,2022.0,dividend,5.8,afc,,ALIGNED_POST_AGM
+BIAT,2024-05-13,2023.0,dividend,6.0,afc,,ALIGNED_POST_AGM
+BIAT,2024-11-29,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BIAT,2025-05-12,2024.0,dividend,6.0,afc,,ALIGNED_POST_AGM
+BIAT,2026-05-12,2025.0,dividend,6.0,afc,,ORIGINAL
+BNA,2007-07-22,,nominal_split,0.5,afc,division du nominal (split),
+BNA,2009-05-05,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+BNA,2009-05-05,,bonus_issue,0.28,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves,
+BNA,2011-09-23,2010.0,dividend,0.4,afc,,ALIGNED_POST_AGM
+BNA,2012-05-16,2011.0,dividend,0.4,afc,,ALIGNED_POST_AGM
+BNA,2013-07-26,2012.0,dividend,0.4,afc,,ALIGNED_POST_AGM
+BNA,2018-06-20,,bonus_issue,0.1,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BNA,2019-04-15,,bonus_issue,0.818182,afc,aug. de cap. par émission d’actions nouvelles & incorp. de réserves,
+BNA,2021-07-01,2020.0,dividend,0.5,afc,,ALIGNED_POST_AGM
+BNA,2022-05-23,2021.0,dividend,0.8,afc,,ALIGNED_POST_AGM
+BNA,2023-07-12,2022.0,dividend,0.8,afc,,ALIGNED_POST_AGM
+BNA,2024-07-02,2023.0,dividend,0.9,afc,,ALIGNED_POST_AGM
+BNA,2025-06-17,2024.0,dividend,1.0,afc,,ALIGNED_POST_AGM
+BNA,2026-06-15,2025.0,dividend,1.15,afc,,ORIGINAL
+BT,2006-05-23,,bonus_issue,0.5,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BT,2009-06-10,,bonus_issue,0.5,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BT,2010-05-31,,nominal_split,0.5,afc,division du nominal (split),
+BT,2011-06-27,2010.0,dividend,0.22,afc,,ALIGNED_POST_AGM
+BT,2013-06-21,2012.0,dividend,0.26,afc,,ALIGNED_POST_AGM
+BT,2013-06-28,,bonus_issue,0.333333,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BT,2014-06-30,2013.0,dividend,0.26,afc,,ALIGNED_POST_AGM
+BT,2016-06-03,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BT,2018-05-04,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BT,2018-05-28,2017.0,dividend,0.4,afc,,ALIGNED_POST_AGM
+BT,2019-05-06,2018.0,dividend,0.25,afc,,ORIGINAL
+BT,2021-05-04,2020.0,dividend,0.35,afc,,ALIGNED_POST_AGM
+BT,2022-05-10,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+BT,2022-05-20,2021.0,dividend,0.28,afc,,ALIGNED_POST_AGM
+BT,2023-05-09,2022.0,dividend,0.28,afc,,ALIGNED_POST_AGM
+BT,2024-05-07,2023.0,dividend,0.29,afc,,ALIGNED_POST_AGM
+BT,2025-05-07,2024.0,dividend,0.35,afc,,ALIGNED_POST_AGM
+BT,2026-05-11,2025.0,dividend,0.35,afc,,ORIGINAL
+DH,2018-06-21,2017.0,dividend,0.41,afc,,ALIGNED_POST_AGM
+DH,2020-06-25,2019.0,dividend,0.333,afc,,ORIGINAL
+DH,2020-07-13,2018.0,dividend,0.41,afc,,ORIGINAL
+DH,2021-08-23,2020.0,dividend,0.37,afc,,ALIGNED_POST_AGM
+DH,2022-06-17,2021.0,dividend,0.37,afc,,ALIGNED_POST_AGM
+DH,2022-11-01,,nominal_split,0.5,overlap_audit,split 2:1,
+DH,2023-07-12,2022.0,dividend,0.4,afc,,ALIGNED_POST_AGM
+DH,2025-05-23,2024.0,dividend,1.0,afc,,ORIGINAL
+DH,2025-08-01,,nominal_split,0.5,afc,division du nominal (split),
+DH,2026-07-13,2025.0,dividend,0.55,afc,,ORIGINAL
+NAKL,2011-07-04,2010.0,dividend,0.25,afc,,ORIGINAL
+NAKL,2012-05-17,2011.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+NAKL,2013-09-11,2012.0,dividend,0.333,afc,,ALIGNED_POST_AGM
+NAKL,2019-08-08,2018.0,dividend,0.58,afc,,ORIGINAL
+NAKL,2020-09-15,2019.0,dividend,0.25,afc,,ORIGINAL
+NAKL,2021-07-29,2020.0,dividend,0.65,afc,,ALIGNED_POST_AGM
+NAKL,2023-07-31,2022.0,dividend,0.65,afc,,ALIGNED_POST_AGM
+NAKL,2024-05-03,2023.0,dividend,0.7,afc,,ALIGNED_POST_AGM
+NAKL,2025-06-03,2024.0,dividend,0.88,afc,,ALIGNED_POST_AGM
+NAKL,2026-07-13,2025.0,dividend,1.0,afc,,ORIGINAL
+OTH,2014-06-16,2013.0,dividend,0.21,afc,,ALIGNED_POST_AGM
+OTH,2018-08-15,2017.0,dividend,0.3,afc,,ALIGNED_POST_AGM
+OTH,2019-06-27,2018.0,dividend,0.33,afc,,ALIGNED_POST_AGM
+OTH,2020-09-30,2019.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+OTH,2021-05-18,2020.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+OTH,2021-11-18,,bonus_issue,0.5,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+OTH,2022-05-31,2021.0,dividend,0.23,afc,,ALIGNED_POST_AGM
+OTH,2023-05-30,2022.0,dividend,0.175,afc,,ALIGNED_POST_AGM
+OTH,2024-05-13,2023.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+OTH,2025-06-13,2024.0,dividend,0.26,afc,,ALIGNED_POST_AGM
+OTH,2026-06-23,2025.0,dividend,0.33,afc,,ORIGINAL
+SFBT,2006-05-23,,bonus_issue,0.083333,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2007-05-14,,bonus_issue,0.076923,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2007-07-10,,nominal_split,0.5,afc,division du nominal (split),
+SFBT,2010-05-12,,bonus_issue,0.089286,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2011-03-30,,bonus_issue,0.081967,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2011-06-27,2010.0,dividend,0.6,afc,,ALIGNED_POST_AGM
+SFBT,2012-05-28,2011.0,dividend,0.6,afc,,ALIGNED_POST_AGM
+SFBT,2012-07-03,,bonus_issue,0.151515,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2013-05-28,,bonus_issue,0.052632,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2013-05-31,2012.0,dividend,0.65,afc,,ALIGNED_POST_AGM
+SFBT,2014-05-20,,bonus_issue,0.125,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2014-05-23,2013.0,dividend,0.65,afc,,ALIGNED_POST_AGM
+SFBT,2015-05-12,,bonus_issue,0.166667,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2015-06-09,2014.0,dividend,0.65,afc,,ALIGNED_POST_AGM
+SFBT,2016-05-04,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2017-05-04,,bonus_issue,0.1,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2018-04-30,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2018-06-21,2017.0,dividend,0.65,afc,,ALIGNED_POST_AGM
+SFBT,2019-05-13,,bonus_issue,0.2,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2019-05-20,2018.0,dividend,0.65,afc,,ORIGINAL
+SFBT,2020-07-20,,bonus_issue,0.25,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2020-07-23,2019.0,dividend,0.65,afc,,ORIGINAL
+SFBT,2021-06-03,2020.0,dividend,0.715,afc,,ALIGNED_POST_AGM
+SFBT,2022-05-24,2021.0,dividend,0.715,afc,,ALIGNED_POST_AGM
+SFBT,2023-05-31,2022.0,dividend,0.74,afc,,ALIGNED_POST_AGM
+SFBT,2024-05-28,,bonus_issue,0.083333,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SFBT,2024-05-31,2023.0,dividend,0.74,afc,,ALIGNED_POST_AGM
+SFBT,2025-05-30,2024.0,dividend,0.8,afc,,ALIGNED_POST_AGM
+SFBT,2026-06-12,2025.0,dividend,0.88,afc,,ORIGINAL
+SOTUV,2010-07-08,,nominal_split,0.5,afc,division du nominal (split),
+SOTUV,2011-08-09,2010.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+SOTUV,2012-04-24,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+SOTUV,2012-05-15,2011.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+SOTUV,2012-07-16,,bonus_issue,0.322581,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SOTUV,2013-07-18,,bonus_issue,0.142857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SOTUV,2013-07-26,2012.0,dividend,0.2,afc,,ALIGNED_POST_AGM
+SOTUV,2013-12-05,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+SOTUV,2014-07-01,,bonus_issue,0.073171,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SOTUV,2014-08-25,2013.0,dividend,0.2,afc,,ALIGNED_POST_AGM
+SOTUV,2015-07-20,,bonus_issue,0.075,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SOTUV,2017-08-23,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+SOTUV,2017-12-04,,bonus_issue,0.086946,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SOTUV,2018-07-27,2017.0,dividend,0.26,afc,,ALIGNED_POST_AGM
+SOTUV,2019-11-05,2018.0,dividend,0.3,afc,,ALIGNED_POST_AGM
+SOTUV,2020-10-09,2019.0,dividend,0.15,afc,,ORIGINAL
+SOTUV,2020-10-09,,bonus_issue,0.21875,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SOTUV,2021-07-15,2020.0,dividend,0.34,afc,,ALIGNED_POST_AGM
+SOTUV,2022-07-28,,bonus_issue,0.181815,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+SOTUV,2022-09-02,2021.0,dividend,0.4,afc,,ALIGNED_POST_AGM
+SOTUV,2023-07-20,2022.0,dividend,0.55,afc,,ALIGNED_POST_AGM
+SOTUV,2024-09-12,2023.0,dividend,0.55,afc,,ALIGNED_POST_AGM
+SOTUV,2025-09-01,2024.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+SOTUV,2026-07-15,2025.0,dividend,0.25,afc,,ORIGINAL
+STAR,2008-01-07,,rights_or_other,0.0,afc,aug. de cap. en numéraire sans dps,
+STAR,2011-08-26,2010.0,dividend,1.8,afc,,ALIGNED_POST_AGM
+STAR,2012-05-04,2011.0,dividend,1.8,afc,,ALIGNED_POST_AGM
+STAR,2013-05-16,2012.0,dividend,1.8,afc,,ORIGINAL
+STAR,2014-05-15,2013.0,dividend,1.8,afc,,ORIGINAL
+STAR,2017-07-06,2016.0,dividend,2.7,afc,,ALIGNED_POST_AGM
+STAR,2018-06-22,2017.0,dividend,1.22,afc,,ALIGNED_POST_AGM
+STAR,2019-06-19,2018.0,dividend,3.075,afc,,ALIGNED_POST_AGM
+STAR,2020-08-03,2019.0,dividend,3.82,afc,,ALIGNED_POST_AGM
+STAR,2021-06-04,2020.0,dividend,2.84,afc,,ALIGNED_POST_AGM
+STAR,2022-07-20,2021.0,dividend,3.65,afc,,ALIGNED_POST_AGM
+STAR,2022-11-01,,nominal_split,0.230769,overlap_audit,split factor,
+STAR,2024-07-17,2023.0,dividend,1.483,afc,,ALIGNED_POST_AGM
+STAR,2025-05-21,2024.0,dividend,1.937,afc,,ALIGNED_POST_AGM
+STAR,2025-12-21,,nominal_split,0.5,afc,division du nominal (split),
+STAR,2025-12-22,,bonus_issue,1.166847,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+STAR,2026-08-12,2025.0,dividend,2.593,afc,,ORIGINAL
+TJARI,2006-12-28,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+TJARI,2009-12-03,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+TJARI,2012-03-05,2011.0,dividend,0.15,afc,,ORIGINAL
+TJARI,2012-12-03,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+TJARI,2013-07-09,2012.0,dividend,1.34,afc,,ALIGNED_POST_AGM
+TJARI,2014-07-11,2013.0,dividend,1.34,afc,,ALIGNED_POST_AGM
+TJARI,2018-05-08,2017.0,dividend,1.2,afc,,ALIGNED_POST_AGM
+TJARI,2018-05-25,,bonus_issue,0.025008,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TJARI,2019-05-15,2018.0,dividend,2.2,afc,,ORIGINAL
+TJARI,2021-05-05,2020.0,dividend,2.7,afc,,ALIGNED_POST_AGM
+TJARI,2022-04-19,2021.0,dividend,3.15,afc,,ALIGNED_POST_AGM
+TJARI,2023-04-27,2022.0,dividend,4.0,afc,,ALIGNED_POST_AGM
+TJARI,2023-12-28,,rights_or_other,0.0,afc,aug. de cap. en numéraire sans dps,
+TJARI,2024-04-17,2023.0,dividend,4.5,afc,,ALIGNED_POST_AGM
+TJARI,2025-04-08,2024.0,dividend,5.0,afc,,ALIGNED_POST_AGM
+TJARI,2025-04-30,,bonus_issue,0.190476,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TJARI,2026-04-17,2026.0,dividend,4.2,bourso.tn,,ORIGINAL
+TLS,2006-09-04,,nominal_split,0.5,afc,division du nominal (split),
+TLS,2006-11-09,,bonus_issue,0.018182,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2006-11-09,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+TLS,2008-03-03,,bonus_issue,0.017857,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2009-03-02,,bonus_issue,0.017544,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2009-10-30,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+TLS,2009-12-30,,bonus_issue,0.014706,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2010-02-01,,bonus_issue,0.014493,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2011-06-20,2010.0,dividend,0.85,afc,,ALIGNED_POST_AGM
+TLS,2012-04-13,2011.0,dividend,0.85,afc,,ALIGNED_POST_AGM
+TLS,2012-12-28,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+TLS,2013-01-31,,bonus_issue,0.0375,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2013-08-06,2012.0,dividend,1.0,afc,,ALIGNED_POST_AGM
+TLS,2014-02-10,,bonus_issue,0.036145,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2014-07-24,2013.0,dividend,1.0,afc,,ALIGNED_POST_AGM
+TLS,2015-02-02,,bonus_issue,0.046512,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2018-07-30,2017.0,dividend,1.0,afc,,ALIGNED_POST_AGM
+TLS,2018-12-21,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+TLS,2019-05-17,2018.0,dividend,0.65,afc,,ORIGINAL
+TLS,2019-07-01,,bonus_issue,0.043478,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TLS,2021-05-04,2020.0,dividend,0.36,afc,,ORIGINAL
+TLS,2022-05-17,2021.0,dividend,0.5,afc,,ALIGNED_POST_AGM
+TLS,2023-05-24,2022.0,dividend,0.85,afc,,ALIGNED_POST_AGM
+TLS,2024-04-29,2023.0,dividend,1.1,afc,,ORIGINAL
+TLS,2025-06-10,2024.0,dividend,1.15,afc,,ALIGNED_POST_AGM
+TLS,2026-05-20,2025.0,dividend,1.6,afc,,ORIGINAL
+TPR,2008-06-20,,bonus_issue,0.073826,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TPR,2009-05-20,,bonus_issue,0.125,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TPR,2010-05-25,,bonus_issue,0.027778,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TPR,2011-06-15,,bonus_issue,0.135135,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TPR,2011-08-09,2010.0,dividend,0.25,afc,,ALIGNED_POST_AGM
+TPR,2012-03-13,2011.0,dividend,0.22,afc,,ALIGNED_POST_AGM
+TPR,2012-06-25,,bonus_issue,0.047619,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TPR,2013-06-25,,bonus_issue,0.022727,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TPR,2014-07-03,2013.0,dividend,0.23,afc,,ALIGNED_POST_AGM
+TPR,2016-07-26,,bonus_issue,0.111111,afc,aug. de cap. par incorp. de réserves: émission d’actions nouv. gratuites,
+TPR,2019-08-15,2018.0,dividend,0.24,afc,,ORIGINAL
+TPR,2021-07-07,2020.0,dividend,0.3,afc,,ALIGNED_POST_AGM
+TPR,2022-07-27,2021.0,dividend,0.3,afc,,ALIGNED_POST_AGM
+TPR,2023-07-18,2022.0,dividend,0.35,afc,,ALIGNED_POST_AGM
+TPR,2024-06-20,2023.0,dividend,0.4,afc,,ALIGNED_POST_AGM
+TPR,2025-07-16,2024.0,dividend,0.45,afc,,ALIGNED_POST_AGM
+TPR,2026-07-22,2025.0,dividend,0.5,afc,,ORIGINAL
+UIB,2008-08-29,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+UIB,2014-10-06,,rights_or_other,0.0,afc,aug. de cap. en numéraire avec dps,
+UIB,2018-06-21,2017.0,dividend,0.65,afc,,ALIGNED_POST_AGM
+UIB,2020-03-10,2018.0,dividend,0.7,afc,,ALIGNED_POST_AGM
+UIB,2021-05-04,2020.0,dividend,0.7,afc,,ALIGNED_POST_AGM
+UIB,2022-05-30,2021.0,dividend,0.7,afc,,ALIGNED_POST_AGM
+UIB,2023-06-14,2022.0,dividend,0.8,afc,,ALIGNED_POST_AGM
+UIB,2024-06-04,2023.0,dividend,0.85,afc,,ALIGNED_POST_AGM
+UIB,2025-06-02,2024.0,dividend,0.85,afc,,ALIGNED_POST_AGM
+UIB,2026-06-02,2025.0,dividend,1.0,afc,,ORIGINAL

@@ -1,27 +1,48 @@
-# Python and Jupyter
+# Environment and Secrets
+.env
+.env.*
+*.secret
+kaggle.json
+access_token
+
+# Python, Jupyter and Virtual Environments
 __pycache__/
 *.py[cod]
 *.pyo
+*$py.class
+*.so
 .ipynb_checkpoints/
-.venv/
+*/.ipynb_checkpoints/*
+.pytest_cache/
 venv/
+.venv/
+env/
+ENV/
 
-# Large / Raw Source PDFs or Temporary Archives
+# Binary caches and large temporary data
+*.npy
+!results/bge_m3_embeddings.npy
+*.npz
 *.zip
 *.tar.gz
+*.pptx
 download_me*
 RA_2025_fr.pdf
-
-# Data produced by Kaggle notebooks (site/demo)
+scratch/
+results/*_dryrun/
+worshop/
 data/
+data/gmu_dataset_cache.pt
+data/candlesticks_repo.zip
+data/candlesticks_repo/
+data/international_candle_images/
+data/farshid_candle_dataset/
+data/trading/
 
-# Local tools and secrets
+# Local tools and screenshots
 .claude/
-.env
-kaggle.json
-access_token
-shots/
 .agents/
+shots/
 skills-lock.json
 
 # OS and Editor Artifacts
