@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Macro BCT — InvestIQ</title>
+<meta name="description" content="Posez une question sur l'économie tunisienne en 2025 : l'assistant vérifie la réponse dans le Rapport Annuel de la BCT et affiche la preuve officielle. Téléchargez aussi la synthèse PDF.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=12">
+<style>
+  .macro-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:500;margin-top:8px}
+  .macro-badge.ok{background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.45);color:var(--up)}
+  .macro-badge.absent{background:rgba(242,184,75,.12);border:1px solid rgba(242,184,75,.45);color:var(--warn)}
+  .macro-badge.refus{background:rgba(255,107,94,.12);border:1px solid rgba(255,107,94,.45);color:var(--down)}
+  .macro-meta{display:inline-block;margin-left:10px;color:var(--dim);font-size:11.5px}
+  .macro-hint{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .macro-src-note{padding:14px;border-radius:14px;border:1px dashed var(--line2);background:var(--bg2);color:var(--muted);font-size:13px;line-height:1.5}
+  .macro-src-note b{display:block;color:var(--fg);margin-bottom:5px;font-weight:500}
+  .macro-block{margin-top:34px}
+  .macro-lex{padding:24px}
+  .macro-lex-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .macro-lex-pills button{padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);color:var(--fg2);font-size:13px;transition:all .2s var(--ease)}
+  .macro-lex-pills button:hover{border-color:var(--accent2);color:#fff}
+  .macro-lex-pills button.on{background:rgba(139,108,255,.18);border-color:var(--accent);color:#fff;font-weight:500}
+  .macro-lex-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+  .macro-lex-col{position:relative}
+  .macro-lex-col + .macro-lex-col{padding-left:24px;border-left:1px solid var(--line)}
+  .macro-lex-col h4{font-size:13px;font-weight:600;margin-bottom:6px}
+  .macro-lex-col p{color:var(--fg2);font-size:14px;line-height:1.55}
+  .macro-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+  .macro-step{padding:18px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
+  .macro-step-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .macro-step-num{width:24px;height:24px;border-radius:7px;background:var(--accent-soft);border:1px solid rgba(139,108,255,.5);color:var(--accent2);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .macro-step b{font-size:14.5px;font-weight:600;color:var(--fg)}
+  .macro-step p{font-size:13px;color:var(--muted);line-height:1.45}
+  .macro-pdf{padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-color:var(--line2)}
+  .macro-pdf h3{font-size:clamp(19px,2.2vw,24px);font-weight:600;margin-top:10px;letter-spacing:-.02em}
+  .macro-pdf p{color:var(--muted);font-size:14px;max-width:74ch;margin-top:6px;line-height:1.55}
+  @media (max-width:860px){
+    .macro-lex-grid,.macro-flow{grid-template-columns:1fr}
+    .macro-lex-col + .macro-lex-col{padding-left:0;border-left:0;padding-top:14px;border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body data-page="macro" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><span>Macro BCT</span><span>/</span><span class="mod-tag">Économie tunisienne · BCT 2025</span></div>
+    <h1 data-in>L'économie tunisienne en 2025, <em>expliquée</em> clairement.</h1>
+    <p class="lede" data-in>Posez une question sur l'économie (taux directeur, inflation, dinar, échanges, budget ou Bourse) : l'assistant vérifie la réponse dans le Rapport Annuel 2025 de la Banque centrale de Tunisie et affiche la preuve officielle à droite. Téléchargez aussi la synthèse complète traduite en langage clair.</p>
+  </div>
+</div>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <!-- Chat + Preuve officielle -->
+    <div class="chat">
+      <div class="panel chat-main" data-reveal>
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+          <span class="astatus" id="mStatus"><i></i>Chargement de l'assistant BCT…</span>
+          <span class="note">Chiffres vérifiés BCT · jamais un conseil financier</span>
+        </div>
+
+        <div class="msgs" id="mMsgs" aria-live="polite">
+          <div class="msg a hello">Bonjour. Posez une question sur la Tunisie en 2025 (TUNINDEX, inflation, chômage, commerce extérieur, budget…). La réponse reste simple à lire et sa preuve exacte s'affiche à droite.</div>
+          <div class="msg q">De combien l'indice boursier TUNINDEX s'est-il renforcé en 2025 ?</div>
+          <div class="msg a">L'indice boursier TUNINDEX s'est renforcé de 35,12 % en 2025 par rapport à l'année 2024.<div><span class="macro-badge ok">✓ Vérifié · Rapport BCT 2025</span><span class="macro-meta">Page 111 · preuve affichée à droite →</span></div></div>
+        </div>
+
+        <div>
+          <div class="macro-hint">Questions suggérées (cliquez pour envoyer la question complète) :</div>
+          <div class="chips" id="mChips" style="margin-top:0"></div>
+        </div>
+
+        <form class="ask" id="mAskForm">
+          <input id="mAskInput" placeholder="Posez votre question ou cliquez sur une suggestion ci-dessus…" aria-label="Votre question sur l'économie BCT">
+          <button class="btn btn-accent btn-sm" type="submit" id="mSendBtn">Envoyer</button>
+        </form>
+      </div>
+
+      <div class="panel chat-src" id="mSrc" data-reveal>
+        <span class="eyebrow">Preuve &amp; source officielle</span>
+        <div class="src">
+          <div class="y"><span>Preuve exacte (BCT 2025)</span><span class="num" style="color:var(--accent2)">Page 111</span></div>
+          <q>performance de l'indice boursier « TUNINDEX »¹ qui s'est renforcé de 35,12% par rapport à l'année 2024.</q>
+        </div>
+        <div class="macro-src-note">
+          <b>Extrait du passage BCT</b>
+          « performance de l'indice boursier « TUNINDEX »¹ qui s'est renforcé de 35,12% par rapport à l'année 2024. La part étrangère dans la capitalisation boursière a, toutefois, légèrement reculé (-0,7 point de pourcentage), pour s'établir à 18,9% à la fin de 2025. »
+        </div>
+      </div>
+    </div>
+
+    <!-- Lexique macroéconomique pleine largeur -->
+    <div class="macro-block" data-reveal>
+      <span class="eyebrow">Lexique macroéconomique · Comprendre les mots du rapport sans jargon</span>
+      <div class="panel macro-lex" style="margin-top:12px">
+        <div class="macro-lex-pills" id="mLexPills" role="tablist" aria-label="Termes macroéconomiques"></div>
+        <div class="macro-lex-grid" id="mLexBody"></div>
+      </div>
+    </div>
+
+    <!-- Chaîne de transmission BCT -> Quotidien -->
+    <div class="macro-block" data-reveal>
+      <span class="eyebrow">Comment les signaux de la BCT agissent sur votre quotidien</span>
+      <div class="macro-flow">
+        <div class="macro-step">
+          <div class="macro-step-top"><span class="macro-step-num">1</span><b>Décision de la BCT</b></div>
+          <p>Ajustement du taux directeur et gestion des réserves en devises.</p>
+        </div>
+        <div class="macro-step">
+          <div class="macro-step-top"><span class="macro-step-num">2</span><b>Banques &amp; Crédits</b></div>
+          <p>Le coût des prêts aux ménages et aux entreprises et le rendement des dépôts s'ajustent.</p>
+        </div>
+        <div class="macro-step">
+          <div class="macro-step-top"><span class="macro-step-num">3</span><b>Prix &amp; Pouvoir d'achat</b></div>
+          <p>La demande intérieure se régule et aide à freiner l'inflation.</p>
+        </div>
+        <div class="macro-step">
+          <div class="macro-step-top"><span class="macro-step-num">4</span><b>Dinar &amp; Activité</b></div>
+          <p>Stabilité des échanges extérieurs et visibilité pour les entreprises tunisiennes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bannière Rapport Exécutif PDF -->
+    <div class="macro-block" data-reveal>
+      <div class="panel macro-pdf">
+        <div>
+          <span class="eyebrow">Synthèse exécutive du rapport BCT 2025 · PDF prêt à lire</span>
+          <h3>Tout le Rapport BCT 2025 résumé et traduit en clair dans votre PDF</h3>
+          <p>Pas le temps de parcourir plus de 250 pages techniques ? Notre synthèse regroupe les chapitres essentiels du rapport annuel, résume ce qui s'est passé en 2025 et explique concrètement ce que chaque tendance veut dire pour votre épargne, votre crédit, le dinar et l'activité économique — accompagnée de visuels clairs pour comprendre l'essentiel rapidement.</p>
+        </div>
+        <a class="btn btn-solid btn-lg" id="mPdfBtn" href="/api/macro/rapport" download="rapport_macro_2025.pdf">Télécharger le Rapport PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="/static/commun.js?v=12"></script>
+<script src="/static/macro.js?v=1"></script>
+</body>
+</html>

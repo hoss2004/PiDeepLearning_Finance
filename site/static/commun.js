@@ -46,12 +46,12 @@
      modeles: ['Graph Attention Network (GAT) sur le graphe d\'actionnariat', 'Graph Convolutional Network (GCN) comme référence', 'Temporal Relational Ranking pour les signaux de flux'],
      apporte: ['Voir quelles sociétés sont liées par leurs actionnaires', 'Être alerté quand une difficulté peut se propager'],
      nourrit: [7]},
-    {n: 4, pilier: 'Marché', titre: 'Macroéconomie et signaux de la BCT', court: 'Signaux macro',
-     etat: 'dev', etat_txt: 'En développement',
+    {n: 4, pilier: 'Marché', titre: 'Macroéconomie et signaux de la BCT', court: 'Macro BCT',
+     etat: 'ok', etat_txt: 'En ligne', lien: '/macro',
      objectif: 'Suivre les changements macroéconomiques et les signaux de la Banque centrale de Tunisie.',
-     modeles: ['VAR et régression à seuil pour les liens macro', 'Modèle à changement de régime de Markov', 'CamemBERT et AraBERT pour les textes de la banque centrale'],
-     apporte: ['Comprendre l\'effet du taux directeur sur la Bourse', 'Identifier le régime économique du moment'],
-     nourrit: [6, 7]},
+     modeles: ['PaddleOCR-VL pour structurer le Rapport Annuel BCT 2025 (texte, tableaux, graphiques)', 'BAAI/bge-m3 avec routage en 2 étapes (textes/tableaux puis graphiques)', 'Qwen2.5 avec audit numérique et ancrage des preuves', 'Synthèse PDF exécutive automatisée (ReportLab + Matplotlib)'],
+     apporte: ['Des réponses vérifiées issues du Rapport Annuel BCT 2025 avec citation de page', 'Un lexique macroéconomique clair et accessible', 'Le rapport exécutif PDF 2025 téléchargeable en un clic'],
+     nourrit: [6, 7], deja: 'La page Macro BCT est en ligne avec l\'assistant ancré sur le rapport BCT 2025 et la synthèse PDF.'},
     {n: 5, pilier: 'Marché', titre: 'Sentiment des médias financiers', court: 'Ton des médias',
      etat: 'dev', etat_txt: 'En développement',
      objectif: 'Analyser le sentiment des médias financiers et repérer les signaux de marché, en derja, en français et en arabe.',
@@ -114,7 +114,7 @@
 
   /* ---------------- En-tête et pied de page ---------------- */
   const PAGES = [['/', 'Accueil'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/marche', 'Marché'], ['/assistant', 'Assistant'], ['/risk', 'Risque IA'], ['/#plateforme', 'Modules']];
+                 ['/marche', 'Marché'], ['/assistant', 'Assistant'], ['/risk', 'Risque IA'], ['/macro', 'Macro BCT'], ['/#plateforme', 'Modules']];
   function entete() {
     const h = $('#header'); if (!h) return;
     const ici = location.pathname.replace(/\/$/, '') || '/';
@@ -142,7 +142,7 @@
     const f = $('#footer'); if (!f) return;
     f.innerHTML = `<div class="wrap"><div class="cols">
       <div><a href="/" class="logo">${logo} InvestIQ</a><p style="margin-top:14px;max-width:30ch;color:var(--muted)">Comprendre la Bourse de Tunis avant d'investir. Projet Smart Investment.</p></div>
-      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li></ul></div>
+      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li><li><a href="/macro">Analyser la macro (BCT)</a></li></ul></div>
       <div><h5>Modules</h5><ul>${MODULES.slice(0, 5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
       <div><h5>&nbsp;</h5><ul>${MODULES.slice(5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
     </div><div class="base"><span>InvestIQ informe, il ne conseille pas. La décision d'investir vous appartient.</span><span>Sources : BVMT · CMF · BCT · cours au <span id="dateCours">31/12/2025</span></span></div></div>`;
