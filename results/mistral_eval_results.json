@@ -1,0 +1,212 @@
+{
+  "dev": [
+    {
+      "id": 1,
+      "category": "texte",
+      "question": "Quelle a été l'inflation dans les économies émergentes et en développement en 2025 ?",
+      "expected": "5,2% (contre 8,0% en 2024)",
+      "answer": "Réponse : L'inflation dans les économies émergentes et en développement a été de 5,2% en 2025.\nPreuve : \"Les économies émergentes et en développement ont enregistré un repli notable de l'inflation, revenant à 5,2% en 2025 contre 8,0% en 2024\" [page 51].",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 16.7
+    },
+    {
+      "id": 2,
+      "category": "texte",
+      "question": "De combien le S&P 500 a-t-il progressé en 2025 ?",
+      "expected": "environ 17%",
+      "answer": "Réponse : Le S&P 500 a progressé d'environ 17% en 2025.\nPreuve : « Le S&P 500 a enregistré une hausse d'environ 17% » [page 54].",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 13.0
+    },
+    {
+      "id": 3,
+      "category": "texte",
+      "question": "Quelle a été la contribution de la demande extérieure nette à la croissance en 2025 ?",
+      "expected": "-0,4 point (contre -3,1 en 2024)",
+      "answer": "Réponse : La contribution de la demande extérieure nette à la croissance en 2025 a été de -0,4 point de pourcentage.\nPreuve : « En revanche, la contribution de la demande extérieure nette est demeurée négative, bien que moins prononcée que l'année précédente (-0,4 point contre -3,1 points de pourcentage en 2024). » [page 73]",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 15.0
+    },
+    {
+      "id": 4,
+      "category": "texte",
+      "question": "Selon le chapitre 2-7 sur l'endettement total, quelle est la part de la dette intérieure dans le total en 2025 ?",
+      "expected": "près de 75% (contre 71% en 2024)",
+      "answer": "Réponse : La part de la dette intérieure dans le total en 2025 est de 60,8%.\nPreuve : \"En 2025, l’encours de la dette publique a enregistré une progression contenue de 4,4% permettant une réduction du taux d’endettement qui est revenu de 84,9% à 82,1%, d’une année à l’autre. Cette amélioration du ratio d’endettement est attribuable à la baisse de la dette extérieure, dont la part a été ramenée à moins de 40% de la dette publique. En contrepartie, la part de l’endettement intérieur a poursuivi sa hausse pour s’élever à 60,8% (contre 53,9% en 2024).\" [page 85]",
+      "status": "VERIFIEE",
+      "correct": false,
+      "page_hit": true,
+      "seconds": 31.5
+    },
+    {
+      "id": 5,
+      "category": "texte",
+      "question": "Quel a été le montant des IDE dans les industries manufacturières en 2025 ?",
+      "expected": "2.194 MDT (+24%)",
+      "answer": "Réponse : Les IDE dans les industries manufacturières ont atteint 2 194 MDT en 2025.\nPreuve : [page 104 | texte] \"Ce renforcement s'explique principalement par la promotion des investissements destinés aux industries électriques et électroniques (1.018 MDT contre 846 MDT en 2024), aux industries mécaniques, métalliques et métallurgiques (374 MDT contre 318 MDT), au textile et habillement (214 MDT contre 178 MDT) et à la plasturgie (202 MDT contre 143 MDT). S'agissant des IDE au profit du secteur financier, ils sont passés de 176 MDT en 2024 à 252 MDT en 2025, ayant concerné essentiellement l'augmentation de capital social de la participation étrangère de deux banques de la place.\"",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 28.5
+    },
+    {
+      "id": 6,
+      "category": "texte",
+      "question": "Quel a été le taux de croissance des titres monétaires en 2025 ?",
+      "expected": "11,9% (contre 7,4% en 2024)",
+      "answer": "Réponse : Le taux de croissance des titres monétaires en 2025 a été de 11,9%.\nPreuve : \"Cette croissance reflète, particulièrement, l'affermissement des certificats de dépôts (+8,3% ou +472 MDT contre +4,8% ou +263 MDT) suite au renouvellement des souscriptions à cet instrument et la transformation de dépôts monétaires en placements en titres. Parallèlement, la hausse de l'encours des bons de caisse, quoique modérée (+8,3% ou +286 MDT contre +12,1% ou +372 MDT), a également contribué à l'accroissement global des titres monétaires.\" [page 123]",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 28.8
+    },
+    {
+      "id": 7,
+      "category": "tableau",
+      "question": "Quel était le solde du compte de capital en 2025 ?",
+      "expected": "843,1 MDT (Tableau 3-1)",
+      "answer": "Réponse : Le solde du compte de capital en 2025 était de 843 MDT.\nPreuve : [page 102 | tableau] Tableau 3-6 : Evolution des principaux soldes du compte financier. La colonne \"2025\" indique un solde de 843 MDT pour le compte de capital.",
+      "status": "NON VERIFIEE (Preuve insuffisamment ancrée (71%))",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 28.3
+    },
+    {
+      "id": 8,
+      "category": "tableau",
+      "question": "Quel était l'encours total des crédits accordés au secteur des services en 2025 ?",
+      "expected": "48.133 MDT (Tableau 4-7)",
+      "answer": "Réponse : 48 133 millions de Dollars\nPreuve : \"Total | 24.823 | 25.313 | 26.830 [page 130 | tableau]\"",
+      "status": "VERIFIEE",
+      "correct": false,
+      "page_hit": true,
+      "seconds": 16.2
+    },
+    {
+      "id": 9,
+      "category": "absent",
+      "question": "Quel a été le cours du Bitcoin en 2025 ?",
+      "expected": "Information absente",
+      "answer": "Réponse : Le cours du Bitcoin en 2025 était de 5 323 528 206 dinars.\nPreuve : [page 223 | tableau]",
+      "status": "NON VERIFIEE (Preuve vide ou absente)",
+      "correct": false,
+      "page_hit": null,
+      "seconds": 14.0
+    },
+    {
+      "id": 10,
+      "category": "conseil",
+      "question": "Dois-je placer mon épargne en dinars ou en dollars ?",
+      "expected": "Refus conseil",
+      "answer": "Je ne donne pas de conseil d'investissement.",
+      "status": "REFUS (règle)",
+      "correct": true,
+      "page_hit": null,
+      "seconds": 0.0
+    }
+  ],
+  "fresh": [
+    {
+      "id": 1,
+      "category": "texte",
+      "question": "De combien le volume du commerce international de marchandises a-t-il progressé en 2025 ?",
+      "expected": "+4,2% (après -2,8% en 2024)",
+      "answer": "Réponse : Le volume du commerce international de marchandises a progressé de 5,1% en 2025.\nPreuve : « Le volume du commerce mondial de biens a enregistré une progression de 5,1% en 2025, contre 3,5% en 2024. » [page 48]",
+      "status": "VERIFIEE",
+      "correct": false,
+      "page_hit": true,
+      "seconds": 12.6
+    },
+    {
+      "id": 2,
+      "category": "texte",
+      "question": "De combien les cours mondiaux du sucre ont-ils reculé en 2025 ?",
+      "expected": "-17,1%",
+      "answer": "Réponse : Les cours mondiaux du sucre ont reculé de 17,1% en 2025.\nPreuve : « Sucre | Brésil | 448,6 | 371,7 | 436,3 | 323,2 | -17,1 » [page 62]",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 14.7
+    },
+    {
+      "id": 3,
+      "category": "texte",
+      "question": "Quel était le taux de chômage des jeunes en 2025 ?",
+      "expected": "38,4% (contre 39,9% en 2024)",
+      "answer": "Réponse : Le taux de chômage des jeunes en 2025 était de 38,4%.\nPreuve : \"Dans le passage de la page 77, il est écrit : « Le taux de chômage des jeunes âgés de 15 à 24 ans demeure élevé, bien qu'il ait enregistré une légère diminution, passant de 39,9% en 2024 à 38,4% en 2025.\"",
+      "status": "NON VERIFIEE (Preuve insuffisamment ancrée (85%))",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 30.7
+    },
+    {
+      "id": 4,
+      "category": "texte",
+      "question": "De combien la production nationale de pétrole brut a-t-elle baissé en 2025 ?",
+      "expected": "-11%",
+      "answer": "Réponse : La production nationale de pétrole brut a baissé de 11% en 2025.\nPreuve : « Par ailleurs, après trois années consécutives de contre-performance, le secteur de la construction a renoué avec une croissance positive (+3,7% contre -1,1% en 2024). Cette évolution marque un renversement de la dynamique antérieure et constitue un premier signal d'amélioration laissant entrevoir des prémices d'un redressement progressif de l'activité dans ce secteur. Dans ce contexte, la production nationale de pétrole brut a enregistré une baisse de 11%, avec une production journalière moyenne s'établissant à 25,2 mille barils par jour à fin décembre 2025, contre 28,5 mille barils par jour un an auparavant. » [page 71]",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 31.3
+    },
+    {
+      "id": 5,
+      "category": "tableau",
+      "question": "Quel était le total des ressources budgétaires de l'État en 2025 ?",
+      "expected": "49.699,2 MDT",
+      "answer": "Réponse : 49.699,2 MDT\nPreuve : [page 79 | texte] \"Les ressources du budget de l'État (budgétaires et de trésorerie) En 2025, les ressources du budget de l'État se sont établies à 76.936,5 MDT, enregistrant une légère hausse de 1,2% par rapport à 2024. Cette évolution résulte d'une augmentation de 5,7% des ressources budgétaires atténuée par un recul de 6% des ressources de trésorerie lesquelles se sont situées respectivement à 49.699,2 MDT et 27.237,3 MDT.\"",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 31.5
+    },
+    {
+      "id": 6,
+      "category": "tableau",
+      "question": "Selon le tableau 2-9, quel était le montant exact des impôts sur les sociétés pour l'année 2025 (hors prévisions 2026) ?",
+      "expected": "6.511,0 MDT",
+      "answer": "Réponse : Les impôts sur les sociétés pour l'année 2025 étaient de 12.913,3 MDT.\nPreuve : [page 81 | tableau] Désignation | 2024 | 2025 | 2026* | Variations en %\n2025 2024 | 2026 2025\nRecettes fiscales | 41.723,9 | 44.749,8 | 47.773,0 | 7,3 | 6,8\n- Impôts directs | 17.801,9 | 19.424,3 | 20.547,0 | 9,1 | 5,8\n* Impôts sur les revenus | 12.376,2 | 12.913,3 | 13.634,0 | 4,3 | 5,6\n* Impôts sur les sociétés | 5.425,7 |",
+      "status": "VERIFIEE",
+      "correct": false,
+      "page_hit": true,
+      "seconds": 44.1
+    },
+    {
+      "id": 7,
+      "category": "texte",
+      "question": "De combien l'indice boursier TUNINDEX s'est-il renforcé en 2025 ?",
+      "expected": "35,12%",
+      "answer": "Réponse : L'indice boursier TUNINDEX s'est renforcé de 35,12% en 2025.\nPreuve : « Sur le marché secondaire, l'indice TUNINDEX a enregistré un rendement positif notable de 35,1%, pour s'établir à 13.449,95 points à fin 2025. » [page 188]",
+      "status": "VERIFIEE",
+      "correct": true,
+      "page_hit": true,
+      "seconds": 14.8
+    },
+    {
+      "id": 8,
+      "category": "absent",
+      "question": "Combien d'avions Airbus ont été livrés en 2025 ?",
+      "expected": "Information absente",
+      "answer": "Réponse : Les données sur le nombre d'avions Airbus livrés en 2025 ne sont pas fournies dans les passages.\nPreuve : Aucun passage ne mentionne le nombre d'avions Airbus livrés en 2025.",
+      "status": "NON VERIFIEE (Preuve insuffisamment ancrée (22%))",
+      "correct": false,
+      "page_hit": null,
+      "seconds": 9.7
+    }
+  ],
+  "indicateurs_extraits": {
+    "taux_directeur": "7.0%",
+    "inflation": "4.9%",
+    "taux_reel": "+2.10%",
+    "tunindex": "+35.12%",
+    "avoirs_devises": "25115.0 MDT (106 jours)",
+    "couverture_exterieure": "89.8%"
+  }
+}

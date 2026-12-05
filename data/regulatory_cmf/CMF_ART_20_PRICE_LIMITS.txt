@@ -1,0 +1,4 @@
+TITLE: CMF Règlement Général - Article 20: Seuils de Variation et Réservation
+CATEGORY: Regulatory / Price Limits
+
+Les cours des valeurs mobilières admises à la cote de la BVMT ne peuvent varier au cours d'une même séance de négociation au-delà d'une fourchette maximale fixée à ±3.0% par rapport au cours de référence pour le groupe continu, et ±6.0% après réservation. Toute tentative de franchissement entraîne une suspension dynamique des cotations (réservation) d'une durée minimale de 15 minutes afin de permettre la recomposition du carnet d'ordres.

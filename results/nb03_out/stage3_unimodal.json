@@ -1,0 +1,402 @@
+{
+  "Vision_ImageNet_ResNet18_seed42": {
+    "model_name": "Vision_ImageNet_ResNet18",
+    "seed": 42,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.0361,
+      "vol_rmse": 0.4705,
+      "vol_r2_ci": [
+        -0.2327,
+        0.0952
+      ],
+      "dd_auc": 0.5186,
+      "dd_auc_ci": [
+        0.4812,
+        0.5441
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795815613.7861104
+  },
+  "Vision_ImageNet_ResNet18_seed43": {
+    "model_name": "Vision_ImageNet_ResNet18",
+    "seed": 43,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0066,
+      "vol_rmse": 0.4607,
+      "vol_r2_ci": [
+        -0.1654,
+        0.122
+      ],
+      "dd_auc": 0.5099,
+      "dd_auc_ci": [
+        0.4784,
+        0.5396
+      ],
+      "dd_brier": 0.1087
+    },
+    "timestamp": 1795815782.602183
+  },
+  "Vision_ImageNet_ResNet18_seed44": {
+    "model_name": "Vision_ImageNet_ResNet18",
+    "seed": 44,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0014,
+      "vol_rmse": 0.4619,
+      "vol_r2_ci": [
+        -0.1861,
+        0.1282
+      ],
+      "dd_auc": 0.5141,
+      "dd_auc_ci": [
+        0.4806,
+        0.5294
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795815950.464099
+  },
+  "Vision_ImageNet_ResNet18_seed45": {
+    "model_name": "Vision_ImageNet_ResNet18",
+    "seed": 45,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.028,
+      "vol_rmse": 0.4686,
+      "vol_r2_ci": [
+        -0.207,
+        0.0903
+      ],
+      "dd_auc": 0.5315,
+      "dd_auc_ci": [
+        0.496,
+        0.5579
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795816118.5010726
+  },
+  "Vision_ImageNet_ResNet18_seed46": {
+    "model_name": "Vision_ImageNet_ResNet18",
+    "seed": 46,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.0325,
+      "vol_rmse": 0.4697,
+      "vol_r2_ci": [
+        -0.2138,
+        0.0857
+      ],
+      "dd_auc": 0.4991,
+      "dd_auc_ci": [
+        0.4806,
+        0.5301
+      ],
+      "dd_brier": 0.1087
+    },
+    "timestamp": 1795816286.4529696
+  },
+  "Vision_Candlestick_ResNet18_seed42": {
+    "model_name": "Vision_Candlestick_ResNet18",
+    "seed": 42,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0272,
+      "vol_rmse": 0.4559,
+      "vol_r2_ci": [
+        -0.1593,
+        0.1512
+      ],
+      "dd_auc": 0.5285,
+      "dd_auc_ci": [
+        0.4861,
+        0.5635
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795816454.8470175
+  },
+  "Vision_Candlestick_ResNet18_seed43": {
+    "model_name": "Vision_Candlestick_ResNet18",
+    "seed": 43,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0439,
+      "vol_rmse": 0.452,
+      "vol_r2_ci": [
+        -0.1293,
+        0.1569
+      ],
+      "dd_auc": 0.5136,
+      "dd_auc_ci": [
+        0.4679,
+        0.5524
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795816623.2478669
+  },
+  "Vision_Candlestick_ResNet18_seed44": {
+    "model_name": "Vision_Candlestick_ResNet18",
+    "seed": 44,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0125,
+      "vol_rmse": 0.4593,
+      "vol_r2_ci": [
+        -0.1826,
+        0.1368
+      ],
+      "dd_auc": 0.5398,
+      "dd_auc_ci": [
+        0.4893,
+        0.5832
+      ],
+      "dd_brier": 0.1085
+    },
+    "timestamp": 1795816793.1260846
+  },
+  "Vision_Candlestick_ResNet18_seed45": {
+    "model_name": "Vision_Candlestick_ResNet18",
+    "seed": 45,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0269,
+      "vol_rmse": 0.456,
+      "vol_r2_ci": [
+        -0.1531,
+        0.1443
+      ],
+      "dd_auc": 0.5274,
+      "dd_auc_ci": [
+        0.4829,
+        0.5664
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795816963.4149213
+  },
+  "Vision_Candlestick_ResNet18_seed46": {
+    "model_name": "Vision_Candlestick_ResNet18",
+    "seed": 46,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0564,
+      "vol_rmse": 0.449,
+      "vol_r2_ci": [
+        -0.1041,
+        0.1649
+      ],
+      "dd_auc": 0.5271,
+      "dd_auc_ci": [
+        0.4845,
+        0.5674
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795817132.6536586
+  },
+  "Sequence_TCN_seed42": {
+    "model_name": "Sequence_TCN",
+    "seed": 42,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.0488,
+      "vol_rmse": 0.4734,
+      "vol_r2_ci": [
+        -0.1739,
+        0.0268
+      ],
+      "dd_auc": 0.5133,
+      "dd_auc_ci": [
+        0.4652,
+        0.5611
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795817232.7006276
+  },
+  "Sequence_TCN_seed43": {
+    "model_name": "Sequence_TCN",
+    "seed": 43,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.1428,
+      "vol_rmse": 0.4941,
+      "vol_r2_ci": [
+        -0.282,
+        -0.0283
+      ],
+      "dd_auc": 0.5203,
+      "dd_auc_ci": [
+        0.4526,
+        0.5815
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795817354.5761456
+  },
+  "Sequence_TCN_seed44": {
+    "model_name": "Sequence_TCN",
+    "seed": 44,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.0983,
+      "vol_rmse": 0.4844,
+      "vol_r2_ci": [
+        -0.2673,
+        -0.0022
+      ],
+      "dd_auc": 0.5413,
+      "dd_auc_ci": [
+        0.4733,
+        0.5886
+      ],
+      "dd_brier": 0.1082
+    },
+    "timestamp": 1795817454.4180818
+  },
+  "Sequence_TCN_seed45": {
+    "model_name": "Sequence_TCN",
+    "seed": 45,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.1104,
+      "vol_rmse": 0.4871,
+      "vol_r2_ci": [
+        -0.2438,
+        0.0111
+      ],
+      "dd_auc": 0.5318,
+      "dd_auc_ci": [
+        0.4755,
+        0.5982
+      ],
+      "dd_brier": 0.1085
+    },
+    "timestamp": 1795817554.5081007
+  },
+  "Sequence_TCN_seed46": {
+    "model_name": "Sequence_TCN",
+    "seed": 46,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": -0.1045,
+      "vol_rmse": 0.4858,
+      "vol_r2_ci": [
+        -0.2687,
+        -0.0018
+      ],
+      "dd_auc": 0.5108,
+      "dd_auc_ci": [
+        0.448,
+        0.5813
+      ],
+      "dd_brier": 0.1086
+    },
+    "timestamp": 1795817665.993895
+  },
+  "Tabular_GRN_seed42": {
+    "model_name": "Tabular_GRN",
+    "seed": 42,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0657,
+      "vol_rmse": 0.4468,
+      "vol_r2_ci": [
+        -0.0578,
+        0.1638
+      ],
+      "dd_auc": 0.6027,
+      "dd_auc_ci": [
+        0.5479,
+        0.6511
+      ],
+      "dd_brier": 0.1075
+    },
+    "timestamp": 1795817789.7358618
+  },
+  "Tabular_GRN_seed43": {
+    "model_name": "Tabular_GRN",
+    "seed": 43,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0564,
+      "vol_rmse": 0.449,
+      "vol_r2_ci": [
+        -0.0636,
+        0.145
+      ],
+      "dd_auc": 0.591,
+      "dd_auc_ci": [
+        0.5349,
+        0.6366
+      ],
+      "dd_brier": 0.1076
+    },
+    "timestamp": 1795817903.0310547
+  },
+  "Tabular_GRN_seed44": {
+    "model_name": "Tabular_GRN",
+    "seed": 44,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0346,
+      "vol_rmse": 0.4542,
+      "vol_r2_ci": [
+        -0.086,
+        0.1357
+      ],
+      "dd_auc": 0.5905,
+      "dd_auc_ci": [
+        0.5418,
+        0.6316
+      ],
+      "dd_brier": 0.1076
+    },
+    "timestamp": 1795818015.6340516
+  },
+  "Tabular_GRN_seed45": {
+    "model_name": "Tabular_GRN",
+    "seed": 45,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0796,
+      "vol_rmse": 0.4435,
+      "vol_r2_ci": [
+        -0.0564,
+        0.1806
+      ],
+      "dd_auc": 0.5826,
+      "dd_auc_ci": [
+        0.5243,
+        0.6367
+      ],
+      "dd_brier": 0.1079
+    },
+    "timestamp": 1795818128.1302876
+  },
+  "Tabular_GRN_seed46": {
+    "model_name": "Tabular_GRN",
+    "seed": 46,
+    "config_hash": "9493a6fd",
+    "metrics": {
+      "vol_r2": 0.0502,
+      "vol_rmse": 0.4505,
+      "vol_r2_ci": [
+        -0.0976,
+        0.1591
+      ],
+      "dd_auc": 0.5961,
+      "dd_auc_ci": [
+        0.5391,
+        0.6486
+      ],
+      "dd_brier": 0.1076
+    },
+    "timestamp": 1795818241.3397439
+  }
+}

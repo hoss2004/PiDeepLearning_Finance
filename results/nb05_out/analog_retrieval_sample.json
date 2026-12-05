@@ -1,0 +1,49 @@
+{
+  "query": {
+    "ticker": "OTH",
+    "date": "2024-03-05",
+    "split": "LOCKED_TEST"
+  },
+  "retrieved_analogs": [
+    {
+      "ticker": "BT",
+      "date": "2020-07-29",
+      "similarity": 0.6711,
+      "realized_20d_log_vol": -4.854,
+      "realized_20d_drawdown": 0
+    },
+    {
+      "ticker": "UIB",
+      "date": "2015-07-03",
+      "similarity": 0.6609,
+      "realized_20d_log_vol": -5.0955,
+      "realized_20d_drawdown": 0
+    },
+    {
+      "ticker": "UIB",
+      "date": "2015-07-06",
+      "similarity": 0.6608,
+      "realized_20d_log_vol": -5.1131,
+      "realized_20d_drawdown": 0
+    },
+    {
+      "ticker": "NAKL",
+      "date": "2012-03-06",
+      "similarity": 0.6574,
+      "realized_20d_log_vol": -4.1088,
+      "realized_20d_drawdown": 0
+    },
+    {
+      "ticker": "NAKL",
+      "date": "2012-03-07",
+      "similarity": 0.6571,
+      "realized_20d_log_vol": -4.1088,
+      "realized_20d_drawdown": 0
+    }
+  ],
+  "empirical_summary": {
+    "n_analogs": 5,
+    "median_realized_vol": -4.854,
+    "drawdown_rate": 0.0
+  }
+}

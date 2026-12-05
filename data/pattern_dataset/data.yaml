@@ -1,0 +1,17 @@
+# YOLOv8 / YOLOv11 Dataset Configuration for Candlestick Pattern Detection
+# Smart Investment Challenge (Bourse de Tunis - BVMT)
+
+path: data/pattern_dataset # Dataset root dir
+train: images/train        # Train images relative to 'path'
+val: images/val            # Validation images relative to 'path'
+test: images/test          # Test images relative to 'path'
+
+names:
+  0: Hammer
+  1: ShootingStar
+  2: BullishEngulfing
+  3: BearishEngulfing
+  4: MorningStar
+  5: EveningStar
+  6: Doji
+  7: Harami
