@@ -60,11 +60,55 @@ def api_run_risk(
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Risk pipeline failed for {tkr}: {exc}")
 
+    # ── Strictly Causal Vol Percentile & Historical Outcome Verification ──
+    import numpy as np
+    import pandas as pd
+    ml_path = ROOT / "data" / "processed" / "ml_dataset.parquet"
+    vol_percentile_data = {"percentile": 50, "label": "Normal", "history_start_year": 2010, "as_of_date": res["as_of_date"]}
+    realized_outcome = {"available": False}
+    if ml_path.exists():
+        df_ml = pd.read_parquet(ml_path, columns=["Ticker", "Date", "y_vol", "y_dd"])
+        df_tkr = df_ml[df_ml["Ticker"] == tkr].copy()
+        df_tkr["Date"] = pd.to_datetime(df_tkr["Date"])
+        df_tkr = df_tkr.sort_values("Date").reset_index(drop=True)
+        as_of_dt = pd.Timestamp(res["as_of_date"])
+
+        # Causal history: only 20-day windows that completed on or before as_of_dt
+        causal_cutoff = as_of_dt - pd.tseries.offsets.BusinessDay(20)
+        hist_sub = df_tkr[(df_tkr["Date"] <= causal_cutoff) & df_tkr["y_vol"].notna()]
+        if not hist_sub.empty:
+            hist_ann = np.exp(hist_sub["y_vol"].values) * np.sqrt(252) * 100.0
+            pred_ann = float(res["risk_data"]["annualized_vol_pct"])
+            pct = int(round(float(np.mean(hist_ann <= pred_ann)) * 100.0))
+            pct = max(0, min(100, pct))
+            lbl = "Calm" if pct < 33 else ("Normal" if pct <= 66 else ("Elevated" if pct <= 85 else "High"))
+            vol_percentile_data = {
+                "percentile": pct,
+                "label": lbl,
+                "history_start_year": int(hist_sub["Date"].min().year),
+                "as_of_date": res["as_of_date"],
+            }
+
+        # Realized outcome: available if >= 20 trading days exist after as_of_dt and targets are non-null
+        future_rows = df_tkr[df_tkr["Date"] > as_of_dt]
+        target_row = df_tkr[df_tkr["Date"] <= as_of_dt].tail(1)
+        if len(future_rows) >= 20 and not target_row.empty:
+            yv = target_row["y_vol"].iloc[0]
+            yd = target_row["y_dd"].iloc[0]
+            if pd.notna(yv) and pd.notna(yd):
+                realized_outcome = {
+                    "available": True,
+                    "realized_annualized_vol_pct": round(float(np.exp(float(yv)) * np.sqrt(252) * 100.0), 2),
+                    "realized_dd_gt_5pct": bool(float(yd) > 0.05),
+                }
+
     dt_qs = f"?date={date}" if date else ""
     return {
         "ticker": res["ticker"],
         "as_of_date": res["as_of_date"],
         "risk_data": res["risk_data"],
+        "vol_percentile_data": vol_percentile_data,
+        "realized_outcome": realized_outcome,
         "analog_data": res["analog_data"],
         "graph_data": {
             "sector": res["graph_data"].get("sector"),

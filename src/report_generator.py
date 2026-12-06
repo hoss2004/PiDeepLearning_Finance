@@ -324,7 +324,7 @@ def build_pdf_report(
     # ── Page 2: Section 4 - Causal Historical Analogs ─────────────────────────
     story.append(Paragraph("4. CAUSAL HISTORICAL ANALOGS (FAISS JOINT EMBEDDINGS)", sec_heading))
     story.append(Paragraph(
-        "Strict causality enforced: <i>analog_date &le; query_date - 20 trading days</i>. "
+        "Strict causality enforced: <i>analog_date &lt;= query_date - 20 trading days</i>. "
         "Same-ticker cooldown deduplication ensures no repeat cases within 20 trading days.",
         subtitle_style
     ))

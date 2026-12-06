@@ -150,7 +150,26 @@ class CandlestickYOLOAnnotator:
 
         # Filter strictly above threshold
         filtered = [d for d in detections if d["confidence"] >= min_conf]
-        return filtered
+
+        # Merge consecutive/overlapping same-pattern detections (within 2 bars)
+        merged: List[Dict[str, Any]] = []
+        for det in sorted(filtered, key=lambda x: (x["pattern_name"], x["index"])):
+            bar_start = max(0, det["index"] - det.get("candles", 1) + 1)
+            if merged and merged[-1]["base_name"] == det["pattern_name"] and bar_start <= merged[-1]["index"] + 2:
+                prev = merged[-1]
+                prev["index"] = max(prev["index"], det["index"])
+                prev["bar_start"] = min(prev["bar_start"], bar_start)
+                span = prev["index"] - prev["bar_start"] + 1
+                prev["candles"] = span
+                prev["confidence"] = max(prev["confidence"], det["confidence"])
+                prev["pattern_name"] = f"{prev['base_name']} Cluster ({span}d)" if span > 1 else prev["base_name"]
+            else:
+                merged.append({
+                    **det,
+                    "base_name": det["pattern_name"],
+                    "bar_start": bar_start,
+                })
+        return merged
 
     def annotate_chart(
         self,
@@ -216,7 +235,7 @@ class CandlestickYOLOAnnotator:
                 conf = det["confidence"]
 
                 # Pixel coordinates mapping snapped tightly to [min(Low), max(High)]
-                bar_start = max(0, idx - candles + 1)
+                bar_start = det.get("bar_start", max(0, idx - candles + 1))
                 span_df = df_win.iloc[bar_start:idx + 1]
                 span_low = float(span_df[l_col].min()) if not span_df.empty else p_min
                 span_high = float(span_df[h_col].max()) if not span_df.empty else p_max
