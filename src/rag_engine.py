@@ -101,7 +101,8 @@ class FinancialRAGEngine:
 
         # Load bge-m3 for query-time embedding
         # use_fp16=True halves VRAM usage; CPU inference is fast enough for 1 query
-        self._bge_model = BGEM3FlagModel('BAAI/bge-m3', use_fp16=True)
+        # BGE_M3_PATH : dossier local du modèle (évite que FlagEmbedding retélécharge tout le dépôt, ONNX compris, 2 Go)
+        self._bge_model = BGEM3FlagModel(os.environ.get('BGE_M3_PATH') or 'BAAI/bge-m3', use_fp16=True)
         self._use_faiss = True
 
         print(f"  [RAG] ✅ FAISS index loaded — {self._faiss_index.ntotal} vectors "

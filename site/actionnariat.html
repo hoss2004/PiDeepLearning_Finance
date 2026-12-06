@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Actionnariat et contagion — InvestIQ</title>
+<meta name="description" content="Qui détient qui à la Bourse de Tunis : actionnaires, filiales, conseils, prêts, avec leurs sources ; chocs de cours et leurs causes ; prévision de contagion entre sociétés liées ; assistant qui répond en citant les documents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=12">
+<style>
+  .ac-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+  .ac-tabs button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg2);font-size:14px;transition:background .25s,color .25s,border-color .25s}
+  .ac-tabs button:hover{color:#fff;border-color:rgba(185,166,255,.5)}
+  .ac-tabs button.on{background:#fff;color:#0b0912;border-color:#fff}
+  .ac-pane{display:none}.ac-pane.on{display:block}
+  .ac-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px;margin-bottom:18px}
+  .ac-in{background:#12101c;color:#f4f2fa;border:1px solid rgba(255,255,255,.14);border-radius:10px;height:42px;padding:0 14px;font-size:14px;min-width:0}
+  .ac-in:focus{outline:2px solid rgba(139,108,255,.6);outline-offset:1px}
+  .ac-in.grow{flex:1 1 240px}
+  .ac-sugg{position:relative;flex:1 1 280px}
+  .ac-sugg .ac-in{width:100%}
+  .ac-list{position:absolute;z-index:30;left:0;right:0;top:46px;background:#14111f;border:1px solid var(--line2);border-radius:12px;overflow:hidden;display:none;max-height:340px;overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .ac-list.on{display:block}
+  .ac-list button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 14px;font-size:14px;color:var(--fg)}
+  .ac-list button:hover,.ac-list button.sel{background:rgba(139,108,255,.16)}
+  .ac-list small{color:var(--muted);font-size:12px;white-space:nowrap}
+  .ac-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding:22px;margin-bottom:18px}
+  .ac-head h2{font-size:30px;font-weight:500;letter-spacing:-.02em;margin:6px 0 4px}
+  .ac-head .sub{color:var(--muted);font-size:13.5px}
+  .ac-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .ac-kpi{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .ac-kpi small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .ac-kpi strong{font-size:20px;font-weight:500}
+  .ac-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+  @media (max-width:980px){.ac-grid{grid-template-columns:1fr}}
+  .ac-card{padding:18px 18px 8px;margin-bottom:18px}
+  .ac-card h3{font-size:16px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .ac-card h3 .n{font-size:12px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .ac-card .note{margin-bottom:10px}
+  .ac-rows{list-style:none;margin:0;padding:0}
+  .ac-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+  .ac-rows li:first-child{border-top:0}
+  .ac-rows .who{font-size:14.5px}
+  .ac-rows .who a,.ac-link{color:#fff;text-decoration:none;border-bottom:1px dashed rgba(185,166,255,.5);cursor:pointer}
+  .ac-rows .who a:hover,.ac-link:hover{color:var(--accent2)}
+  .ac-rows .val{font-variant-numeric:tabular-nums;color:var(--accent2);font-size:14px;text-align:right}
+  .ac-rows .meta{grid-column:1/-1;font-size:12px;color:var(--muted)}
+  .ac-st{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin-left:6px;color:var(--fg2)}
+  .ac-st.now{color:var(--up);border-color:rgba(62,207,142,.35)}
+  .ac-st.ended{color:var(--down);border-color:rgba(255,107,94,.35)}
+  .ac-more{font-size:13px;color:var(--accent2);padding:8px 0 12px;cursor:pointer;background:none}
+  .ac-ev{font-size:12px;color:var(--dim)}
+  .ac-ev a{color:var(--accent2)}
+  .ac-tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .ac-tbl th,.ac-tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .ac-tbl th{color:var(--accent2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .ac-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ac-tbl-wrap{overflow-x:auto}
+  .up{color:var(--up)}.down{color:var(--down)}
+  .ac-chain{padding:16px;margin-bottom:12px}
+  .ac-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 6px}
+  .ac-node{padding:7px 12px;border-radius:10px;background:rgba(139,108,255,.14);border:1px solid rgba(139,108,255,.35);font-size:14px}
+  .ac-arrow{color:var(--muted);font-size:12px;max-width:260px}
+  .ac-fc{display:grid;grid-template-columns:minmax(0,1fr) 120px 150px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .ac-fc:first-of-type{border-top:0}
+  .ac-barline{height:8px;border-radius:999px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+  .ac-barline i{position:absolute;top:0;bottom:0;border-radius:999px}
+  .ac-range{font-size:12px;color:var(--muted);text-align:right}
+  .ac-slider{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+  .ac-slider input{flex:1;accent-color:#8b6cff}
+  .ac-slider b{min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+  .ac-chat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}
+  @media (max-width:900px){.ac-chat{grid-template-columns:1fr}}
+  .ac-convs{padding:14px;max-height:620px;overflow:auto}
+  .ac-convs button{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:10px;font-size:13px;color:var(--fg2)}
+  .ac-convs button:hover,.ac-convs button.on{background:rgba(139,108,255,.14);color:#fff}
+  .ac-msgs{padding:18px;min-height:380px;max-height:640px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+  .ac-q{align-self:flex-end;background:rgba(139,108,255,.2);border:1px solid rgba(139,108,255,.35);padding:10px 14px;border-radius:14px 14px 4px 14px;max-width:80%}
+  .ac-a{background:rgba(255,255,255,.03);border:1px solid var(--line);padding:14px 16px;border-radius:14px 14px 14px 4px;line-height:1.6;font-size:14.5px;overflow-x:auto}
+  .ac-a table{border-collapse:collapse;font-size:13px;margin:8px 0}.ac-a td,.ac-a th{border:1px solid var(--line);padding:4px 8px}
+  .ac-a pre{white-space:pre-wrap;font-family:inherit;margin:0}
+  .ac-a .ac-src{margin-top:10px;font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}
+  .ac-ask{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
+  .ac-wait{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}
+  .ac-wait i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:acp 1s infinite alternate}
+  @keyframes acp{to{opacity:.2;transform:scale(.6)}}
+  .ac-alert{padding:14px 16px;border-radius:12px;border:1px solid rgba(242,184,75,.4);color:var(--warn);background:rgba(242,184,75,.06);font-size:14px;margin-bottom:16px}
+</style>
+</head>
+<body data-page="actionnariat" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head" style="padding-bottom:6px">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><span>Marché</span><span>/</span><span class="mod-tag">Contagion par l'actionnariat · en ligne</span></div>
+    <h1 data-in>Qui détient qui, et qui <em>entraîne</em> qui.</h1>
+    <p class="lede" data-in>Le graphe des liens entre sociétés tunisiennes (actionnaires, filiales, conseils, prêts, commissaires aux comptes), chaque lien avec son document source. Quand une société cotée chute, voyez lesquelles peuvent suivre, et pourquoi.</p>
+    <p class="note" id="acData" data-in></p>
+  </div>
+</div>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div id="acAlert"></div>
+    <nav class="ac-tabs" role="tablist" aria-label="Outils du module">
+      <button role="tab" data-t="fiche" class="on">Fiche société</button>
+      <button role="tab" data-t="liens">Liens entre deux sociétés</button>
+      <button role="tab" data-t="contagion">Contagion</button>
+      <button role="tab" data-t="chocs">Chocs de cours</button>
+      <button role="tab" data-t="assistant">Assistant</button>
+    </nav>
+
+    <!-- Fiche -->
+    <div class="ac-pane on" id="p-fiche" role="tabpanel">
+      <div class="panel ac-bar">
+        <div class="ac-sugg" id="ficheSugg"><input class="ac-in" placeholder="Une société, une personne, un fonds… (ex. SFBT, Poulina, Castel)" aria-label="Rechercher une entité"></div>
+        <label class="note" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="ficheEnded"> liens terminés aussi</label>
+      </div>
+      <div class="chips" id="ficheEx" style="margin:-6px 0 18px"></div>
+      <div id="ficheRes"><div class="panel empty"><b>Choisissez une entité</b>Tapez un nom, une mnémonique ou un numéro RNE : les fautes de frappe passent.</div></div>
+    </div>
+
+    <!-- Liens entre deux -->
+    <div class="ac-pane" id="p-liens" role="tabpanel">
+      <div class="panel ac-bar">
+        <div class="ac-sugg" id="liensA"><input class="ac-in" placeholder="Première société (ex. SFBT)" aria-label="Première entité"></div>
+        <div class="ac-sugg" id="liensB"><input class="ac-in" placeholder="Seconde société (ex. BIAT)" aria-label="Seconde entité"></div>
+        <label class="note" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="liensPeople" checked> via des personnes</label>
+        <label class="note" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="liensFunds"> via des fonds</label>
+        <button class="btn btn-accent btn-sm" id="liensGo">Trouver les chemins</button>
+      </div>
+      <div id="liensRes"><div class="panel empty"><b>Comment deux sociétés sont-elles liées ?</b>Les plus courtes chaînes de liens (actionnariat, conseils, prêts…), chacune avec ses sources.</div></div>
+    </div>
+
+    <!-- Contagion -->
+    <div class="ac-pane" id="p-contagion" role="tabpanel">
+      <div class="panel ac-bar">
+        <div class="ac-sugg" id="contSugg"><input class="ac-in" placeholder="Société cotée qui bouge (ex. SFBT)" aria-label="Société cotée"></div>
+        <div class="ac-slider"><span class="note">Choc</span><input type="range" id="contShock" min="-30" max="30" step="1" value="-10" aria-label="Choc en pourcentage"><b id="contShockV">−10 %</b></div>
+        <button class="btn btn-accent btn-sm" id="contGo">Prévoir</button>
+      </div>
+      <div id="contRes"><div class="panel empty"><b>Si une société chute, qui suit ?</b>Les effets moyens mesurés sur les chocs de 2004 à 2026, par type de lien, avec un intervalle à 95 %. Plus bas : la recherche en profondeur des sociétés dont les difficultés peuvent l'atteindre.</div></div>
+    </div>
+
+    <!-- Chocs -->
+    <div class="ac-pane" id="p-chocs" role="tabpanel">
+      <div class="panel ac-bar">
+        <input class="ac-in grow" id="chocQ" placeholder="Filtrer par société" aria-label="Filtrer par société">
+        <div class="seg" id="chocDir"><button data-d="" class="on">Tous</button><button data-d="down">Baisses</button><button data-d="up">Hausses</button></div>
+        <select class="ac-in" id="chocCause" aria-label="Cause"><option value="">Toutes les causes</option></select>
+        <select class="ac-in" id="chocYear" aria-label="Année"><option value="">Toutes les années</option></select>
+      </div>
+      <div class="panel" style="padding:6px 8px"><div class="ac-tbl-wrap"><table class="ac-tbl" id="chocTbl"></table></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px"><span class="note" id="chocN"></span><span><button class="btn btn-ghost btn-sm" id="chocPrev">Précédent</button> <button class="btn btn-ghost btn-sm" id="chocNext">Suivant</button></span></div>
+      </div>
+    </div>
+
+    <!-- Assistant -->
+    <div class="ac-pane" id="p-assistant" role="tabpanel">
+      <div class="ac-chat">
+        <div class="panel ac-convs">
+          <button class="btn btn-solid btn-sm" id="chatNew" style="width:100%;text-align:center;margin-bottom:10px">Nouvelle conversation</button>
+          <label class="note" for="chatProfile">Moteur</label>
+          <select class="ac-in" id="chatProfile" style="width:100%;margin:6px 0 14px"></select>
+          <div id="chatList"></div>
+        </div>
+        <div class="panel" style="display:flex;flex-direction:column">
+          <div class="ac-msgs" id="chatMsgs"><div class="empty" style="margin:auto"><b>Posez une question</b>« Qui détient la SFBT ? », « Quels liens entre Poulina et la BH ? », « Si SFBT baisse de 10 %, qui est touché ? »</div></div>
+          <div class="chips" id="chatSugg" style="padding:0 14px"></div>
+          <form class="ac-ask" id="chatForm"><input class="ac-in grow" id="chatQ" placeholder="Votre question, en français ou en anglais" aria-label="Votre question"><button class="btn btn-accent btn-sm" id="chatGo">Envoyer</button><a class="btn btn-ghost btn-sm" id="chatPdf" style="display:none" target="_blank">PDF</a></form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="/static/commun.js?v=12"></script>
+<script src="/static/actionnariat.js?v=12"></script>
+</body>
+</html>

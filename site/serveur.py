@@ -31,6 +31,7 @@ import trading as tr  # noqa: E402
 import risk_router  # noqa: E402
 import macro_router  # noqa: E402
 import liquidite_router  # noqa: E402
+import ownership_router  # noqa: E402  (module 3 : contagion par l'actionnariat)
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -43,6 +44,7 @@ app = FastAPI(title="InvestIQ")
 app.include_router(risk_router.router)
 app.include_router(macro_router.router)
 app.include_router(liquidite_router.router)
+app.include_router(ownership_router.router)
 
 
 # --------------------------------------------------------------------------- #
@@ -545,3 +547,8 @@ def page_risk():
 @app.get("/macro")
 def page_macro():
     return _page("macro.html")
+
+
+@app.get("/actionnariat")
+def page_actionnariat():
+    return _page("actionnariat.html")

@@ -21,6 +21,7 @@ scikit-learn>=1.3.0
 joblib>=1.2.0
 faiss-cpu>=1.7.4
 networkx>=3.0
+rapidfuzz>=3.0           # module Actionnariat : noms tapés avec des fautes
 FlagEmbedding>=1.2.0
 
 # Visualization, PDF Reporting and Evaluation

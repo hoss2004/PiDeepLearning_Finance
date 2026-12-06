@@ -22,6 +22,7 @@ python -m uvicorn serveur:app --app-dir site --port 8600
 | Dividendes | `/dividendes` | recherche, fiche action (prévision 1 à 5 ans, fourchette, scénario, sources), suggestions, opportunités | en ligne |
 | Portefeuille | `/portefeuille` | ① décrire (LLM) ② calculer (Black-Litterman) ③ comprendre (explication vérifiée, veille des risques) ④ décider (retirer des actions, recalculer, investir ou non) | en ligne |
 | Marché | `/marche` | TUNINDEX et chaque action en bougies (TradingView Lightweight Charts), jour ou semaine, MM 20 / MM 50, volumes, plus haut / plus bas sur 1 an, volatilité, liquidité, dividende prévu. Données : `python telecharger_trading.py` les copie dans `data/trading/` | en ligne |
+| Actionnariat | `/actionnariat` | qui détient qui (13 567 entités, 53 073 liens datés et sourcés), chemins entre deux sociétés, prévision de contagion, chocs de cours et leur cause, assistant RAG à outils | en ligne |
 | Assistant | `/assistant` | RAG sur 33 637 extraits du CMF + Qwen local, sources à côté | en ligne, français |
 | Modules | `/module/1` à `/module/9` | objectif, modèles prévus, avancement, liens entre modules; estimation des délais de vente pour le module 2 | en développement |
 
@@ -52,6 +53,29 @@ python -m unittest discover -s site -p "test_*.py"
 Le modèle embarqué est daté du 27 octobre 2026 et couvre 71 actions. Les résultats sont des estimations,
 pas des garanties d'exécution ou des conseils d'investissement. L'analyse IA utilise par défaut le modèle
 local `gemma3:4b`; il peut être remplacé avec la variable d'environnement `OLLAMA_MODEL`.
+
+## Module 3 — contagion par l'actionnariat
+
+Ce module vient de l'app Django `bourse_web/ownership` (branche Amine), portée en FastAPI : le moteur
+(`site/ownership/engine/`, Python pur) est repris tel quel ; les vues, modèles et templates Django sont remplacés par
+`site/ownership_router.py` (routes JSON sous `/api/actionnariat/…`) et la page `actionnariat.html`
+(+ `static/actionnariat.js`). Les conversations de l'assistant, autrefois en base Django, sont des fichiers JSON dans
+`data/ownership_conversations/`.
+
+- **Données** : le dossier `data/ownership/` (graphe, cours, chocs, contagion ; environ 86 Mo), dans la branche Amine
+  sous `bourse_web/data/ownership/` : `python telecharger_actionnariat.py` les copie dans `data/ownership/`
+  (ajoutez `--documents` pour l'index plein texte). Autre emplacement possible avec la variable `OWNERSHIP_DATA_DIR`.
+  L'index plein texte `data/ownership/ask/docs.sqlite` (135 Mo, Git LFS) est facultatif : sans lui, l'assistant
+  répond à partir du graphe sans chercher dans le texte des documents.
+- **Assistant** : profil `gpu` (Ollama local, modèle `ASK_MODEL`, par défaut `qwen3.5:4b`), `cloud` (clé gratuite
+  `GROQ_API_KEY` dans `.env`) ou `none` (sans IA, par mots-clés). Par défaut : `gpu` si Ollama répond.
+- **Collecteur hebdomadaire** (`site/ownership/collector/`) : copié pour garder le code d'Amine, mais la commande
+  Django `ownership_update` n'est pas portée ; il tourne sous Linux sur le serveur qui met les données à jour.
+- Bibliothèque en plus : `rapidfuzz` (noms tapés avec des fautes).
+
+Routes : `etat`, `recherche?q=`, `societes`, `entite?id=`, `entite/liens`, `entite/cours`, `entite/registre`,
+`connexions?a=&b=`, `paires`, `chocs`, `prevision?company=&shock=`, `exposition?company=`, `documents?q=`,
+`conversations` (GET, POST), `conversations/{id}` (GET, POST), `conversations/{id}/pdf`.
 
 ## Prévision sur plusieurs années
 

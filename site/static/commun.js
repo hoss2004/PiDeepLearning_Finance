@@ -41,11 +41,11 @@
      apporte: ['Comparer les chances de vente sur 1, 5 et 10 séances', 'Repérer les positions les plus lentes et leur impact potentiel'],
      nourrit: [7], deja: 'Analyse de liquidité disponible localement pour 71 actions, à partir du modèle BVMT du 27 octobre 2026.'},
     {n: 3, pilier: 'Marché', titre: 'Contagion par l\'actionnariat', court: 'Liens d\'actionnariat',
-     etat: 'dev', etat_txt: 'En développement',
+     etat: 'ok', etat_txt: 'En ligne', lien: '/actionnariat',
      objectif: 'Détecter les risques de contagion financière qui passent par les liens d\'actionnariat entre sociétés cotées.',
-     modeles: ['Graph Attention Network (GAT) sur le graphe d\'actionnariat', 'Graph Convolutional Network (GCN) comme référence', 'Temporal Relational Ranking pour les signaux de flux'],
-     apporte: ['Voir quelles sociétés sont liées par leurs actionnaires', 'Être alerté quand une difficulté peut se propager'],
-     nourrit: [7]},
+     modeles: ['Graphe de 13 567 entités et 53 073 liens datés (BVMT, CMF, JORT, rapports annuels lus par LLM)', 'Étude d\'événements sur les chocs 2004–2026 : part transmise selon le type de lien', 'Cause de chaque choc lue par un LLM dans les documents du jour, citation vérifiée', 'Assistant RAG à outils (Ollama ou Groq) qui cite ses sources'],
+     apporte: ['Voir qui détient qui, avec le document qui le prouve', 'Prévoir l\'effet d\'une chute sur les sociétés cotées liées', 'Comprendre pourquoi un cours a bougé'],
+     nourrit: [7], deja: 'La page Actionnariat est en ligne : fiche de chaque société, chemins entre deux sociétés, prévision de contagion, chocs de cours et assistant.'},
     {n: 4, pilier: 'Marché', titre: 'Macroéconomie et signaux de la BCT', court: 'Macro BCT',
      etat: 'ok', etat_txt: 'En ligne', lien: '/macro',
      objectif: 'Suivre les changements macroéconomiques et les signaux de la Banque centrale de Tunisie.',
@@ -114,7 +114,7 @@
 
   /* ---------------- En-tête et pied de page ---------------- */
   const PAGES = [['/', 'Accueil'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/marche', 'Marché'], ['/module/2', 'Liquidité'], ['/assistant', 'Assistant'],
+                 ['/marche', 'Marché'], ['/module/2', 'Liquidité'], ['/actionnariat', 'Actionnariat'], ['/assistant', 'Assistant'],
                  ['/risk', 'Risque IA'], ['/macro', 'Macro BCT'], ['/#plateforme', 'Modules']];
   function entete() {
     const h = $('#header'); if (!h) return;
@@ -143,7 +143,7 @@
     const f = $('#footer'); if (!f) return;
     f.innerHTML = `<div class="wrap"><div class="cols">
       <div><a href="/" class="logo">${logo} InvestIQ</a><p style="margin-top:14px;max-width:30ch;color:var(--muted)">Comprendre la Bourse de Tunis avant d'investir. Projet Smart Investment.</p></div>
-      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li><li><a href="/macro">Analyser la macro (BCT)</a></li></ul></div>
+      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li><li><a href="/macro">Analyser la macro (BCT)</a></li><li><a href="/actionnariat">Explorer l'actionnariat</a></li></ul></div>
       <div><h5>Modules</h5><ul>${MODULES.slice(0, 5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
       <div><h5>&nbsp;</h5><ul>${MODULES.slice(5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
     </div><div class="base"><span>InvestIQ informe, il ne conseille pas. La décision d'investir vous appartient.</span><span>Sources : BVMT · CMF · BCT · cours au <span id="dateCours">31/12/2025</span></span></div></div>`;
