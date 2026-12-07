@@ -1,70 +1,72 @@
 <div align="center">
-  <img src="docs/assets/investiq-logo.svg" alt="Logo InvestIQ : trois barres montantes, violet, lavande et blanc" width="88" height="88" />
-  <h1>InvestIQ · Bourse de Tunis</h1>
-  <p><strong>Comprendre une action avant d'investir.</strong></p>
-  <p>Dividendes, marché, liquidité, actionnariat, risque et économie de la BVMT<br/>réunis dans une seule application, avec un assistant qui cite ses sources.</p>
+  <img src="docs/assets/investiq-logo.svg" alt="InvestIQ logo: three rising bars in violet, lavender and white" width="88" height="88" />
+  <h1>InvestIQ · Tunis Stock Exchange</h1>
+  <p><strong>Understand a stock before you invest.</strong></p>
+  <p>Dividends, market, liquidity, ownership, risk and the economy of the BVMT<br/>in a single application, with an assistant that cites its sources.</p>
 </div>
 
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.11-3b5b7a?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-site%20local-2f6f62?logo=fastapi&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-local%20site-2f6f62?logo=fastapi&logoColor=white)
 ![LLM](https://img.shields.io/badge/LLM-Gemini%20%C2%B7%20Qwen%20(Ollama)-5b4a8a)
-![Langues](https://img.shields.io/badge/Langues-FR%20%C2%B7%20EN%20%C2%B7%20AR%20%C2%B7%20Derja-6b5a3a)
+![Languages](https://img.shields.io/badge/Languages-FR%20%C2%B7%20EN%20%C2%B7%20AR%20%C2%B7%20Derja-6b5a3a)
 
-[Explorer](#ce-que-fait-investiq) · [Architecture](#architecture) · [Lancer en local](#lancer-en-local) · [Vérification](#vérification) · [Documentation](#documentation)
+[Explore](#what-investiq-does) · [Architecture](#architecture) · [Run locally](#run-locally) · [Verification](#verification) · [Documentation](#documentation)
 
 </div>
 
 ---
 
-InvestIQ répond à trois questions qu'un épargnant se pose sur une action de la Bourse de Tunis : **combien va-t-elle me rapporter ?**, **pourrai-je la revendre ?** et **qu'est-ce qui pourrait la faire chuter ?**
+InvestIQ answers three questions a saver asks about a stock listed on the Tunis Stock Exchange: **how much will it pay me?**, **will I be able to sell it?** and **what could make it fall?**
 
-Les chiffres viennent de calculs réels : modèle de dividende entraîné sur les bulletins du CMF (2016–2025), optimisation Black-Litterman, simulation de liquidité sur les volumes BVMT, graphe d'actionnariat daté et sourcé, modèle de risque à 20 séances, lecture de PDF par LayoutLMv3. Les LLM (Gemini, ou Qwen en local via Ollama) **rédigent** les explications à partir de ces chiffres ; ils ne les inventent pas, et plusieurs modules vérifient que chaque nombre du texte figure dans les données.
+The numbers come from real computations: a dividend model trained on CMF bulletins (2016–2025), Black-Litterman optimisation, a liquidity simulation on BVMT volumes, a dated and sourced ownership graph, a 20-session risk model, and PDF reading with LayoutLMv3. The LLMs (Gemini, or Qwen locally through Ollama) **write** the explanations from those numbers; they do not invent them, and several modules check that every number in the text appears in the data.
 
-**InvestIQ informe, il ne conseille pas : il ne passe aucun ordre.** Le bouton « J'investis » télécharge un ordre d'achat en CSV, rien de plus.
+**InvestIQ informs, it does not advise, and it places no orders.** The "J'investis" (I invest) button downloads a buy order as a CSV file, nothing more.
 
-## Ce que fait InvestIQ
+## What InvestIQ does
 
-| Page | Adresse | Ce que vous pouvez faire |
+| Page | Address | What you can do |
 | :--- | :--- | :--- |
-| **Accueil** | `/` | Chercher une action, voir les dividendes prévus en direct, parcourir la plateforme. |
-| **Marché** | `/marche` | TUNINDEX et chaque action en bougies (jour / semaine), MM 20 / MM 50, volumes, plus haut / plus bas sur un an. |
-| **Fiche 360°** | `/action/<isin>` | Tous les modules sur une action : dividende, liquidité, risque, actionnariat, contagion, chocs, avec une synthèse. |
-| **Dividendes** | `/dividendes` | Dividende prévu de 1 à 5 ans avec une fourchette, la phrase du bulletin qui prouve chaque dividende passé, un scénario de croissance. |
-| **Portefeuille** | `/portefeuille` | Décrire son objectif avec ses mots, calculer la répartition (Black-Litterman), comprendre, retirer des actions, décider. |
-| **Risque IA** | `/risk` | Risque à 20 séances, figures de chandeliers vérifiées et contexte des opérations sur titres, pour 15 actions liquides. |
-| **Rapports** | `/documents` | Déposer le PDF d'indicateurs trimestriels d'une société : chiffres clés vérifiés, explication simple, tableau CSV, page annotée. |
-| **Actionnariat** | `/actionnariat` | Qui détient qui (13 567 entités, 53 073 liens datés et sourcés), chemins entre deux sociétés, prévision de contagion, chocs de cours et leur cause. |
-| **Économie** | `/macro` | Questions sur l'économie tunisienne, vérifiées dans le Rapport Annuel 2025 de la BCT, et synthèse PDF. |
-| **Liquidité** | `/module/2` | Délai et chances de revendre une position sous 1, 5 et 10 séances (71 actions). |
-| **Assistant** | panneau sur toutes les pages | Une question en français, anglais, arabe ou derja : il choisit le bon module, affiche ses chiffres et cite ses sources. |
-| **Plateforme** | `/#plateforme`, `/module/<n>` | Les 9 outils, leur méthode et leur état (7 disponibles, 2 à venir : sentiment des médias, filtre charia et ESG). |
+| **Home** | `/` | Search for a stock, see forecast dividends live, browse the platform. |
+| **Market** | `/marche` | TUNINDEX and every stock as candlesticks (daily / weekly), 20 and 50 moving averages, volumes, one-year high / low. |
+| **360° sheet** | `/action/<isin>` | Every module for one stock: dividend, liquidity, risk, ownership, contagion, shocks, with a summary. |
+| **Dividends** | `/dividendes` | Forecast dividend from 1 to 5 years with a range, the bulletin sentence that proves each past dividend, a growth scenario. |
+| **Portfolio** | `/portefeuille` | Describe your goal in your own words, compute the allocation (Black-Litterman), understand it, remove stocks, decide. |
+| **AI Risk** | `/risk` | 20-session risk, verified candlestick patterns and corporate-action context, for 15 liquid stocks. |
+| **Reports** | `/documents` | Upload a company's quarterly indicators PDF: verified key figures, plain explanation, CSV table, annotated page. |
+| **Ownership** | `/actionnariat` | Who owns whom (13,567 entities, 53,073 dated and sourced links), paths between two companies, contagion forecast, price shocks and their cause. |
+| **Economy** | `/macro` | Questions about the Tunisian economy, checked against the 2025 BCT Annual Report, with a PDF summary. |
+| **Liquidity** | `/module/2` | Time and chances of selling a position within 1, 5 and 10 sessions (71 stocks). |
+| **Assistant** | panel on every page | A question in French, English, Arabic or Derja: it picks the right module, shows its numbers and cites its sources. |
+| **Platform** | `/#plateforme`, `/module/<n>` | The 9 tools, their method and status (7 available, 2 coming: media sentiment, Sharia and ESG screening). |
 
-Toutes les pages partagent le même en-tête : langue **FR · EN · ع** (l'arabe passe la mise en page de droite à gauche), **thème clair ou sombre** mémorisé, et le bouton de l'assistant. La sélection d'actions (« Ajouter au portefeuille ») suit l'utilisateur d'une page à l'autre.
+Every page shares the same header: language **FR · EN · ع** (Arabic switches the layout to right-to-left), a remembered **light or dark theme**, and the assistant button. The stock selection ("Add to portfolio") follows the user from page to page.
 
-### Un parcours en quatre gestes
+The site's interface is in French by default; English and Arabic are one click away.
 
-1. **Chercher** — tapez « SFBT » dans l'accueil : la fiche 360° résume dividende, liquidité, risque et actionnariat.
-2. **Comparer** — la page Dividendes classe les actions par rendement prévu, face au taux sans risque (TMM 7,5 %).
-3. **Répartir** — écrivez « 10 000 DT, prudent, je veux des dividendes » : le LLM traduit la demande, Black-Litterman calcule les parts.
-4. **Décider** — retirez les actions que vous refusez, recalculez, puis investissez ou non.
+### A walkthrough in four steps
 
-> **Les preuves d'abord.** Un dividende prévu n'est pas un dividende promis, une probabilité de revente n'est pas une garantie d'exécution, et un risque « faible » n'est pas une absence de risque. Chaque chiffre affiché vient d'un modèle ou d'un document daté ; le texte de l'IA ne fait que l'expliquer.
+1. **Search** — type "SFBT" on the home page: the 360° sheet summarises dividend, liquidity, risk and ownership.
+2. **Compare** — the Dividends page ranks stocks by forecast yield, against the risk-free rate (TMM 7.5 %).
+3. **Allocate** — write "10,000 TND, cautious, I want dividends": the LLM translates the request, Black-Litterman computes the weights.
+4. **Decide** — remove the stocks you reject, recompute, then invest or not.
+
+> **Evidence first.** A forecast dividend is not a promised dividend, a probability of selling is not a guarantee of execution, and a "low" risk is not an absence of risk. Every number on screen comes from a model or a dated document; the AI's text only explains it.
 
 ## Architecture
 
-### L'application et ses services
+### The application and its services
 
 ```mermaid
 flowchart TB
-  U["Navigateur<br/>pages HTML + static/*.js<br/>FR · EN · AR · clair / sombre"]:::shell
+  U["Browser<br/>HTML pages + static/*.js<br/>FR · EN · AR · light / dark"]:::shell
   S["serveur.py<br/>FastAPI · uvicorn · port 8600"]:::shell
 
-  subgraph R["Routeurs"]
-    H["hub_router<br/>/api/chat · /api/hub/*<br/>assistant unique"]:::hub
-    D["moteur (demo/)<br/>/api/action · /api/portefeuille<br/>dividendes · Black-Litterman"]:::rendement
-    T["trading.py<br/>/api/marche/*<br/>cours en bougies"]:::marche
+  subgraph R["Routers"]
+    H["hub_router<br/>/api/chat · /api/hub/*<br/>single assistant"]:::hub
+    D["engine (demo/)<br/>/api/action · /api/portefeuille<br/>dividends · Black-Litterman"]:::rendement
+    T["trading.py<br/>/api/marche/*<br/>candlestick prices"]:::marche
     L["liquidite_router<br/>/api/liquidite/*"]:::marche
     O["ownership_router<br/>/api/actionnariat/*"]:::marche
     K["risk_router<br/>/api/risk/*"]:::marche
@@ -72,26 +74,26 @@ flowchart TB
     P["documents_router<br/>/api/documents/*<br/>LayoutLMv3"]:::docs
   end
 
-  subgraph DATA["Données locales · data/"]
-    DF[("dividende-final<br/>modèle retenu, prévisions")]:::rendement
-    RG[("rag<br/>33 637 extraits CMF, FAISS")]:::rendement
-    TR[("trading · clean-data<br/>cours 2010–2026")]:::marche
-    OW[("ownership<br/>graphe, chocs, contagion")]:::marche
+  subgraph DATA["Local data · data/"]
+    DF[("dividende-final<br/>selected model, forecasts")]:::rendement
+    RG[("rag<br/>33,637 CMF extracts, FAISS")]:::rendement
+    TR[("trading · clean-data<br/>prices 2010–2026")]:::marche
+    OW[("ownership<br/>graph, shocks, contagion")]:::marche
   end
 
-  G["Gemini API<br/>derja · arabe · rédaction"]:::llm
-  Q["Ollama local<br/>Qwen · port 11434"]:::llm
+  G["Gemini API<br/>Derja · Arabic · writing"]:::llm
+  Q["Local Ollama<br/>Qwen · port 11434"]:::llm
 
   U -->|"pages + JSON"| S
   S --> H & D & T & L & O & K & M & P
-  H -->|"faits des modules"| D & T & L & O & K
+  H -->|"module facts"| D & T & L & O & K
   D --> DF & RG
   T --> TR
   L --> TR
   O --> OW
-  H -->|"rédige"| G
-  H -->|"rédige"| Q
-  P -->|"explication vérifiée"| G
+  H -->|"writes"| G
+  H -->|"writes"| Q
+  P -->|"verified explanation"| G
 
   classDef shell fill:#12243a,stroke:#758da8,color:#f1f5f9
   classDef hub fill:#2a1f45,stroke:#b9a6ff,color:#f3efff
@@ -103,51 +105,51 @@ flowchart TB
   style DATA fill:#0e1726,stroke:#53657a,color:#cad5e2
 ```
 
-Le schéma est **logique** : tout tourne dans un seul processus Python (`site/serveur.py`), qui monte chaque routeur. Les données sont des fichiers locaux sous `data/` ; il n'y a pas de base de données serveur. Gemini est le seul service externe, et il est facultatif.
+The diagram is **logical**: everything runs in a single Python process (`site/serveur.py`) that mounts each router. The data are local files under `data/`; there is no database server. Gemini is the only external service, and it is optional.
 
-| Frontière | Responsabilité réelle |
+| Boundary | Actual responsibility |
 | :--- | :--- |
-| **Navigateur** | Affichage, traduction (dictionnaire FR / EN / AR), thème, sélection d'actions. Aucune clé, aucun calcul de modèle. |
-| **Routeurs FastAPI** | Tous les calculs : prévisions, optimisation, simulations, graphe, lecture de PDF. |
-| **`hub_router`** | Comprend la question, choisit le module, rassemble ses chiffres, demande au LLM de les rédiger. |
-| **LLM** | Rédaction et compréhension de la langue. Jamais source d'un chiffre. |
+| **Browser** | Display, translation (FR / EN / AR dictionary), theme, stock selection. No keys, no model computation. |
+| **FastAPI routers** | All computation: forecasts, optimisation, simulations, graph, PDF reading. |
+| **`hub_router`** | Understands the question, picks the module, gathers its numbers, asks the LLM to write them up. |
+| **LLM** | Writing and language understanding. Never the source of a number. |
 
-### Une question à l'assistant
+### A question to the assistant
 
 ```mermaid
 sequenceDiagram
-  actor V as Visiteur
+  actor V as Visitor
   participant C as chat.js
   participant H as hub_router (/api/chat)
-  participant Mo as Module (dividendes, marché, liquidité…)
-  participant LLM as Gemini ou Qwen
+  participant Mo as Module (dividends, market, liquidity…)
+  participant LLM as Gemini or Qwen
 
-  V->>C: « chkoun ymalk Poulina ? »
+  V->>C: "chkoun ymalk Poulina?"
   C->>H: POST /api/chat
-  H->>H: détecter la langue (fr · en · ar · derja)
-  H->>Mo: chiffres et sources de la société
-  Mo-->>H: faits datés
-  H-->>C: événements route · etape · carte · sources
-  H->>LLM: faits + consigne dans la langue du visiteur
-  loop réponse en flux (NDJSON)
-    LLM-->>H: texte
-    H-->>C: événement texte
+  H->>H: detect the language (fr · en · ar · derja)
+  H->>Mo: the company's numbers and sources
+  Mo-->>H: dated facts
+  H-->>C: events route · etape · carte · sources
+  H->>LLM: facts + instruction in the visitor's language
+  loop streamed answer (NDJSON)
+    LLM-->>H: text
+    H-->>C: texte event
   end
-  H-->>C: événement fin (durée)
-  Note over H,LLM: Derja et arabe → Gemini si une clé existe, sinon Qwen via Ollama
+  H-->>C: fin event (duration)
+  Note over H,LLM: Derja and Arabic → Gemini if a key exists, otherwise Qwen through Ollama
 ```
 
-Les cartes de chiffres et les sources arrivent **avant** le texte de l'IA : la réponse reste lisible même si le LLM est indisponible. `INVESTIQ_LLM=gemini` ou `ollama` force un moteur pour toutes les langues.
+The number cards and the sources arrive **before** the AI's text: the answer stays readable even when the LLM is unavailable. `INVESTIQ_LLM=gemini` or `ollama` forces one engine for every language.
 
-### Lire un rapport trimestriel
+### Reading a quarterly report
 
 ```mermaid
 flowchart LR
-  subgraph A["1 · Lire et vérifier"]
-    F["PDF déposé"] --> LM["LayoutLMv3<br/>lignes, colonnes, chiffres"] --> RC["règles comptables<br/>sommes = totaux"]
+  subgraph A["1 · Read and check"]
+    F["Uploaded PDF"] --> LM["LayoutLMv3<br/>rows, columns, numbers"] --> RC["accounting rules<br/>sums = totals"]
   end
-  subgraph B["2 · Expliquer"]
-    RC --> EX["explication calculée<br/>sans IA"] --> LV["LLM facultatif<br/>chaque nombre vérifié"]
+  subgraph B["2 · Explain"]
+    RC --> EX["computed explanation<br/>no AI"] --> LV["optional LLM<br/>every number checked"]
   end
   A --> B
   classDef docs fill:#303238,stroke:#d8d2c4,color:#f7f4eb
@@ -158,22 +160,22 @@ flowchart LR
   style B fill:#0e1726,stroke:#53657a,color:#cad5e2
 ```
 
-Sans clé LLM, l'explication est entièrement calculée. Avec une clé, le texte rédigé est rejeté s'il contient un nombre absent du rapport. Détails : [module1_disclosure/README.md](module1_disclosure/README.md).
+Without an LLM key, the explanation is fully computed. With a key, the written text is rejected if it contains a number that is not in the report. Details: [module1_disclosure/README.md](module1_disclosure/README.md).
 
-## Lancer en local
+## Run locally
 
-**Prérequis** : Python **3.11** (testé avec 3.11.0), Git LFS. Facultatif : [Ollama](https://ollama.com) pour l'assistant hors ligne, une clé Gemini pour la derja et l'arabe.
+**Requirements**: Python **3.11** (tested with 3.11.0), Git LFS. Optional: [Ollama](https://ollama.com) for the offline assistant, a Gemini key for Derja and Arabic.
 
-Depuis la racine du dépôt :
+From the repository root:
 
 ```powershell
 python -m uvicorn serveur:app --app-dir site --port 8600
 ```
 
-Puis ouvrir **[http://127.0.0.1:8600](http://127.0.0.1:8600)**. Le serveur charge les modèles au démarrage ; le RAG des bulletins est prêt environ une minute plus tard. Il ne télécharge rien et n'appelle aucun service tant qu'on ne pose pas de question à l'assistant.
+Then open **[http://127.0.0.1:8600](http://127.0.0.1:8600)**. The server loads the models at startup; the bulletin RAG is ready about a minute later. It downloads nothing and calls no service until someone asks the assistant a question.
 
 <details>
-<summary><strong>Première installation</strong></summary>
+<summary><strong>First install</strong></summary>
 
 ```powershell
 git clone https://github.com/hoss2004/PiDeepLearning_Finance.git
@@ -183,9 +185,9 @@ git lfs pull
 python -m pip install -r requirements.txt
 ```
 
-`requirements.txt` couvre aussi les notebooks (torch, PaddleOCR…). Pour le site et la démo seuls, `demo/requirements-demo.txt` suffit, avec `rapidfuzz`, `pymupdf`, `transformers`, `httpx` et `google-genai` en plus.
+`requirements.txt` also covers the notebooks (torch, PaddleOCR…). For the site and the demo alone, `demo/requirements-demo.txt` is enough, plus `rapidfuzz`, `pymupdf`, `transformers`, `httpx` and `google-genai`.
 
-Modèles locaux, une seule fois :
+Local models, once:
 
 ```powershell
 python telecharger_disclosure.py
@@ -193,129 +195,129 @@ ollama pull qwen2.5:3b
 ollama pull bge-m3
 ```
 
-`telecharger_disclosure.py` copie le modèle LayoutLMv3 de la page Rapports (environ 480 Mo, Hugging Face). Les données de `data/` sont déjà dans le dépôt ; `telecharger_donnees.py` (Kaggle) et `telecharger_actionnariat.py` ne servent qu'à les régénérer.
+`telecharger_disclosure.py` fetches the LayoutLMv3 model used by the Reports page (about 480 MB, Hugging Face). The data in `data/` are already in the repository; `telecharger_donnees.py` (Kaggle) and `telecharger_actionnariat.py` are only needed to regenerate them.
 
 </details>
 
 <details>
-<summary><strong>Lancement manuel en plusieurs terminaux</strong></summary>
+<summary><strong>Manual start in several terminals</strong></summary>
 
-**Terminal 1** — Ollama (si l'application de bureau ne tourne pas déjà) :
+**Terminal 1** — Ollama (if the desktop app is not already running):
 
 ```powershell
 ollama serve
 ```
 
-**Terminal 2** — le site :
+**Terminal 2** — the site:
 
 ```powershell
 python -m uvicorn serveur:app --app-dir site --port 8600
 ```
 
-Sous macOS ou Linux, les mêmes commandes fonctionnent dans un terminal bash.
+On macOS or Linux, the same commands work in a bash terminal.
 
 </details>
 
 ### Ports
 
-| Service | Port local | Route de santé ou d'entrée |
+| Service | Local port | Health or entry route |
 | :--- | :---: | :--- |
-| Site InvestIQ (FastAPI) | `8600` | `/`, `/api/assistant/etat` |
-| Page Rapports | `8600` | `/api/documents/etat` |
-| Économie (BCT) | `8600` | `/api/macro/etat` |
-| Actionnariat | `8600` | `/api/actionnariat/etat` |
+| InvestIQ site (FastAPI) | `8600` | `/`, `/api/assistant/etat` |
+| Reports page | `8600` | `/api/documents/etat` |
+| Economy (BCT) | `8600` | `/api/macro/etat` |
+| Ownership | `8600` | `/api/actionnariat/etat` |
 | Ollama | `11434` | `/api/tags` |
 
 ## Configuration
 
-Le serveur lit `site/.env`, puis `.env` à la racine. Une variable déjà définie dans l'environnement est prioritaire.
+The server reads `site/.env`, then `.env` at the root. A variable already set in the environment wins.
 
 ```text
-variable d'environnement  >  site/.env  >  .env (racine)  >  valeur par défaut du code
+environment variable  >  site/.env  >  .env (root)  >  default in the code
 ```
 
-| Variable | Rôle |
+| Variable | Role |
 | :--- | :--- |
-| `GEMINI_API_KEY` ou `GOOGLE_API_KEY` | Active Gemini pour la derja, l'arabe, l'analyse IA de la liquidité et la rédaction des rapports. |
-| `GEMINI_MODEL` | Modèle Gemini essayé en premier ; les suivants servent de repli s'il est saturé. |
-| `INVESTIQ_LLM` | `gemini` ou `ollama` : force le moteur de l'assistant pour toutes les langues. |
-| `OLLAMA_MODEL` | Modèle Ollama de l'analyse IA de la liquidité (défaut `gemma3:4b`). |
-| `ASK_MODEL` · `OWNERSHIP_ASSISTANT_PROFILE` | Assistant Actionnariat : modèle Ollama (défaut `qwen3.5:4b`) et profil `gpu`, `cloud` ou `none`. |
-| `GROQ_API_KEY` | Profil `cloud` de l'assistant Actionnariat. |
-| `LLM_API_KEY` · `LLM_BASE_URL` · `LLM_MODEL` | Page Rapports : autre LLM au format OpenAI. Sans eux, la clé Gemini du site est utilisée. |
-| `DISCLOSURE_MODELE` · `OWNERSHIP_DATA_DIR` · `BGE_M3_PATH` | Autres emplacements pour le modèle LayoutLMv3, les données d'actionnariat et le modèle bge-m3. |
+| `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Enables Gemini for Derja, Arabic, the AI liquidity analysis and report writing. |
+| `GEMINI_MODEL` | Gemini model tried first; the next ones are fallbacks when it is saturated. |
+| `INVESTIQ_LLM` | `gemini` or `ollama`: forces the assistant's engine for every language. |
+| `OLLAMA_MODEL` | Ollama model for the AI liquidity analysis (default `gemma3:4b`). |
+| `ASK_MODEL` · `OWNERSHIP_ASSISTANT_PROFILE` | Ownership assistant: Ollama model (default `qwen3.5:4b`) and profile `gpu`, `cloud` or `none`. |
+| `GROQ_API_KEY` | `cloud` profile of the Ownership assistant. |
+| `LLM_API_KEY` · `LLM_BASE_URL` · `LLM_MODEL` | Reports page: another OpenAI-compatible LLM. Without them, the site's Gemini key is used. |
+| `DISCLOSURE_MODELE` · `OWNERSHIP_DATA_DIR` · `BGE_M3_PATH` | Other locations for the LayoutLMv3 model, the ownership data and the bge-m3 model. |
 
-Les clés restent côté serveur : le navigateur ne les voit jamais. `.env` est exclu du dépôt par `.gitignore`.
+Keys stay on the server: the browser never sees them. `.env` is excluded from the repository by `.gitignore`.
 
-> **Coût.** Chaque question en derja ou en arabe, chaque analyse IA de liquidité et chaque rapport rédigé appellent l'API Gemini, soumise aux quotas de votre clé. Sans clé, tout fonctionne avec Ollama ou en mode calculé.
+> **Cost.** Every question in Derja or Arabic, every AI liquidity analysis and every written report calls the Gemini API, subject to your key's quotas. Without a key, everything works with Ollama or in computed mode.
 
-## Données et fichiers locaux
+## Data and local files
 
-| Emplacement | Ce qu'il contient |
+| Location | What it holds |
 | :--- | :--- |
-| `data/dividende-final/` | Dividendes votés, modèle retenu (gradient boosting), prévisions, réponses du LLM (13 Mo). |
-| `data/rag/` | 33 637 extraits des bulletins du CMF, index FAISS et vecteurs (110 Mo). |
-| `data/trading/` · `data/clean-data/` | Cours et volumes 2010–2026, panel de marché nettoyé. |
-| `data/ownership/` | Graphe d'actionnariat, cours, chocs et contagion (79 Mo). L'index plein texte `ask/docs.sqlite` (135 Mo) passe par Git LFS. |
-| `data/ownership_conversations/` | Conversations enregistrées de l'assistant Actionnariat. |
-| `site/liquidite_data/` | Modèle de liquidité du 27 octobre 2026 (71 actions). |
-| Navigateur | Langue, thème, sélection d'actions (`localStorage`) et historique du chat (`sessionStorage`). |
+| `data/dividende-final/` | Voted dividends, selected model (gradient boosting), forecasts, LLM answers (13 MB). |
+| `data/rag/` | 33,637 extracts from CMF bulletins, FAISS index and vectors (110 MB). |
+| `data/trading/` · `data/clean-data/` | Prices and volumes 2010–2026, cleaned market panel. |
+| `data/ownership/` | Ownership graph, prices, shocks and contagion (79 MB). The full-text index `ask/docs.sqlite` (135 MB) goes through Git LFS. |
+| `data/ownership_conversations/` | Saved conversations of the Ownership assistant. |
+| `site/liquidite_data/` | Liquidity model of 27 October 2026 (71 stocks). |
+| Browser | Language, theme, stock selection (`localStorage`) and chat history (`sessionStorage`). |
 
-**Jamais dans le dépôt** : `.env`, `kaggle.json`, jetons d'accès, le modèle LayoutLMv3 (`module1_disclosure/modele_disclosure_reader/`) et les modèles Ollama.
+**Never in the repository**: `.env`, `kaggle.json`, access tokens, the LayoutLMv3 model (`module1_disclosure/modele_disclosure_reader/`) and the Ollama models.
 
-## Vérification
+## Verification
 
-**Base enregistrée le 7 décembre 2026 : 5 tests unitaires passent** (module Liquidité). Ce n'est ni une mesure de couverture ni une certification.
+**Baseline recorded on 7 December 2026: 5 unit tests pass** (Liquidity module). This is neither a coverage measure nor a certification.
 
-| Vérification | Résultat enregistré | Commande |
+| Check | Recorded result | Command |
 | :--- | :--- | :--- |
-| Tests unitaires du site | **5 / 5 OK** (7 déc. 2026) | `python -m unittest discover -s site -p "test_*.py"` |
-| Parcours des routes de l'API | **38 / 38 en 200** (7 déc. 2026, script local hors dépôt) | — |
-| Page Rapports sur un vrai PDF | **13 indicateurs lus**, fiabilité élevée (SFBT, T3 2026) | `POST /api/documents/analyser` |
+| Site unit tests | **5 / 5 OK** (7 Dec 2026) | `python -m unittest discover -s site -p "test_*.py"` |
+| API route sweep | **38 / 38 returned 200** (7 Dec 2026, local script outside the repository) | — |
+| Reports page on a real PDF | **13 indicators read**, high reliability (SFBT, Q3 2026) | `POST /api/documents/analyser` |
 
 ```powershell
 python -m unittest discover -s site -p "test_*.py"
 python -m uvicorn serveur:app --app-dir site --port 8600
 ```
 
-Le dépôt n'a **pas d'intégration continue** : ces résultats viennent de lancements locaux.
+The repository has **no continuous integration**: these results come from local runs.
 
-## Limites
+## Limitations
 
-- **Dividendes** — le modèle prévoit l'exercice suivant ; de 2 à 5 ans, la prévision est enchaînée et la fourchette s'élargit. Les comptes futurs sont supposés « comme le dernier exercice ».
-- **Liquidité** — estimations à partir des volumes passés, avec au plus 15 % des échanges du jour ; pas une garantie d'exécution.
-- **Risque IA** — 15 actions liquides seulement ; une probabilité de baisse, pas une prévision de cours.
-- **Rapports** — conçu pour les indicateurs trimestriels ; les rapports scannés et les états financiers complets ne sont pas encore lus.
-- **Assistant** — la qualité en derja dépend de Gemini ; sans clé, Qwen local répond moins bien en dialecte.
-- **À venir** — sentiment des médias et filtre charia / ESG sont décrits sur la plateforme mais pas encore calculés.
-- **Dans tout le projet** — aucun conseil d'investissement, aucun ordre passé, aucun lien avec la BVMT, le CMF ou la BCT, et pas d'authentification : le site est prévu pour un usage local.
+- **Dividends** — the model forecasts the next fiscal year; from 2 to 5 years the forecast is chained and the range widens. Future accounts are assumed to be "like the last fiscal year".
+- **Liquidity** — estimates from past volumes, with at most 15 % of the day's trading; not a guarantee of execution.
+- **AI Risk** — 15 liquid stocks only; a probability of decline, not a price forecast.
+- **Reports** — built for quarterly indicators; scanned reports and full financial statements are not read yet.
+- **Assistant** — Derja quality depends on Gemini; without a key, local Qwen answers less well in dialect.
+- **Coming** — media sentiment and Sharia / ESG screening are described on the platform but not computed yet.
+- **Across the project** — no investment advice, no orders placed, no link with the BVMT, the CMF or the BCT, and no authentication: the site is meant for local use.
 
-## Plan du dépôt
+## Repository map
 
 ```text
-site/                  application web : serveur FastAPI, routeurs, pages HTML, static/ (CSS, JS, traductions)
-demo/                  moteur des dividendes et du portefeuille, démo Streamlit d'origine
-module1_disclosure/    lecture des rapports trimestriels (LayoutLMv3), données d'entraînement
-module2_liquidity/     construction du modèle de liquidité
-src/                   pipeline Risque IA (YOLO, ResNet, fusion GMU, rapports PDF)
-app/                   application Streamlit d'origine de l'assistant macro BCT
-notebooks/             notebooks Kaggle : extraction, nettoyage, dividendes, portefeuille, OCR, LLM
-data/                  données prêtes pour le site (voir « Données et fichiers locaux »)
-models/ artifacts/     modèles du pipeline Risque IA
-reports/ results/      rapports PDF et graphiques générés
-docs/                  documentation complémentaire et logo
-telecharger_*.py       scripts de (re)téléchargement des données et du modèle LayoutLMv3
+site/                  web application: FastAPI server, routers, HTML pages, static/ (CSS, JS, translations)
+demo/                  dividend and portfolio engine, original Streamlit demo
+module1_disclosure/    quarterly report reading (LayoutLMv3), training data
+module2_liquidity/     building the liquidity model
+src/                   AI Risk pipeline (YOLO, ResNet, GMU fusion, PDF reports)
+app/                   original Streamlit app of the BCT macro assistant
+notebooks/             Kaggle notebooks: extraction, cleaning, dividends, portfolio, OCR, LLM
+data/                  data ready for the site (see "Data and local files")
+models/ artifacts/     AI Risk pipeline models
+reports/ results/      generated PDF reports and charts
+docs/                  additional documentation and logo
+telecharger_*.py       scripts to (re)download the data and the LayoutLMv3 model
 ```
 
 ## Documentation
 
-| À lire ensuite | Ce qu'il explique |
+| Read next | What it explains |
 | :--- | :--- |
-| [site/LISEZMOI.md](site/LISEZMOI.md) | Pages, routes et fonctionnement détaillé du site (liquidité, actionnariat, prévision multi-années). |
-| [module1_disclosure/README.md](module1_disclosure/README.md) | Lecture des rapports trimestriels : données, entraînement, vérification. |
-| [module2_liquidity/README.md](module2_liquidity/README.md) | Construction du modèle de liquidité. |
-| [docs/MACRO_BCT.md](docs/MACRO_BCT.md) | Assistant macro BCT : extraction du rapport, choix du LLM, synthèse PDF. |
-| [docs/PRESENTATION_CODE_CHEATSHEET.md](docs/PRESENTATION_CODE_CHEATSHEET.md) | Pipeline Risque IA multimodal. |
-| [demo/DEMO.md](demo/DEMO.md) | Démo Streamlit des dividendes et du portefeuille. |
+| [site/LISEZMOI.md](site/LISEZMOI.md) | Pages, routes and detailed behaviour of the site (liquidity, ownership, multi-year forecast). In French. |
+| [module1_disclosure/README.md](module1_disclosure/README.md) | Reading quarterly reports: data, training, verification. |
+| [module2_liquidity/README.md](module2_liquidity/README.md) | Building the liquidity model. |
+| [docs/MACRO_BCT.md](docs/MACRO_BCT.md) | BCT macro assistant: report extraction, LLM choice, PDF summary. |
+| [docs/PRESENTATION_CODE_CHEATSHEET.md](docs/PRESENTATION_CODE_CHEATSHEET.md) | Multimodal AI Risk pipeline. |
+| [demo/DEMO.md](demo/DEMO.md) | Streamlit demo of dividends and portfolio. |
 
-Ce README et `site/LISEZMOI.md` décrivent l'application actuelle. `docs/MACRO_BCT.md` et `demo/DEMO.md` décrivent les versions d'origine des modules, avant leur intégration dans le site.
+This README and `site/LISEZMOI.md` describe the current application. `docs/MACRO_BCT.md` and `demo/DEMO.md` describe the original versions of the modules, before they were integrated into the site.
