@@ -524,12 +524,12 @@ def api_hub_controle(lignes: list[dict] = Body(..., embed=True), risque: bool = 
 # L'assistant unique
 # --------------------------------------------------------------------------- #
 # Questions d'économie (Rapport annuel de la BCT) : elles ne visent pas une société cotée.
-_MACRO = (r"\b(inflation|chomage|chômage|pib|bct|banque centrale|taux directeur|tmm|budg|dette publique|"
-          r"endettement|finances publiques|ressources de l etat|recettes fiscales|deficit|déficit|"
-          r"balance commerciale|balance courante|transactions courantes|exportation|importation|tourisme|"
-          r"transport aérien|transport aerien|dinar|devise|taux de change|masse monétaire|masse monetaire|"
-          r"croissance economique|croissance économique|reserves|réserves|bitcoin|tunindex|indice boursier|"
-          r"capitalisation boursière|capitalisation boursiere|economie|économie|macro)")
+_MACRO = (r"\b(inflation|ipc|indice des prix|chomage|chômage|emploi|marche du travail|marché du travail|pib|bct|banque centrale|taux directeur|tmm|budg|dette publique|"
+          r"endettement|finances publiques|loi de finances|ressources de l etat|recettes fiscales|depenses publiques|dépenses publiques|deficit|déficit|"
+          r"balance commerciale|balance courante|balance des paiements|compte courant|transactions courantes|commerce exterieur|commerce extérieur|echanges exterieurs|échanges extérieurs|exportation|importation|touris|"
+          r"transport aérien|transport aerien|dinar|devise|taux de change|masse monétaire|masse monetaire|politique monetaire|politique monétaire|refinancement|secteur bancaire|liquidite bancaire|liquidité bancaire|creances accrochees|créances accrochées|credit .{0,20}economie|crédit .{0,20}économie|"
+          r"transferts|investissements directs|ide\b|croissance.{0,18}(economique|économique|du pib|tunisie|20\d\d)|reserves|réserves|bitcoin|tunindex|indice boursier|"
+          r"capitalisation boursière|capitalisation boursiere|rapport.{0,20}bct|economie|économie|macro)")
 
 INTENTIONS = [   # (module, motif) — l'ordre compte : le premier qui correspond gagne
     ("portefeuille", r"\b(portefeuille|construi|compose|repartir|répartir|diversifi|investir \d|placer \d|j ai \d|avec \d[\d\s.,]*(k|000|mille|dinars?|dt))"),
@@ -893,7 +893,9 @@ def api_chat(question: str = Body(..., embed=True), focus: str | None = Body(Non
                                      max_jetons=300, lang=lang)
             pr = r.get("preuve")
             if pr:
-                pages = r.get("pages") or []
+                p0 = r.get("primary_page")
+                autres = [p for p in (r.get("pages") or []) if p != p0]
+                pages = ([p0] + autres) if p0 is not None else (r.get("pages") or [])
                 yield _ev(type="sources", sources=[{"titre": "Rapport annuel BCT 2025" + (
                     f" — page(s) {', '.join(map(str, pages[:5]))}" if pages else ""),
                     "texte": (pr if isinstance(pr, str) else json.dumps(pr, ensure_ascii=False))[:400]}])
