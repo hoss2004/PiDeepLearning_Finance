@@ -6,3 +6,6 @@
 *.joblib binary
 *.index binary
 *.pt binary
+*.faiss binary
+*.npy binary
+*.sqlite binary

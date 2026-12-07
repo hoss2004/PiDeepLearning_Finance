@@ -1,0 +1,913 @@
+{
+ "id": "20261206-104958-7ba2",
+ "profile": "gpu",
+ "model": "ollama:qwen3.5:4b",
+ "data_date": "2026-12-06",
+ "focus": "TN0001800457",
+ "turns": [
+  {
+   "question": "Quel est le conseil d administration de la BIAT ?",
+   "answer": "The board of BIAT (Banque Internationale d'Affaires et de Tunisie) currently has 28 members. Here are the key people on the board:\n\n**Chairman:**\n- Ismail MABROUK [E41]",
+   "calls": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "BIAT"
+     },
+     "result": {
+      "candidates": [
+       {
+        "id": "TN0001800457",
+        "name": "BIAT",
+        "kind": "listed",
+        "ticker": "BIAT",
+        "sector": "Banks",
+        "n_records": 1337,
+        "score": 104.0
+       },
+       {
+        "id": "ORG:BIATCAPITAL",
+        "name": "BIATCapital",
+        "kind": "company",
+        "ticker": "",
+        "sector": "",
+        "n_records": 1,
+        "score": 90.0
+       },
+       {
+        "id": "RNE:601492D",
+        "name": "Assurances BIAT S.A",
+        "kind": "company",
+        "ticker": "",
+        "sector": "",
+        "n_records": 160,
+        "score": 89.8
+       },
+       {
+        "id": "ORG:SICAF BIAT",
+        "name": "SICAF BIAT",
+        "kind": "company",
+        "ticker": "",
+        "sector": "",
+        "n_records": 22,
+        "score": 89.1
+       },
+       {
+        "id": "ORG:BIAT CAPITAL",
+        "name": "BIAT CAPITAL",
+        "kind": "company",
+        "ticker": "",
+        "sector": "",
+        "n_records": 21,
+        "score": 89.1
+       },
+       {
+        "id": "ORG:BIAT CONSULTING",
+        "name": "BIAT CONSULTING",
+        "kind": "company",
+        "ticker": "",
+        "sector": "",
+        "n_records": 15,
+        "score": 89.1
+       },
+       {
+        "id": "ORG:BIAT FRANCE",
+        "name": "BIAT France",
+        "kind": "company",
+        "ticker": "",
+        "sector": "",
+        "n_records": 12,
+        "score": 89.1
+       },
+       {
+        "id": "ORG:ASSURANCE BIAT",
+        "name": "Assurance BIAT",
+        "kind": "company",
+        "ticker": "",
+        "sector": "",
+        "n_records": 2,
+        "score": 89.0
+       }
+      ]
+     }
+    },
+    {
+     "tool": "company_overview",
+     "arguments": {
+      "company": "TN0001800457"
+     },
+     "result": {
+      "id": "TN0001800457",
+      "name": "BIAT",
+      "kind": "listed",
+      "ticker": "BIAT",
+      "sector": "Banks",
+      "registry_id": "0000110F",
+      "registry_name": "",
+      "created": "",
+      "country": "TN",
+      "ties_now_by_section": {
+       "owners": 44,
+       "holdings": 60,
+       "funds": 82,
+       "board": 28,
+       "roles": 3,
+       "money": 44,
+       "business": 18,
+       "auditors": 7,
+       "court": 135
+      },
+      "group": {
+       "top": "BIAT",
+       "members": 35
+      },
+      "next_official_publication": "2027-01-20 (expected)",
+      "last_close": 178.3,
+      "last_price_date": "2026-11-20",
+      "data_date": "2026-12-06"
+     }
+    },
+    {
+     "tool": "ties",
+     "arguments": {
+      "company": "TN0001800457",
+      "kind": "board"
+     },
+     "result": {
+      "company": "BIAT",
+      "id": "TN0001800457",
+      "section": "board",
+      "as_of": "now (ties not ended)",
+      "n": 28,
+      "rows": [
+       {
+        "other": "Hassen Longo",
+        "other_id": "PERSON:HASSEN LONGO",
+        "other_kind": "person",
+        "relation": "Hassen Longo sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Directeur Général Adjoint",
+        "status": "now",
+        "since": "2021-12-14",
+        "until": "",
+        "last_seen": "2024-12-19",
+        "n_documents": 4,
+        "evidence": [
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BIAT at 2024-12-31 (filed with the CMF)",
+          "date": "2024-12-19",
+          "quote": "Le conseil d’administration réuni le 14 décembre 2021, a décidé de nommer Monsieur Hassen Longo en qualité de Directeur Général Adjoint pour une période de 3 an",
+          "link": "",
+          "about": "Hassen Longo sits on the board / management of BIAT",
+          "ref": "E35"
+         },
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BIAT at 2025-12-31 (filed with the CMF)",
+          "date": "2024-12-19",
+          "quote": "Le conseil d’administration réuni le 14 décembre 2021, a décidé de nommer Monsieur Hassen Longo en qualité de Directeur Général Adjoint pour une période de 3 an",
+          "link": "",
+          "about": "Hassen Longo sits on the board / management of BIAT",
+          "ref": "E36"
+         },
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BIAT at 2022-12-31 (filed with the CMF)",
+          "date": "2021-12-14",
+          "quote": "Le conseil d’administration réuni le 14 décembre 2021, a décidé de nommer Monsieur Hassen Longo en qualité de Directeur Général Adjoint pour une période de 3 an",
+          "link": "",
+          "about": "Hassen Longo sits on the board / management of BIAT",
+          "ref": "E37"
+         }
+        ]
+       },
+       {
+        "other": "Mohamed AGREBI",
+        "other_id": "PERSON:MOHAMED AGREBI",
+        "other_kind": "person",
+        "relation": "Mohamed AGREBI sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member",
+        "status": "now",
+        "since": "2021-12-31",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 3,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Mohamed AGREBI sits on the board / management of BIAT",
+          "ref": "E38"
+         },
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BIAT at 2021-12-31 (filed with the CMF)",
+          "date": "2020-06-03",
+          "quote": "Le conseil d’administration réuni le 03 juin 2020, a décidé de renouveler le mandat de Monsieur Mohamed AGREBI en tant que Directeur Général de la banque…",
+          "link": "",
+          "about": "Mohamed AGREBI sits on the board / management of BIAT",
+          "ref": "E39"
+         },
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BIAT at 2022-12-31 (filed with the CMF)",
+          "date": "2020-06-03",
+          "quote": "Le conseil d’administration réuni le 03 juin 2020, a décidé de renouveler le mandat de Monsieur Mohamed AGREBI en tant que Directeur Général de la banque",
+          "link": "",
+          "about": "Mohamed AGREBI sits on the board / management of BIAT",
+          "ref": "E40"
+         }
+        ]
+       },
+       {
+        "other": "Ismail MABROUK",
+        "other_id": "PERSON:ISMAIL MABROUK",
+        "other_kind": "person",
+        "relation": "Ismail MABROUK sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Chairman",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Ismail MABROUK sits on the board / management of BIAT",
+          "ref": "E41"
+         }
+        ]
+       },
+       {
+        "other": "Karim MILAD",
+        "other_id": "PERSON:KARIM MILAD",
+        "other_kind": "person",
+        "relation": "Karim MILAD sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Karim MILAD sits on the board / management of BIAT",
+          "ref": "E42"
+         }
+        ]
+       },
+       {
+        "other": "Hichem DRISS",
+        "other_id": "PERSON:HICHEM DRISS",
+        "other_kind": "person",
+        "relation": "Hichem DRISS sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Hichem DRISS sits on the board / management of BIAT",
+          "ref": "E43"
+         }
+        ]
+       },
+       {
+        "other": "Mohamed Afif CHELBI",
+        "other_id": "PERSON:MOHAMED AFIF CHELBI",
+        "other_kind": "person",
+        "relation": "Mohamed Afif CHELBI sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Mohamed Afif CHELBI sits on the board / management of BIAT",
+          "ref": "E44"
+         }
+        ]
+       },
+       {
+        "other": "Fadhel ABDELKAFI",
+        "other_id": "PERSON:FADHEL ABDELKAFI",
+        "other_kind": "person",
+        "relation": "Fadhel ABDELKAFI sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Fadhel ABDELKAFI sits on the board / management of BIAT",
+          "ref": "E45"
+         }
+        ]
+       },
+       {
+        "other": "Mohamed Adel BELFEKIH",
+        "other_id": "PERSON:MOHAMED ADEL BELFEKIH",
+        "other_kind": "person",
+        "relation": "Mohamed Adel BELFEKIH sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Mohamed Adel BELFEKIH sits on the board / management of BIAT",
+          "ref": "E46"
+         }
+        ]
+       },
+       {
+        "other": "Mohamed Elyes BEN RAYANA",
+        "other_id": "PERSON:MOHAMED ELYES BEN RAYANA",
+        "other_kind": "person",
+        "relation": "Mohamed Elyes BEN RAYANA sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Mohamed Elyes BEN RAYANA sits on the board / management of BIAT",
+          "ref": "E47"
+         }
+        ]
+       },
+       {
+        "other": "Karim BEN KAHLA",
+        "other_id": "PERSON:KARIM BEN KAHLA",
+        "other_kind": "person",
+        "relation": "Karim BEN KAHLA sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Independent member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Karim BEN KAHLA sits on the board / management of BIAT",
+          "ref": "E48"
+         }
+        ]
+       },
+       {
+        "other": "Moez LAABIDI",
+        "other_id": "PERSON:MOEZ LAABIDI",
+        "other_kind": "person",
+        "relation": "Moez LAABIDI sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Independent member",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Moez LAABIDI sits on the board / management of BIAT",
+          "ref": "E49"
+         }
+        ]
+       },
+       {
+        "other": "Cyrine SANCHOU",
+        "other_id": "PERSON:CYRINE SANCHOU",
+        "other_kind": "person",
+        "relation": "Cyrine SANCHOU sits on the board / management of BIAT",
+        "types": [
+         "board_member_of"
+        ],
+        "role": "Member representing minority shareholders",
+        "status": "now",
+        "since": "2026-04-24",
+        "until": "",
+        "last_seen": "2026-04-24",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-04-24",
+          "quote": "",
+          "link": "",
+          "about": "Cyrine SANCHOU sits on the board / management of BIAT",
+          "ref": "E50"
+         }
+        ]
+       },
+       {
+        "other": "Assurance BIAT",
+        "other_id": "ORG:ASSURANCE BIAT",
+        "other_kind": "company",
+        "relation": "Assurance BIAT is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "now",
+        "since": "2026-09-23",
+        "until": "",
+        "last_seen": "2026-09-23",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "BIAT%20ASSURANCES%20BIAT%20d%C3%A9claration%2023%2009%202026",
+          "date": "2026-09-23",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/2026-09/BIAT%20ASSURANCES%20BIAT%20d%C3%A9claration%2023%2009%202026.pdf",
+          "about": "Assurance BIAT is a declared insider of BIAT",
+          "ref": "E51"
+         }
+        ]
+       },
+       {
+        "other": "SAMI HACHICHA",
+        "other_id": "PERSON:SAMI HACHICHA",
+        "other_kind": "person",
+        "relation": "SAMI HACHICHA is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2018-01-17",
+        "until": "",
+        "last_seen": "2018-01-17",
+        "n_documents": 2,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 17 01 2018_0",
+          "date": "2018-01-17",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-17-01-2018_0.pdf",
+          "about": "SAMI HACHICHA is a declared insider of BIAT",
+          "ref": "E52"
+         },
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 17 01 2018_1",
+          "date": "2018-01-17",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-17-01-2018_1.pdf",
+          "about": "SAMI HACHICHA is a declared insider of BIAT",
+          "ref": "E53"
+         }
+        ]
+       },
+       {
+        "other": "MAGHREB FINANCIERE HOLDING",
+        "other_id": "RNE:1066765H",
+        "other_kind": "company",
+        "relation": "MAGHREB FINANCIERE HOLDING is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2018-12-13",
+        "until": "",
+        "last_seen": "2023-08-24",
+        "n_documents": 2,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 24 08 2023",
+          "date": "2023-08-24",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-24-08-2023.pdf",
+          "about": "MAGHREB FINANCIERE HOLDING is a declared insider of BIAT",
+          "ref": "E54"
+         },
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 13 12 2018_1",
+          "date": "2018-12-13",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-13-12-2018_1.pdf",
+          "about": "MAGHREB FINANCIERE HOLDING is a declared insider of BIAT",
+          "ref": "E55"
+         }
+        ]
+       },
+       {
+        "other": "INOPLAST FINANCIERE HOLDING",
+        "other_id": "RNE:1378567M",
+        "other_kind": "company",
+        "relation": "INOPLAST FINANCIERE HOLDING is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2019-01-07",
+        "until": "",
+        "last_seen": "2019-11-04",
+        "n_documents": 2,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 04 11 2019",
+          "date": "2019-11-04",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-04-11-2019.pdf",
+          "about": "INOPLAST FINANCIERE HOLDING is a declared insider of BIAT",
+          "ref": "E56"
+         },
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 07 01 2019",
+          "date": "2019-01-07",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-07-01-2019.pdf",
+          "about": "INOPLAST FINANCIERE HOLDING is a declared insider of BIAT",
+          "ref": "E57"
+         }
+        ]
+       },
+       {
+        "other": "DJERBA BEACH HOTEL",
+        "other_id": "ORG:DJERBA BEACH HOTEL",
+        "other_kind": "company",
+        "relation": "DJERBA BEACH HOTEL is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2023-03-01",
+        "until": "",
+        "last_seen": "2023-03-23",
+        "n_documents": 2,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 24 03 2023",
+          "date": "2023-03-23",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-24-03-2023.pdf",
+          "about": "DJERBA BEACH HOTEL is a declared insider of BIAT",
+          "ref": "E58"
+         },
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 01 03 2023",
+          "date": "2023-03-01",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-01-03-2023.pdf",
+          "about": "DJERBA BEACH HOTEL is a declared insider of BIAT",
+          "ref": "E59"
+         }
+        ]
+       },
+       {
+        "other": "TUNISIAN TRAVEL SERVICE",
+        "other_id": "PERSON:TUNISIAN TRAVEL SERVICE",
+        "other_kind": "person",
+        "relation": "TUNISIAN TRAVEL SERVICE is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2023-03-01",
+        "until": "",
+        "last_seen": "2023-03-23",
+        "n_documents": 2,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 24 03 2023_0",
+          "date": "2023-03-23",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-24-03-2023_0.pdf",
+          "about": "TUNISIAN TRAVEL SERVICE is a declared insider of BIAT",
+          "ref": "E60"
+         },
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 01 03 2023_1",
+          "date": "2023-03-01",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-01-03-2023_1.pdf",
+          "about": "TUNISIAN TRAVEL SERVICE is a declared insider of BIAT",
+          "ref": "E61"
+         }
+        ]
+       },
+       {
+        "other": "TTS FINANCIERE",
+        "other_id": "ORG:TTS FINANCIERE",
+        "other_kind": "company",
+        "relation": "TTS FINANCIERE is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2023-03-01",
+        "until": "",
+        "last_seen": "2023-03-23",
+        "n_documents": 2,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 24 03 2023_1",
+          "date": "2023-03-23",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-24-03-2023_1.pdf",
+          "about": "TTS FINANCIERE is a declared insider of BIAT",
+          "ref": "E62"
+         },
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 01 03 2023_2",
+          "date": "2023-03-01",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-01-03-2023_2.pdf",
+          "about": "TTS FINANCIERE is a declared insider of BIAT",
+          "ref": "E63"
+         }
+        ]
+       },
+       {
+        "other": "GAT VIE",
+        "other_id": "RNE:33270B",
+        "other_kind": "company",
+        "relation": "GAT VIE is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2017-12-20",
+        "until": "",
+        "last_seen": "2017-12-20",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 20 12 2017",
+          "date": "2017-12-20",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-20-12-2017.pdf",
+          "about": "GAT VIE is a declared insider of BIAT",
+          "ref": "E64"
+         }
+        ]
+       },
+       {
+        "other": "GROUPE DES ASSURANCES DE TUNISIE – GAT",
+        "other_id": "RNE:673N",
+        "other_kind": "company",
+        "relation": "GROUPE DES ASSURANCES DE TUNISIE – GAT is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2017-12-20",
+        "until": "",
+        "last_seen": "2017-12-20",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 20 12 2017_0",
+          "date": "2017-12-20",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-20-12-2017_0.pdf",
+          "about": "GROUPE DES ASSURANCES DE TUNISIE – GAT is a declared insider of BIAT",
+          "ref": "E65"
+         }
+        ]
+       },
+       {
+        "other": "SAMIA HACHICHA",
+        "other_id": "PERSON:SAMIA HACHICHA",
+        "other_kind": "person",
+        "relation": "SAMIA HACHICHA is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2018-01-19",
+        "until": "",
+        "last_seen": "2018-01-19",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 19 01 2018",
+          "date": "2018-01-19",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-19-01-2018.pdf",
+          "about": "SAMIA HACHICHA is a declared insider of BIAT",
+          "ref": "E66"
+         }
+        ]
+       },
+       {
+        "other": "LA FINANCIERE WIDED-SICAF",
+        "other_id": "RNE:433556P",
+        "other_kind": "company",
+        "relation": "LA FINANCIERE WIDED-SICAF is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2018-11-09",
+        "until": "",
+        "last_seen": "2018-11-09",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 16 11 2018",
+          "date": "2018-11-09",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-16-11-2018.pdf",
+          "about": "LA FINANCIERE WIDED-SICAF is a declared insider of BIAT",
+          "ref": "E67"
+         }
+        ]
+       },
+       {
+        "other": "SOCIETE RYM",
+        "other_id": "ORG:SOCIETE RYM",
+        "other_kind": "company",
+        "relation": "SOCIETE RYM is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2023-03-01",
+        "until": "",
+        "last_seen": "2023-03-01",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 03 03 2023",
+          "date": "2023-03-01",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-03-03-2023.pdf",
+          "about": "SOCIETE RYM is a declared insider of BIAT",
+          "ref": "E68"
+         }
+        ]
+       },
+       {
+        "other": "NOUVELAIR",
+        "other_id": "ORG:NOUVELAIR",
+        "other_kind": "company",
+        "relation": "NOUVELAIR is a declared insider of BIAT",
+        "types": [
+         "insider_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2023-03-23",
+        "until": "",
+        "last_seen": "2023-03-23",
+        "n_documents": 1,
+        "evidence": [
+         {
+          "source": "insider declaration",
+          "doc": "biat declaration des operations significatives 24 03 2023_2",
+          "date": "2023-03-23",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/biat/declaration-des-operations-significatives/biat-declaration-des-operations-significatives-24-03-2023_2.pdf",
+          "about": "NOUVELAIR is a declared insider of BIAT",
+          "ref": "E69"
+         }
+        ]
+       }
+      ],
+      "more": 3
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "E41",
+     "source": "exchange company page",
+     "doc": "issuer page snapshot 2026-11-03",
+     "date": "2026-04-24",
+     "quote": "",
+     "link": "",
+     "about": "Ismail MABROUK sits on the board / management of BIAT"
+    }
+   ],
+   "check": {
+    "cited": [
+     "E41"
+    ],
+    "not_from_tools": []
+   },
+   "suggestions": [
+    "Who owns BIAT?",
+    "Which business group is BIAT in?",
+    "What does BIAT own?"
+   ],
+   "seconds": 23.4
+  }
+ ]
+}

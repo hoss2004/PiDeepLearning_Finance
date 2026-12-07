@@ -1,0 +1,94 @@
+{
+ "exported": "2026-11-28 17:30",
+ "graph_built": "2026-11-27 13:53",
+ "graph_version": "2026-11-27_135306",
+ "last_price_day": "2026-11-20",
+ "nodes": 13567,
+ "edges": 53073,
+ "files": {
+  "ask/aliases.json": {
+   "bytes": 27334,
+   "sha256": "615055688f8340acc474729c5e78c382848d39be8c7b870772c663325b5c4169"
+  },
+  "ask/docs.sqlite": {
+   "bytes": 135245824,
+   "sha256": "89ace8654981fc14321ade76808e41c9946b5df408cd86d9a40b6629006a0e14"
+  },
+  "ask/read_ids.json": {
+   "bytes": 728784,
+   "sha256": "c229f0f9f15f90446d1458424a67006c6bc4f2a3acd5a4a7342eb386b9adeee8"
+  },
+  "bvmt/adjustment_factors.csv": {
+   "bytes": 37117,
+   "sha256": "096bbc4fa9de9a3c8240a6bc56baf10a28092641786b48511256f2391f1f236e"
+  },
+  "bvmt/calendar_dividends.csv": {
+   "bytes": 133144,
+   "sha256": "39c05d621db8aa54550c1e57ddc60ca37349392bba2fe1b92999e28a20471d29"
+  },
+  "bvmt/disclosure_calendar.csv": {
+   "bytes": 3965738,
+   "sha256": "49e4c80d0b1798de9cb453675ca932844ef544b29acb6adc4e19f6e4c30ba106"
+  },
+  "bvmt/dividends_history.csv": {
+   "bytes": 83009,
+   "sha256": "fc591c078a2d0cc2e3c73bcb9ab6e46c8c1a81c418e20b45b200695c9698c333"
+  },
+  "bvmt/prices_history_plus.csv": {
+   "bytes": 42738191,
+   "sha256": "05c2273b5a21e926b3613d0bf1996a2b43e428605ba60d5c762fc67b31b1e990"
+  },
+  "bvmt/tunindex.csv": {
+   "bytes": 100499,
+   "sha256": "bea5690a19a398b11b5b387a2e659c31fc86c963939dc86c1e90f7d5632638de"
+  },
+  "cmf/fund_positions_by_stock.csv": {
+   "bytes": 454334,
+   "sha256": "839085b76a9ba27950aa7e4c4c42c9c7f37ca78777cec5b1b5f3dbd62dc83ed3"
+  },
+  "contagion/passthrough.csv": {
+   "bytes": 2181,
+   "sha256": "c6a8fe0072003a92dcffb5dfd7cd633614d55134ce8b93d3f1c440574799779b"
+  },
+  "contagion/shock_causes.csv": {
+   "bytes": 656538,
+   "sha256": "9ed99f1847914c173ddc3258f5c6c498ea19222cdb803028c49d5b3f3b8ccaf5"
+  },
+  "contagion/shocks_down.csv": {
+   "bytes": 112832,
+   "sha256": "2c50f2b1217f251ee2aca01bf23bc74df1718e4572256c15328e2296e977808b"
+  },
+  "contagion/shocks_up.csv": {
+   "bytes": 219948,
+   "sha256": "4725835ccce25f22489caf606cbcee41e5f1d0777bd844a37a0d4746dc62a1be"
+  },
+  "graph/audit_networks.json": {
+   "bytes": 171,
+   "sha256": "14c226f21a57f24c711b3d975a64f894eee21e6f694b3e1a72d83815cd376253"
+  },
+  "graph/edge_periods.csv": {
+   "bytes": 4586280,
+   "sha256": "9a9fc6adedf718149e8fc7122def4aa4c275cf02aa3f69024acf5f15010483ca"
+  },
+  "graph/edges.csv": {
+   "bytes": 20729233,
+   "sha256": "b61c3d66c5e030f1358ef35b22c75fa17926d5e6aa8f2e72bf7826d58a85b373"
+  },
+  "graph/listed_links.csv": {
+   "bytes": 409726,
+   "sha256": "71413718762e68d6c21358ac2d4fffccc822e9eb6b2aab450ac4c4b56db39646"
+  },
+  "graph/merged_nodes.csv": {
+   "bytes": 88286,
+   "sha256": "6d8ac1f74831e9cc7dd04da785c3d28030f72c36ff0b20057bd60dca5a89f43f"
+  },
+  "graph/nodes.csv": {
+   "bytes": 976036,
+   "sha256": "a54d59d9b6303e8fd56c91c5d9554b570e146e9f9521cf8130411dc8ba41d23a"
+  },
+  "jort/company_events.csv": {
+   "bytes": 5556485,
+   "sha256": "09f0996e9af9944d8590d35ddf9c67d8d88a4091878af93011db5d83834cf21e"
+  }
+ }
+}

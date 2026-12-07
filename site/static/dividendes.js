@@ -46,6 +46,7 @@
 
   function rendre(animer) {
     const A = S.A, f = A.previsions, M = S.M, dans = panier.contient(A.isin);
+    const questionDiv = `Quel dividende ${A.nom} a-t-elle distribué au titre de l'exercice ${M.dernier_exercice}, et quand a-t-il été mis en paiement ?`;
     const crois = A.hypotheses.croissance_benefice ?? 0;
     $('#fiche').innerHTML = `
       <div class="fiche-head">
@@ -82,7 +83,7 @@
           <div><span class="eyebrow">Pourquoi</span><ul class="why" style="margin-top:12px">${A.explications.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ul></div>
           <div class="actions-row">
             <button class="btn ${dans ? 'btn-ghost' : 'btn-solid'} btn-sm" id="addPf">${dans ? icon.check + ' Dans ma sélection' : icon.plus + ' Ajouter au portefeuille'}</button>
-            <a class="btn btn-ghost btn-sm" id="askAbout" href="/assistant?q=${encodeURIComponent(`Quel dividende ${A.nom} a-t-elle distribué au titre de l'exercice ${M.dernier_exercice}, et quand a-t-il été mis en paiement ?`)}">${icon.chat} Demander à l'assistant</a>
+            <a class="btn btn-ghost btn-sm" id="askAbout" href="/?chat=1&q=${encodeURIComponent(questionDiv)}" data-ask="${esc(questionDiv)}">${icon.chat} Demander à l'assistant</a>
           </div>
           ${panier.liste().length ? `<a class="note" href="/portefeuille" style="color:var(--accent2)">Votre sélection compte ${panier.liste().length} action${panier.liste().length > 1 ? 's' : ''} → construire le portefeuille</a>` : ''}
           <p class="note">Information, pas un conseil. Comptes ${M.exercice_prevu} supposés « comme ${M.dernier_exercice} »${A.hypotheses.comptes_disponibles ? '' : ' (non publiés pour cette société)'}.</p>

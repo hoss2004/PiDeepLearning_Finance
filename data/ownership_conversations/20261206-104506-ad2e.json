@@ -1,0 +1,468 @@
+{
+ "id": "20261206-104506-ad2e",
+ "profile": "gpu",
+ "model": "ollama:qwen3.5:4b",
+ "data_date": "2026-12-06",
+ "focus": "TN0001100254",
+ "turns": [
+  {
+   "question": "Qui sont les principaux actionnaires de la SFBT et a quel groupe appartient-elle ?",
+   "answer": "",
+   "calls": [
+    {
+     "tool": "company_overview",
+     "arguments": {
+      "company": "SFBT"
+     },
+     "result": {
+      "id": "TN0001100254",
+      "name": "SFBT",
+      "kind": "listed",
+      "ticker": "SFBT",
+      "sector": "Food & Beverage",
+      "registry_id": "1985G",
+      "registry_name": "SOCIETE DE FABRICATION DES BOISSONS DE TUNISIE",
+      "created": "2009",
+      "country": "",
+      "ties_now_by_section": {
+       "owners": 12,
+       "holdings": 46,
+       "funds": 87,
+       "board": 37,
+       "roles": 2,
+       "business": 11,
+       "auditors": 6
+      },
+      "group": {
+       "top": "CASTEL GROUP",
+       "members": 31
+      },
+      "next_official_publication": "2027-01-19 (expected)",
+      "last_close": 13.93,
+      "last_price_date": "2026-11-20",
+      "data_date": "2026-12-06"
+     }
+    },
+    {
+     "tool": "ties",
+     "arguments": {
+      "company": "TN0001100254",
+      "kind": "owners"
+     },
+     "result": {
+      "company": "SFBT",
+      "id": "TN0001100254",
+      "section": "owners",
+      "as_of": "now (ties not ended)",
+      "n": 12,
+      "rows": [
+       {
+        "other": "CASTEL GROUP",
+        "other_id": "ORG:CASTEL GROUP",
+        "other_kind": "company",
+        "relation": "CASTEL GROUP owns shares in SFBT",
+        "types": [
+         "shareholder_of"
+        ],
+        "role": "",
+        "status": "now",
+        "since": "2026-05-19",
+        "until": "",
+        "last_seen": "2026-05-19",
+        "n_documents": 1,
+        "value": 64.38,
+        "unit": "% capital",
+        "value_date": "2026-05-19",
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-05-19",
+          "quote": "",
+          "link": "",
+          "about": "CASTEL GROUP owns shares in SFBT",
+          "ref": "E1"
+         }
+        ]
+       },
+       {
+        "other": "BRASSERIES ET GLACIERES INTERNATIONALES « BGI",
+        "other_id": "PERSON:BRASSERIES ET GLACIERES INTERNATIONALES BGI",
+        "other_kind": "person",
+        "relation": "BRASSERIES ET GLACIERES INTERNATIONALES « BGI crossed an ownership threshold in SFBT",
+        "types": [
+         "threshold_crossing"
+        ],
+        "role": "",
+        "status": "now",
+        "since": "2025-09-15",
+        "until": "",
+        "last_seen": "2025-09-15",
+        "n_documents": 1,
+        "value": 63.841,
+        "unit": "% capital after",
+        "value_date": "2025-09-15",
+        "evidence": [
+         {
+          "source": "threshold declaration",
+          "doc": "sfbt franchissement de seuil a la hausse 10 10 2025",
+          "date": "2025-09-15",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/sfbt/franchissement-de-seuil/sfbt-franchissement-de-seuil-a-la-hausse-10-10-2025.pdf",
+          "about": "BRASSERIES ET GLACIERES INTERNATIONALES « BGI crossed an ownership threshold in SFBT",
+          "ref": "E31"
+         }
+        ]
+       },
+       {
+        "other": "PARTNER INVESTMENT",
+        "other_id": "RNE:1161756R",
+        "other_kind": "company",
+        "relation": "PARTNER INVESTMENT owns shares in SFBT; PARTNER INVESTMENT crossed an ownership threshold in SFBT",
+        "types": [
+         "shareholder_of",
+         "threshold_crossing"
+        ],
+        "role": "",
+        "status": "now",
+        "since": "2018-03-06",
+        "until": "",
+        "last_seen": "2025-08-28",
+        "n_documents": 5,
+        "value": 10.5,
+        "unit": "% capital",
+        "value_date": "2021-12-31",
+        "evidence": [
+         {
+          "source": "threshold declaration",
+          "doc": "sfbt franchissement de seuil a la baisse 09 10 2025",
+          "date": "2025-08-28",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/sfbt/franchissement-de-seuil/sfbt-franchissement-de-seuil-a-la-baisse-09-10-2025.pdf",
+          "about": "PARTNER INVESTMENT crossed an ownership threshold in SFBT",
+          "ref": "E32"
+         },
+         {
+          "source": "threshold declaration",
+          "doc": "sfbt franchissement de seuil a la baisse 27 06 2025",
+          "date": "2025-06-12",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/sfbt/franchissement-de-seuil/sfbt-franchissement-de-seuil-a-la-baisse-27-06-2025.pdf",
+          "about": "PARTNER INVESTMENT crossed an ownership threshold in SFBT",
+          "ref": "E33"
+         },
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "exchange filing: sfbt rapport annuel de gestion 31 12 2021",
+          "date": "2021-12-31",
+          "quote": "Partner Investment SA | 25 990 663 | 10,50%",
+          "link": "",
+          "about": "PARTNER INVESTMENT owns shares in SFBT",
+          "ref": "E34"
+         }
+        ]
+       },
+       {
+        "other": "Partner Invest",
+        "other_id": "ORG:PARTNER INVEST",
+        "other_kind": "company",
+        "relation": "Partner Invest owns shares in SFBT",
+        "types": [
+         "shareholder_of"
+        ],
+        "role": "",
+        "status": "now",
+        "since": "2026-05-19",
+        "until": "",
+        "last_seen": "2026-05-19",
+        "n_documents": 1,
+        "value": 8.24,
+        "unit": "% capital",
+        "value_date": "2026-05-19",
+        "evidence": [
+         {
+          "source": "exchange company page",
+          "doc": "issuer page snapshot 2026-11-03",
+          "date": "2026-05-19",
+          "quote": "",
+          "link": "",
+          "about": "Partner Invest owns shares in SFBT",
+          "ref": "E35"
+         }
+        ]
+       },
+       {
+        "other": "Tunisienne d'Assurances et de Réassurances– STAR",
+        "other_id": "RNE:2388V",
+        "other_kind": "company",
+        "relation": "Tunisienne d'Assurances et de Réassurances– STAR crossed an ownership threshold in SFBT",
+        "types": [
+         "threshold_crossing"
+        ],
+        "role": "",
+        "status": "now",
+        "since": "2025-03-17",
+        "until": "",
+        "last_seen": "2025-03-17",
+        "n_documents": 1,
+        "value": 4.999,
+        "unit": "% capital after",
+        "value_date": "2025-03-17",
+        "evidence": [
+         {
+          "source": "threshold declaration",
+          "doc": "sfbt franchissement de seuil a la baisse 08 04 2025",
+          "date": "2025-03-17",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/sfbt/franchissement-de-seuil/sfbt-franchissement-de-seuil-a-la-baisse-08-04-2025.pdf",
+          "about": "Tunisienne d'Assurances et de Réassurances– STAR crossed an ownership threshold in SFBT",
+          "ref": "E36"
+         }
+        ]
+       },
+       {
+        "other": "BNA",
+        "other_id": "TN0003100609",
+        "other_kind": "listed",
+        "relation": "BNA owns shares in SFBT",
+        "types": [
+         "shareholder_of"
+        ],
+        "role": "",
+        "status": "now",
+        "since": "2013-12-31",
+        "until": "",
+        "last_seen": "2025-12-31",
+        "n_documents": 6,
+        "value": 0.49,
+        "unit": "% capital",
+        "value_date": "2025-12-31",
+        "evidence": [
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BNA BANK at 2025-12-31 (filed with the CMF)",
+          "date": "2025-12-31",
+          "quote": "SFBT | 0,490% | 2 599 | - | - | 2 599 | - | 2 599",
+          "link": "",
+          "about": "BNA owns shares in SFBT",
+          "ref": "E37"
+         },
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BNA at 2024-12-31 (filed with the CMF)",
+          "date": "2024-12-31",
+          "quote": "SFBT | 0,49% | 2 599",
+          "link": "",
+          "about": "BNA owns shares in SFBT",
+          "ref": "E38"
+         },
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "annual statements of BNA at 2023-12-31 (filed with the CMF)",
+          "date": "2023-12-31",
+          "quote": "SFBT | 0,49%",
+          "link": "",
+          "about": "BNA owns shares in SFBT",
+          "ref": "E39"
+         }
+        ]
+       },
+       {
+        "other": "SOCIETE DES BRASSERIES ET GLACIERES INTERNATIONALES - BGI",
+        "other_id": "ORG:SOCIETE DES BRASSERIES GLACIERES INTERNATIONALES BGI",
+        "other_kind": "company",
+        "relation": "SOCIETE DES BRASSERIES ET GLACIERES INTERNATIONALES - BGI crossed an ownership threshold in SFBT",
+        "types": [
+         "threshold_crossing"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2015-06-03",
+        "until": "",
+        "last_seen": "2015-06-03",
+        "n_documents": 1,
+        "value": 50.41,
+        "unit": "% capital after",
+        "value_date": "2015-06-03",
+        "evidence": [
+         {
+          "source": "threshold declaration",
+          "doc": "bull20150610",
+          "date": "2015-06-03",
+          "quote": "",
+          "link": "",
+          "about": "SOCIETE DES BRASSERIES ET GLACIERES INTERNATIONALES - BGI crossed an ownership threshold in SFBT",
+          "ref": "E40"
+         }
+        ]
+       },
+       {
+        "other": "Brasseries et Glacières Internationales",
+        "other_id": "ORG:BRASSERIES GLACIERES INTERNATIONALES",
+        "other_kind": "company",
+        "relation": "Brasseries et Glacières Internationales owns shares in SFBT",
+        "types": [
+         "shareholder_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2021-12-31",
+        "until": "",
+        "last_seen": "2021-12-31",
+        "n_documents": 1,
+        "value": 47.91,
+        "unit": "% capital",
+        "value_date": "2021-12-31",
+        "evidence": [
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "exchange filing: sfbt rapport annuel de gestion 31 12 2021",
+          "date": "2021-12-31",
+          "quote": "Brasseries et Glacières Internationales | 118 588 691 | 47,91%",
+          "link": "",
+          "about": "Brasseries et Glacières Internationales owns shares in SFBT",
+          "ref": "E41"
+         }
+        ]
+       },
+       {
+        "other": "Maghreb Investissement",
+        "other_id": "ORG:MAGHREB INVESTISSEMENT",
+        "other_kind": "company",
+        "relation": "Maghreb Investissement owns shares in SFBT",
+        "types": [
+         "shareholder_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2021-12-31",
+        "until": "",
+        "last_seen": "2021-12-31",
+        "n_documents": 1,
+        "value": 13.61,
+        "unit": "% capital",
+        "value_date": "2021-12-31",
+        "evidence": [
+         {
+          "source": "annual report / financial statements, read by AI",
+          "doc": "exchange filing: sfbt rapport annuel de gestion 31 12 2021",
+          "date": "2021-12-31",
+          "quote": "Maghreb Investissement | 33 675 033 | 13,61%",
+          "link": "",
+          "about": "Maghreb Investissement owns shares in SFBT",
+          "ref": "E42"
+         }
+        ]
+       },
+       {
+        "other": "BANQUE NATIONALE AGRICOLE",
+        "other_id": "RNE:123L",
+        "other_kind": "company",
+        "relation": "BANQUE NATIONALE AGRICOLE crossed an ownership threshold in SFBT",
+        "types": [
+         "threshold_crossing"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2016-10-20",
+        "until": "",
+        "last_seen": "2016-10-20",
+        "n_documents": 1,
+        "value": 9.81,
+        "unit": "% capital after",
+        "value_date": "2016-10-20",
+        "evidence": [
+         {
+          "source": "threshold declaration",
+          "doc": "sfbt franchissement de seuil a la baisse 20 10 2016_0",
+          "date": "2016-10-20",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/sfbt/franchissement-de-seuil/sfbt-franchissement-de-seuil-a-la-baisse-20-10-2016_0.pdf",
+          "about": "BANQUE NATIONALE AGRICOLE crossed an ownership threshold in SFBT",
+          "ref": "E43"
+         }
+        ]
+       },
+       {
+        "other": "ASSURANCES MULTIRISQUES ITTIHAD",
+        "other_id": "RNE:845686P",
+        "other_kind": "company",
+        "relation": "ASSURANCES MULTIRISQUES ITTIHAD crossed an ownership threshold in SFBT",
+        "types": [
+         "threshold_crossing"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2017-06-19",
+        "until": "",
+        "last_seen": "2017-06-19",
+        "n_documents": 1,
+        "value": 3.88,
+        "unit": "% capital after",
+        "value_date": "2017-06-19",
+        "evidence": [
+         {
+          "source": "threshold declaration",
+          "doc": "sfbt franchissement de seuil a la baisse 28 06 2017",
+          "date": "2017-06-19",
+          "quote": "",
+          "link": "https://tunis-stockexchange.com/sites/default/files/societes/sfbt/franchissement-de-seuil/sfbt-franchissement-de-seuil-a-la-baisse-28-06-2017.pdf",
+          "about": "ASSURANCES MULTIRISQUES ITTIHAD crossed an ownership threshold in SFBT",
+          "ref": "E44"
+         }
+        ]
+       },
+       {
+        "other": "Frigorifique et Brasserie de Tunis",
+        "other_id": "ORG:FRIGORIFIQUE BRASSERIE DE TUNIS",
+        "other_kind": "company",
+        "relation": "Frigorifique et Brasserie de Tunis owns shares in SFBT",
+        "types": [
+         "shareholder_of"
+        ],
+        "role": "",
+        "status": "unknown",
+        "since": "2013-04-13",
+        "until": "",
+        "last_seen": "2013-05-17",
+        "n_documents": 2,
+        "evidence": [
+         {
+          "source": "Official Gazette (JORT) notice, read by AI",
+          "doc": "JORT issue 2013-045, notice 2013R01359SANB3",
+          "date": "2013-05-17",
+          "quote": "Messieurs les actionnaires de la Société Frigorifique et Brasserie de Tunis sont convoqués en assemblée générale extraordinaire, pour le vendredi 17 mai 2013 à",
+          "link": "",
+          "about": "Frigorifique et Brasserie de Tunis owns shares in SFBT",
+          "ref": "E45"
+         },
+         {
+          "source": "Official Gazette (JORT) notice, read by AI",
+          "doc": "JORT issue 2013-045, notice 2013R01360SANB3",
+          "date": "2013-04-13",
+          "quote": "Messieurs les actionnaires de la Société Frigorifique et Brasserie de Tunis sont convoqués en assemblée générale ordinaire annuelle, pour le vendredi 17 mai 201",
+          "link": "",
+          "about": "Frigorifique et Brasserie de Tunis owns shares in SFBT",
+          "ref": "E46"
+         }
+        ]
+       }
+      ],
+      "more": 0
+     }
+    }
+   ],
+   "sources": [],
+   "check": {
+    "cited": [],
+    "not_from_tools": []
+   },
+   "suggestions": [
+    "Who is on the board of SFBT?",
+    "Which business group is SFBT in?",
+    "What does SFBT own?"
+   ],
+   "seconds": 68.4
+  }
+ ]
+}

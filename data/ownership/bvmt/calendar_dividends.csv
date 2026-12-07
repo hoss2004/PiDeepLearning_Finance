@@ -1,0 +1,776 @@
+kind,isin,company,date,amount_tnd,detail_url,company_page,tab_page
+dividend,TN0007510019,LAND OR,2026-10-12,0.100,https://tunis-stockexchange.com/land-or-dd-12-10-26,https://tunis-stockexchange.com/informations-land-or,dividendes:0
+dividend,TN0007540016,NEW BODY LINE,2026-09-24,0.050,https://tunis-stockexchange.com/new-body-line-dd-24-09-26,https://tunis-stockexchange.com/informations-new-body-line,dividendes:0
+dividend,TN0006590012,SIAME,2026-09-23,0.070,https://tunis-stockexchange.com/siame-dd-23-09-26,https://tunis-stockexchange.com/informations-siame,dividendes:0
+dividend,TN0007720014,UNIMED,2026-09-09,0.625,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-09-09-26,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:0
+dividend,TN0006530018,SOTETEL,2026-09-09,0.600,https://tunis-stockexchange.com/sotetel-dd-09-09-26,https://tunis-stockexchange.com/informations-sotetel,dividendes:0
+dividend,TN0007740012,ATELIER MEUBLE INTERIEURS,2026-08-27,0.315,https://tunis-stockexchange.com/atelier-meuble-interieurs-dd-27-08-26,https://tunis-stockexchange.com/informations-atelier-meuble-interieurs,dividendes:0
+dividend,TN0003200755,ICF,2026-08-27,3.200,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-27-08-26,,dividendes:0
+dividend,TN0007570013,EURO-CYCLES,2026-08-24,0.700,https://tunis-stockexchange.com/euro-cycles-dd-24-08-26,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:0
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2026-08-17,8.900,https://tunis-stockexchange.com/air-liquide-tunisie-dd-17-08-26,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:0
+dividend,TN0001000108,MONOPRIX,2026-08-14,0.200,https://tunis-stockexchange.com/monoprix-dd-14-08-26,https://tunis-stockexchange.com/informations-monoprix,dividendes:0
+dividend,TN0007210016,ESSOUKNA,2026-08-14,0.100,https://tunis-stockexchange.com/essoukna-dd-14-08-26,https://tunis-stockexchange.com/informations-essoukna,dividendes:0
+dividend,TN0006060016,STAR,2026-08-12,2.593,https://tunis-stockexchange.com/star-dd-12-08-26,https://tunis-stockexchange.com/informations-star,dividendes:0
+dividend,TN0007440019,TELNET HOLDING,2026-08-12,0.350,https://tunis-stockexchange.com/telnet-holding-dd-12-08-26,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:0
+dividend,TN0007400013,CARTHAGE CEMENT,2026-08-10,0.065,https://tunis-stockexchange.com/carthage-cement-dd-10-08-26,https://tunis-stockexchange.com/informations-carthage-cement,dividendes:0
+dividend,TN0006660013,SOTRAPIL,2026-07-28,1.700,https://tunis-stockexchange.com/sotrapil-dd-28-07-26,https://tunis-stockexchange.com/informations-sotrapil,dividendes:0
+dividend,TN0007510019,LAND OR,2026-07-24,0.400,https://tunis-stockexchange.com/land-or-dd-24-07-26,https://tunis-stockexchange.com/informations-land-or,dividendes:0
+dividend,TN0007300015,ARTES,2026-07-22,0.400,https://tunis-stockexchange.com/artes-dd-22-07-26,https://tunis-stockexchange.com/informations-artes,dividendes:0
+dividend,TN0007270010,TPR,2026-07-22,0.500,https://tunis-stockexchange.com/tpr-dd-22-07-26,https://tunis-stockexchange.com/informations-tpr,dividendes:0
+dividend,TN0006560015,SOTUVER,2026-07-15,0.250,https://tunis-stockexchange.com/sotuver-dd-15-07-26,https://tunis-stockexchange.com/informations-sotuver,dividendes:0
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2026-07-13,1.000,https://tunis-stockexchange.com/ennakl-automobiles-dd-13-07-26,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:0
+dividend,TN0007670011,DELICE HOLDING,2026-07-13,0.550,https://tunis-stockexchange.com/delice-holding-dd-13-07-26,https://tunis-stockexchange.com/informations-delice-holding,dividendes:0
+dividend,TN0006580013,SOTUMAG,2026-07-08,0.580,https://tunis-stockexchange.com/sotumag-dd-08-07-26,https://tunis-stockexchange.com/informations-sotumag,dividendes:0
+dividend,TN0007550015,CITY CARS,2026-07-07,1.250,https://tunis-stockexchange.com/city-cars-dd-07-07-26,https://tunis-stockexchange.com/informations-city-cars,dividendes:0
+dividend,TN0007620016,MPBS,2026-07-07,0.240,https://tunis-stockexchange.com/mpbs-dd-07-07-26,https://tunis-stockexchange.com/informations-mpbs,dividendes:0
+dividend,TN0004100202,TUNINVEST-SICAR,2026-07-06,1.500,https://tunis-stockexchange.com/tuninvest-sicar-dd-06-07-26-0,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:0
+dividend,TN0007180011,SITS,2026-07-06,0.050,https://tunis-stockexchange.com/sits-dd-06-07-26,https://tunis-stockexchange.com/informations-sits,dividendes:1
+dividend,TN0003000452,ASTREE,2026-07-01,3.000,https://tunis-stockexchange.com/astree-dd-01-07-26,https://tunis-stockexchange.com/informations-astree,dividendes:1
+dividend,TN0007580012,BEST LEASE,2026-06-26,0.150,https://tunis-stockexchange.com/best-lease-dd-26-06-26,https://tunis-stockexchange.com/informations-best-lease,dividendes:1
+dividend,TN0007610017,Société d'Articles Hygiéniques,2026-06-23,0.400,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-23-06-26,,dividendes:1
+dividend,TN0007530017,ONE TECH HOLDING,2026-06-23,0.330,https://tunis-stockexchange.com/one-tech-holding-dd-23-06-26,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:1
+dividend,TN0004700100,ATL,2026-06-19,0.400,https://tunis-stockexchange.com/atl-dd-19-06-26,https://tunis-stockexchange.com/informations-atl,dividendes:1
+dividend,TN0005700018,POULINA GROUP HOLDING,2026-06-18,0.670,https://tunis-stockexchange.com/poulina-group-holding-dd-18-06-26,https://tunis-stockexchange.com/informations-poulina-gp-holding,dividendes:1
+dividend,TN0003100609,BNA,2026-06-15,1.150,https://tunis-stockexchange.com/bna-dd-15-06-26,https://tunis-stockexchange.com/informations-bna,dividendes:1
+dividend,TN0001100254,SFBT,2026-06-12,0.880,https://tunis-stockexchange.com/sfbt-dd-12-06-26,https://tunis-stockexchange.com/informations-sfbt,dividendes:1
+dividend,TNQPQXRODTH8,SMART TUNISIE,2026-06-10,1.000,https://tunis-stockexchange.com/smart-tunisie-dd-10-06-26,https://tunis-stockexchange.com/informations-smart-tunisie,dividendes:1
+dividend,TNDKJ8O68X14,ASSURANCES MAGHREBIA VIE,2026-06-08,0.421,https://tunis-stockexchange.com/assurances-maghrebia-vie-dd-08-06-26,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:1
+dividend,TN0007830011,ASSURANCES MAGHREBIA,2026-06-08,2.900,https://tunis-stockexchange.com/assurances-maghrebia-dd-08-06-26,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:1
+dividend,TN0003900107,UIB,2026-06-02,1.000,https://tunis-stockexchange.com/uib-dd-02-06-26,https://tunis-stockexchange.com/informations-uib,dividendes:1
+dividend,TN0002600955,STB,2026-05-29,0.200,https://tunis-stockexchange.com/stb-dd-29-05-26,https://tunis-stockexchange.com/informations-stb,dividendes:1
+dividend,TN0003400058,AMEN BANK,2026-05-29,3.600,https://tunis-stockexchange.com/amen-bank-dd-29-05-26,https://tunis-stockexchange.com/informations-amen-bank,dividendes:1
+dividend,TN0007310139,HANNIBAL LEASE,2026-05-26,0.450,https://tunis-stockexchange.com/hannibal-lease-dd-26-05-26,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:1
+dividend,TN0006610018,ATTIJARI LEASING,2026-05-22,2.2,https://tunis-stockexchange.com/attijari-leasing-dd-22-05-26,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:1
+dividend,TN0006720049,BH LEASING,2026-05-21,0.100,https://tunis-stockexchange.com/bh-leasing-dd-21-05-26,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:1
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2026-05-20,1.600,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-20-05-26,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:1
+dividend,TN0007380017,TUNIS RE,2026-05-15,0.550,https://tunis-stockexchange.com/tunis-re-dd-15-05-26,https://tunis-stockexchange.com/informations-tunis-re,dividendes:1
+dividend,TN0006550016,BH ASSURANCE,2026-05-12,1.600,https://tunis-stockexchange.com/bh-assurance-dd-12-05-26,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:1
+dividend,TN0002500650,PLACEMENT DE TUNISIE -SICAF,2026-05-12,3.200,https://tunis-stockexchange.com/placement-de-tunisie-sicaf-dd-12-05-26,https://tunis-stockexchange.com/informations-placement-de-tunisie-sicaf,dividendes:1
+dividend,TN0001800457,BIAT,2026-05-12,6.000,https://tunis-stockexchange.com/biat-dd-12-05-26,https://tunis-stockexchange.com/informations-biat,dividendes:1
+dividend,TN0002200053,BT,2026-05-11,0.350,https://tunis-stockexchange.com/bt-dd-11-05-26,https://tunis-stockexchange.com/informations-bt,dividendes:2
+dividend,TN0002400505,UBCI,2026-05-05,1.300,https://tunis-stockexchange.com/ubci-dd-05-05-26,https://tunis-stockexchange.com/informations-ubci,dividendes:2
+dividend,TN0001400704,SPDIT - SICAF,2026-04-28,1.000,https://tunis-stockexchange.com/spdit-sicaf-dd-28-04-26,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:2
+dividend,TN0004200853,CIL,2026-04-22,2.400,https://tunis-stockexchange.com/cil-dd-22-04-26,https://tunis-stockexchange.com/informations-cil,dividendes:2
+dividend,TN0001600154,ATTIJARI BANK,2026-04-17,4.200,https://tunis-stockexchange.com/attijari-bank-dd-17-04-26,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:2
+dividend,TN0006720049,BH LEASING,2026-04-15,0.100,https://tunis-stockexchange.com/bh-leasing-dd-15-04-26,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:2
+dividend,TN0007700016,OFFICE PLAST,2025-09-16,0.04,https://tunis-stockexchange.com/office-plast-dd-16-09-25,https://tunis-stockexchange.com/informations-office-plast,dividendes:2
+dividend,TN0006530018,SOTETEL,2025-09-15,0.5,https://tunis-stockexchange.com/sotetel-dd-15-09-25,https://tunis-stockexchange.com/informations-sotetel,dividendes:2
+dividend,TN0001000108,MONOPRIX,2025-09-10,0.15,https://tunis-stockexchange.com/monoprix-dd-10-09-25,https://tunis-stockexchange.com/informations-monoprix,dividendes:2
+dividend,TN0007720014,UNIMED,2025-08-26,0.57,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-26-08-25,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:2
+dividend,TN0006590012,SIAME,2025-08-20,0.18,https://tunis-stockexchange.com/siame-dd-20-08-25,https://tunis-stockexchange.com/informations-siame,dividendes:2
+dividend,TN0007570013,EURO-CYCLES,2025-08-15,0.6,https://tunis-stockexchange.com/euro-cycles-dd-15-08-25,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:2
+dividend,TN0007440019,TELNET HOLDING,2025-08-15,0.35,https://tunis-stockexchange.com/telnet-holding-dd-15-08-25,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:2
+dividend,TN0006660013,SOTRAPIL,2025-07-31,1.6,https://tunis-stockexchange.com/sotrapil-dd-31-07-25,https://tunis-stockexchange.com/informations-sotrapil,dividendes:2
+dividend,TN0004100202,TUNINVEST-SICAR,2025-07-29,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-29-07-25,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:2
+dividend,TN0006560015,SOTUVER,2025-07-24,0.25,https://tunis-stockexchange.com/sotuver-dd-24-07-25,https://tunis-stockexchange.com/informations-sotuver,dividendes:2
+dividend,TN0007510019,LAND OR,2025-07-21,0.4,https://tunis-stockexchange.com/land-or-dd-21-07-25,https://tunis-stockexchange.com/informations-land-or,dividendes:2
+dividend,TN0007670011,DELICE HOLDING,2025-07-17,1,https://tunis-stockexchange.com/delice-holding-dd-17-07-25,https://tunis-stockexchange.com/informations-delice-holding,dividendes:2
+dividend,TN0007270010,TPR,2025-07-16,0.45,https://tunis-stockexchange.com/tpr-dd-16-07-25,https://tunis-stockexchange.com/informations-tpr,dividendes:2
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2025-07-15,7.5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-15-07-25,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:2
+dividend,TN0005700018,POULINA GROUP HOLDING,2025-07-11,0.45,https://tunis-stockexchange.com/poulina-group-holding-dd-11-07-25,https://tunis-stockexchange.com/informations-poulina-gp-holding,dividendes:2
+dividend,TN0007620016,MPBS,2025-07-10,0.37,https://tunis-stockexchange.com/mpbs-dd-10-07-25,https://tunis-stockexchange.com/informations-mpbs,dividendes:2
+dividend,TN0003200755,ICF,2025-07-09,7.7,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-09-07-25,,dividendes:2
+dividend,TN0007830011,ASSURANCES MAGHREBIA,2025-07-07,3.15,https://tunis-stockexchange.com/assurances-maghrebia-dd-07-07-25,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:2
+dividend,TNDKJ8O68X14,ASSURANCES MAGHREBIA VIE,2025-07-07,0.36,https://tunis-stockexchange.com/assurances-maghrebia-vie-dd-07-07-25,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:2
+dividend,TN0007550015,CITY CARS,2025-07-04,1.25,https://tunis-stockexchange.com/city-cars-dd-04-07-25,https://tunis-stockexchange.com/informations-city-cars,dividendes:3
+dividend,TN0003000452,ASTREE,2025-07-01,2.5,https://tunis-stockexchange.com/astree-dd-01-07-25,https://tunis-stockexchange.com/informations-astree,dividendes:3
+dividend,TN0007610017,Société d'Articles Hygiéniques,2025-06-23,0.4,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-23-06-25,,dividendes:3
+dividend,TN0007580012,BEST LEASE,2025-06-23,0.15,https://tunis-stockexchange.com/best-lease-dd-23-06-25,https://tunis-stockexchange.com/informations-best-lease,dividendes:3
+dividend,TN0006580013,SOTUMAG,2025-06-20,0.48,https://tunis-stockexchange.com/sotumag-dd-20-06-25,https://tunis-stockexchange.com/informations-sotumag,dividendes:3
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2025-06-20,0.35,https://tunis-stockexchange.com/air-liquide-tunisie-dd-20-06-25,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:3
+dividend,TNQPQXRODTH8,SMART TUNISIE,2025-06-19,0.9,https://tunis-stockexchange.com/smart-tunisie-dd-19-06-25,https://tunis-stockexchange.com/informations-smart-tunisie,dividendes:3
+dividend,TN0003100609,BNA,2025-06-17,1,https://tunis-stockexchange.com/bna-dd-17-06-25,https://tunis-stockexchange.com/informations-bna,dividendes:3
+dividend,TN0007530017,ONE TECH HOLDING,2025-06-13,0.26,https://tunis-stockexchange.com/one-tech-holding-dd-13-06-25,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:3
+dividend,TN0007300015,ARTES,2025-06-10,0.8,https://tunis-stockexchange.com/artes-dd-10-06-25,https://tunis-stockexchange.com/informations-artes,dividendes:3
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2025-06-03,0.88,https://tunis-stockexchange.com/ennakl-automobiles-dd-03-06-25,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:3
+dividend,TN0003900107,UIB,2025-06-02,0.85,https://tunis-stockexchange.com/uib-dd-02-06-25,https://tunis-stockexchange.com/informations-uib,dividendes:3
+dividend,TN0001100254,SFBT,2025-05-30,0.8,https://tunis-stockexchange.com/sfbt-dd-30-05-25,https://tunis-stockexchange.com/informations-sfbt,dividendes:3
+dividend,TN0007310139,HANNIBAL LEASE,2025-05-28,0.45,https://tunis-stockexchange.com/hannibal-lease-dd-28-05-25,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:3
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2025-05-20,1.15,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-20-05-25,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:3
+dividend,TN0003400058,AMEN BANK,2025-05-20,3.3,https://tunis-stockexchange.com/amen-bank-dd-20-05-25,https://tunis-stockexchange.com/informations-amen-bank,dividendes:3
+dividend,TN0007380017,TUNIS RE,2025-05-16,0.48,https://tunis-stockexchange.com/tunis-re-dd-16-05-25,https://tunis-stockexchange.com/informations-tunis-re,dividendes:3
+dividend,TN0006060016,STAR,2025-05-15,8.4,https://tunis-stockexchange.com/star-dd-15-05-25,https://tunis-stockexchange.com/informations-star,dividendes:3
+dividend,TN0001900604,BH BANK,2025-05-12,0.4,https://tunis-stockexchange.com/bh-bank-dd-12-05-25,https://tunis-stockexchange.com/informations-bh-bank,dividendes:3
+dividend,TN0001800457,BIAT,2025-05-12,6,https://tunis-stockexchange.com/biat-dd-12-05-25,https://tunis-stockexchange.com/informations-biat,dividendes:3
+dividend,TN0002400505,UBCI,2025-05-07,1.25,https://tunis-stockexchange.com/ubci-dd-07-05-25,https://tunis-stockexchange.com/informations-ubci,dividendes:3
+dividend,TN0002200053,BT,2025-05-07,0.35,https://tunis-stockexchange.com/bt-dd-07-05-25,https://tunis-stockexchange.com/informations-bt,dividendes:3
+dividend,TN0004200853,CIL,2025-04-28,2.2,https://tunis-stockexchange.com/cil-dd-28-04-25,https://tunis-stockexchange.com/informations-cil,dividendes:3
+dividend,TN0006610018,ATTIJARI LEASING,2025-04-28,2,https://tunis-stockexchange.com/attijari-leasing-dd-28-04-25,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:3
+dividend,TN0001400704,SPDIT - SICAF,2025-04-18,1,https://tunis-stockexchange.com/spdit-sicaf-dd-18-04-25,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:3
+dividend,TN0001600154,ATTIJARI BANK,2025-04-08,5,https://tunis-stockexchange.com/attijari-bank-dd-08-04-25,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:4
+dividend,TN0007630015,SOTIPAPIER,2025-01-03,0.32,https://tunis-stockexchange.com/sotipapier-dd-03-01-25,https://tunis-stockexchange.com/informations-sotipapier,dividendes:4
+dividend,TN0007540016,NEW BODY LINE,2024-09-26,0.3,https://tunis-stockexchange.com/new-body-line-dd-26-09-24,https://tunis-stockexchange.com/informations-new-body-line,dividendes:4
+dividend,TN0006530018,SOTETEL,2024-09-20,0.5,https://tunis-stockexchange.com/sotetel-dd-20-09-24,https://tunis-stockexchange.com/informations-sotetel,dividendes:4
+dividend,TN0001000108,MONOPRIX,2024-09-09,0.1,https://tunis-stockexchange.com/monoprix-dd-09-09-24,https://tunis-stockexchange.com/informations-monoprix,dividendes:4
+dividend,TN0007570013,EURO-CYCLES,2024-09-05,0.3,https://tunis-stockexchange.com/euro-cycles-dd-05-09-24,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:4
+dividend,TN0006590012,SIAME,2024-08-15,0.12,https://tunis-stockexchange.com/siame-dd-15-08-24,https://tunis-stockexchange.com/informations-siame,dividendes:4
+dividend,TN0007440019,TELNET HOLDING,2024-08-05,0.25,https://tunis-stockexchange.com/telnet-holding-dd-05-08-24,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:4
+dividend,TN0006560015,SOTUVER,2024-07-26,0.55,https://tunis-stockexchange.com/sotuver-dd-26-07-24,https://tunis-stockexchange.com/informations-sotuver,dividendes:4
+dividend,TN0004100202,TUNINVEST-SICAR,2024-07-24,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-24-07-24,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:4
+dividend,TN0007670011,DELICE HOLDING,2024-07-17,0.6,https://tunis-stockexchange.com/delice-holding-dd-17-07-24,https://tunis-stockexchange.com/informations-delice-holding,dividendes:4
+dividend,TN0007580012,BEST LEASE,2024-07-15,0.14,https://tunis-stockexchange.com/best-lease-dd-15-07-24,https://tunis-stockexchange.com/informations-best-lease,dividendes:4
+dividend,TN0007300015,ARTES,2024-07-15,0.5,https://tunis-stockexchange.com/artes-dd-15-07-24,https://tunis-stockexchange.com/informations-artes,dividendes:4
+dividend,TN0006660013,SOTRAPIL,2024-07-15,1.4,https://tunis-stockexchange.com/sotrapil-dd-15-07-24,https://tunis-stockexchange.com/informations-sotrapil,dividendes:4
+dividend,TN0007620016,MPBS,2024-07-11,0.2,https://tunis-stockexchange.com/mpbs-dd-11-07-24,https://tunis-stockexchange.com/informations-mpbs,dividendes:4
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2024-07-10,0.7,https://tunis-stockexchange.com/ennakl-automobiles-dd-10-07-24,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:4
+dividend,TN0007550015,CITY CARS,2024-07-08,1.25,https://tunis-stockexchange.com/city-cars-dd-08-07-24,https://tunis-stockexchange.com/informations-city-cars,dividendes:4
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2024-07-08,6.3,https://tunis-stockexchange.com/air-liquide-tunisie-dd-08-07-24,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:4
+dividend,TN0007610017,Société d'Articles Hygiéniques,2024-07-08,0.35,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-08-07-24,,dividendes:4
+dividend,TN0007830011,ASSURANCES MAGHREBIA,2024-07-05,3.1,https://tunis-stockexchange.com/assurances-maghrebia-dd-05-07-24,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:4
+dividend,TN0003200755,ICF,2024-07-05,2.5,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-05-07-24,,dividendes:4
+dividend,TNDKJ8O68X14,ASSURANCES MAGHREBIA VIE,2024-07-05,0.32,https://tunis-stockexchange.com/assurances-maghrebia-vie-dd-05-07-24,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:4
+dividend,TN0003100609,BNA,2024-07-02,0.9,https://tunis-stockexchange.com/bna-dd-02-07-24,https://tunis-stockexchange.com/informations-bna,dividendes:4
+dividend,TN0006580013,SOTUMAG,2024-07-02,0.52,https://tunis-stockexchange.com/sotumag-dd-02-07-24,https://tunis-stockexchange.com/informations-sotumag,dividendes:4
+dividend,TN0003000452,ASTREE,2024-07-01,2.2,https://tunis-stockexchange.com/astree-dd-01-07-24,https://tunis-stockexchange.com/informations-astree,dividendes:4
+dividend,TN0007270010,TPR,2024-06-20,0.4,https://tunis-stockexchange.com/tpr-dd-20-06-24,https://tunis-stockexchange.com/informations-tpr,dividendes:5
+dividend,TNQPQXRODTH8,SMART TUNISIE,2024-06-12,1.05,https://tunis-stockexchange.com/smart-tunisie-dd-12-06-24,https://tunis-stockexchange.com/informations-smart-tunisie,dividendes:5
+dividend,TN0003900107,UIB,2024-06-03,0.85,https://tunis-stockexchange.com/uib-dd-03-06-24,https://tunis-stockexchange.com/informations-uib,dividendes:5
+dividend,TN0001100254,SFBT,2024-05-31,0.74,https://tunis-stockexchange.com/sfbt-dd-31-05-24,https://tunis-stockexchange.com/informations-sfbt,dividendes:5
+dividend,TN0007530017,ONE TECH HOLDING,2024-05-29,0.25,https://tunis-stockexchange.com/one-tech-holding-dd-29-05-24,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:5
+dividend,TN0007310139,HANNIBAL LEASE,2024-05-28,0.4,https://tunis-stockexchange.com/hannibal-lease-dd-28-05-24,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:5
+dividend,TN0007380017,TUNIS RE,2024-05-24,0.45,https://tunis-stockexchange.com/tunis-re-dd-24-05-24,https://tunis-stockexchange.com/informations-tunis-re,dividendes:5
+dividend,TN0006610018,ATTIJARI LEASING,2024-05-23,1.5,https://tunis-stockexchange.com/attijari-leasing-dd-23-05-24,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:5
+dividend,TN0006060016,STAR,2024-05-22,6.43,https://tunis-stockexchange.com/star-dd-22-05-24,https://tunis-stockexchange.com/informations-star,dividendes:5
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2024-05-17,1.1,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-17-05-24,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:5
+dividend,TN0003400058,AMEN BANK,2024-05-14,3.22,https://tunis-stockexchange.com/amen-bank-dd-14-05-24,https://tunis-stockexchange.com/informations-amen-bank,dividendes:5
+dividend,TN0001800457,BIAT,2024-05-13,6,https://tunis-stockexchange.com/biat-dd-13-05-24,https://tunis-stockexchange.com/informations-biat,dividendes:5
+dividend,TN0001900604,BH BANK,2024-05-10,1.1,https://tunis-stockexchange.com/bh-bank-dd-10-05-24,https://tunis-stockexchange.com/informations-bh-bank,dividendes:5
+dividend,TN0002200053,BT,2024-05-07,0.29,https://tunis-stockexchange.com/bt-dd-07-05-24,https://tunis-stockexchange.com/informations-bt,dividendes:5
+dividend,TN0002400505,UBCI,2024-05-07,1.25,https://tunis-stockexchange.com/ubci-dd-07-05-24,https://tunis-stockexchange.com/informations-ubci,dividendes:5
+dividend,TN0006550016,BH ASSURANCE,2024-05-02,1.5,https://tunis-stockexchange.com/bh-assurance-dd-02-05-24,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:5
+dividend,TN0004200853,CIL,2024-04-25,2,https://tunis-stockexchange.com/cil-dd-25-04-24,https://tunis-stockexchange.com/informations-cil,dividendes:5
+dividend,TN0001600154,ATTIJARI BANK,2024-04-17,4.5,https://tunis-stockexchange.com/attijari-bank-dd-17-04-24,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:5
+dividend,TN0001400704,SPDIT - SICAF,2024-04-15,0.85,https://tunis-stockexchange.com/spdit-sicaf-dd-15-04-24,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:5
+dividend,TN0007630015,SOTIPAPIER,2024-01-02,0.47,https://tunis-stockexchange.com/sotipapier-dd-02-01-24,https://tunis-stockexchange.com/informations-sotipapier,dividendes:5
+dividend,TN0007540016,NEW BODY LINE,2023-09-20,0.3,https://tunis-stockexchange.com/new-body-line-dd-20-09-23,https://tunis-stockexchange.com/informations-new-body-line,dividendes:5
+dividend,TN0007300015,ARTES,2023-08-18,1,https://tunis-stockexchange.com/artes-dd-18-08-23,https://tunis-stockexchange.com/informations-artes,dividendes:5
+dividend,TN0007720014,UNIMED,2023-07-31,0.47,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-31-07-23,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:5
+dividend,TN0006590012,SIAME,2023-07-27,0.07,https://tunis-stockexchange.com/siame-dd-27-07-23,https://tunis-stockexchange.com/informations-siame,dividendes:5
+dividend,TN0007210016,ESSOUKNA,2023-07-27,0.1,https://tunis-stockexchange.com/essoukna-dd-27-07-23,https://tunis-stockexchange.com/informations-essoukna,dividendes:5
+dividend,TN0006660013,SOTRAPIL,2023-07-24,1.35,https://tunis-stockexchange.com/sotrapil-dd-24-07-23,https://tunis-stockexchange.com/informations-sotrapil,dividendes:6
+dividend,TN0007570013,EURO-CYCLES,2023-07-20,1,https://tunis-stockexchange.com/euro-cycles-dd-20-07-23,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:6
+dividend,TN0006560015,SOTUVER,2023-07-20,0.55,https://tunis-stockexchange.com/sotuver-dd-20-07-23,https://tunis-stockexchange.com/informations-sotuver,dividendes:6
+dividend,TN0007670011,DELICE HOLDING,2023-07-18,0.4,https://tunis-stockexchange.com/delice-holding-dd-18-07-23,https://tunis-stockexchange.com/informations-delice-holding,dividendes:6
+dividend,TN0007270010,TPR,2023-07-18,0.33,https://tunis-stockexchange.com/tpr-dd-18-07-23,https://tunis-stockexchange.com/informations-tpr,dividendes:6
+dividend,TN0007550015,CITY CARS,2023-07-17,1.25,https://tunis-stockexchange.com/city-cars-dd-17-07-23,https://tunis-stockexchange.com/informations-city-cars,dividendes:6
+dividend,TN0007620016,MPBS,2023-07-13,0.22,https://tunis-stockexchange.com/mpbs-dd-13-07-23,https://tunis-stockexchange.com/informations-mpbs,dividendes:6
+dividend,TN0003100609,BNA,2023-07-12,0.8,https://tunis-stockexchange.com/bna-dd-12-07-23,https://tunis-stockexchange.com/informations-bna,dividendes:6
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2023-07-12,5.5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-12-07-23,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:6
+dividend,TN0007580012,BEST LEASE,2023-07-11,0.13,https://tunis-stockexchange.com/best-lease-dd-11-07-23,https://tunis-stockexchange.com/informations-best-lease,dividendes:6
+dividend,TN0006580013,SOTUMAG,2023-07-06,0.42,https://tunis-stockexchange.com/sotumag-dd-06-07-23,https://tunis-stockexchange.com/informations-sotumag,dividendes:6
+dividend,TN0003200755,ICF,2023-07-04,7.5,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-04-07-23,,dividendes:6
+dividend,TN0007610017,Société d'Articles Hygiéniques,2023-07-03,0.33,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-03-07-23,,dividendes:6
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2023-06-30,0.65,https://tunis-stockexchange.com/ennakl-automobiles-dd-30-06-23,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:6
+dividend,TN0003000452,ASTREE,2023-06-27,2,https://tunis-stockexchange.com/astree-dd-27-06-23,https://tunis-stockexchange.com/informations-astree,dividendes:6
+dividend,TN0004100202,TUNINVEST-SICAR,2023-06-12,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-12-06-23,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:6
+dividend,TN0007530017,ONE TECH HOLDING,2023-06-12,0.18,https://tunis-stockexchange.com/one-tech-holding-dd-12-06-23,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:6
+dividend,TN0006060016,STAR,2023-06-09,6.22,https://tunis-stockexchange.com/star-dd-09-06-23,https://tunis-stockexchange.com/informations-star,dividendes:6
+dividend,TN0007440019,TELNET HOLDING,2023-06-09,0.55,https://tunis-stockexchange.com/telnet-holding-dd-09-06-23,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:6
+dividend,TNQPQXRODTH8,SMART TUNISIE,2023-06-07,1.7,https://tunis-stockexchange.com/smart-tunisie-dd-07-06-23,https://tunis-stockexchange.com/informations-smart-tunisie,dividendes:6
+dividend,TN0003900107,UIB,2023-06-05,0.8,https://tunis-stockexchange.com/uib-dd-05-06-23,https://tunis-stockexchange.com/informations-uib,dividendes:6
+dividend,TN0007830011,ASSURANCES MAGHREBIA,2023-06-01,2.34,https://tunis-stockexchange.com/assurances-maghrebia-dd-01-06-23,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:6
+dividend,TNDKJ8O68X14,ASSURANCES MAGHREBIA VIE,2023-06-01,0.29,https://tunis-stockexchange.com/assurances-maghrebia-vie-dd-01-06-23,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:6
+dividend,TN0001100254,SFBT,2023-05-31,0.74,https://tunis-stockexchange.com/sfbt-dd-31-05-23,https://tunis-stockexchange.com/informations-sfbt,dividendes:6
+dividend,TN0007310139,HANNIBAL LEASE,2023-05-29,0.3,https://tunis-stockexchange.com/hannibal-lease-dd-29-05-23,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:6
+dividend,TN0006610018,ATTIJARI LEASING,2023-05-25,1.5,https://tunis-stockexchange.com/attijari-leasing-dd-25-05-23,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:7
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2023-05-22,0.85,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-22-05-23,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:7
+dividend,TN0007380017,TUNIS RE,2023-05-19,0.4,https://tunis-stockexchange.com/tunis-re-dd-19-05-23,https://tunis-stockexchange.com/informations-tunis-re,dividendes:7
+dividend,TN0003400058,AMEN BANK,2023-05-18,2.05,https://tunis-stockexchange.com/amen-bank-dd-18-05-23,https://tunis-stockexchange.com/informations-amen-bank,dividendes:7
+dividend,TN0001800457,BIAT,2023-05-15,5.8,https://tunis-stockexchange.com/biat-dd-15-05-23,https://tunis-stockexchange.com/informations-biat,dividendes:7
+dividend,TN0001900604,BH BANK,2023-05-10,0.9,https://tunis-stockexchange.com/bh-bank-dd-10-05-23,https://tunis-stockexchange.com/informations-bh-bank,dividendes:7
+dividend,TN0002400505,UBCI,2023-05-09,1.25,https://tunis-stockexchange.com/ubci-dd-09-05-23,https://tunis-stockexchange.com/informations-ubci,dividendes:7
+dividend,TN0002200053,BT,2023-05-09,0.28,https://tunis-stockexchange.com/bt-dd-09-05-23,https://tunis-stockexchange.com/informations-bt,dividendes:7
+dividend,TN0006550016,BH ASSURANCE,2023-05-05,1.25,https://tunis-stockexchange.com/bh-assurance-dd-05-05-23,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:7
+dividend,TN0001600154,ATTIJARI BANK,2023-04-27,4,https://tunis-stockexchange.com/attijari-bank-dd-27-04-23,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:7
+dividend,TN0004200853,CIL,2023-04-27,2.2,https://tunis-stockexchange.com/cil-dd-27-04-23,https://tunis-stockexchange.com/informations-cil,dividendes:7
+dividend,TN0001400704,SPDIT - SICAF,2023-04-26,0.7,https://tunis-stockexchange.com/spdit-sicaf-dd-26-04-23,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:7
+dividend,TN0007540016,NEW BODY LINE,2022-09-26,0.5,https://tunis-stockexchange.com/new-body-line-dd-26-09-22,https://tunis-stockexchange.com/informations-new-body-line,dividendes:7
+dividend,TN0004100202,TUNINVEST-SICAR,2022-08-05,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-05-08-22,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:7
+dividend,TN0007270010,TPR,2022-07-27,0.3,https://tunis-stockexchange.com/tpr-dd-27-07-22,https://tunis-stockexchange.com/informations-tpr,dividendes:7
+dividend,TN0006590012,SIAME,2022-07-27,0.18,https://tunis-stockexchange.com/siame-dd-27-07-22,https://tunis-stockexchange.com/informations-siame,dividendes:7
+dividend,TN0006580013,SOTUMAG,2022-07-26,0.4,https://tunis-stockexchange.com/sotumag-dd-26-07-22,https://tunis-stockexchange.com/informations-sotumag,dividendes:7
+dividend,TN0007610017,Société d'Articles Hygiéniques,2022-07-26,0.21,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-26-07-22,,dividendes:7
+dividend,TN0006560015,SOTUVER,2022-07-22,0.4,https://tunis-stockexchange.com/sotuver-dd-22-07-22,https://tunis-stockexchange.com/informations-sotuver,dividendes:7
+dividend,TN0007580012,BEST LEASE,2022-07-22,0.12,https://tunis-stockexchange.com/best-lease-dd-22-07-22,https://tunis-stockexchange.com/informations-best-lease,dividendes:7
+dividend,TN0007570013,EURO-CYCLES,2022-07-21,1.67,https://tunis-stockexchange.com/euro-cycles-dd-21-07-22,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:7
+dividend,TN0007550015,CITY CARS,2022-07-20,1.25,https://tunis-stockexchange.com/city-cars-dd-20-07-22,https://tunis-stockexchange.com/informations-city-cars,dividendes:7
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2022-07-18,5.5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-18-07-22,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:7
+dividend,TN0007670011,DELICE HOLDING,2022-07-15,0.37,https://tunis-stockexchange.com/delice-holding-dd-15-07-22,https://tunis-stockexchange.com/informations-delice-holding,dividendes:7
+dividend,TN0006660013,SOTRAPIL,2022-07-15,1.1,https://tunis-stockexchange.com/sotrapil-dd-15-07-22,https://tunis-stockexchange.com/informations-sotrapil,dividendes:7
+dividend,TN0007510019,LAND OR,2022-07-15,0.32,https://tunis-stockexchange.com/land-or-dd-15-07-22,https://tunis-stockexchange.com/informations-land-or,dividendes:8
+dividend,TN0007300015,ARTES,2022-07-06,0.8,https://tunis-stockexchange.com/artes-dd-06-07-22,https://tunis-stockexchange.com/informations-artes,dividendes:8
+dividend,TN0007720014,UNIMED,2022-07-06,0.41,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-06-07-22,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:8
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2022-06-30,0.65,https://tunis-stockexchange.com/ennakl-automobiles-dd-30-06-22,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:8
+dividend,TN0007620016,MPBS,2022-06-30,0.2,https://tunis-stockexchange.com/mpbs-dd-30-06-22,https://tunis-stockexchange.com/informations-mpbs,dividendes:8
+dividend,TN0003200755,ICF,2022-06-28,3.7,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-28-06-22,,dividendes:8
+dividend,TN0003000452,ASTREE,2022-06-28,2.8,https://tunis-stockexchange.com/astree-dd-28-06-22,https://tunis-stockexchange.com/informations-astree,dividendes:8
+dividend,TN0007630015,SOTIPAPIER,2022-06-24,0.47,https://tunis-stockexchange.com/sotipapier-dd-24-06-22,https://tunis-stockexchange.com/informations-sotipapier,dividendes:8
+dividend,TN0007380017,TUNIS RE,2022-06-16,0.35,https://tunis-stockexchange.com/tunis-re-dd-16-06-22,https://tunis-stockexchange.com/informations-tunis-re,dividendes:8
+dividend,TN0007530017,ONE TECH HOLDING,2022-06-10,0.23,https://tunis-stockexchange.com/one-tech-holding-dd-10-06-22,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:8
+dividend,TNQPQXRODTH8,SMART TUNISIE,2022-06-07,2.25,https://tunis-stockexchange.com/smart-tunisie-dd-07-06-22,https://tunis-stockexchange.com/informations-smart-tunisie,dividendes:8
+dividend,TN0006060016,STAR,2022-06-01,3.65,https://tunis-stockexchange.com/star-dd-01-06-22,https://tunis-stockexchange.com/informations-star,dividendes:8
+dividend,TNDKJ8O68X14,ASSURANCES MAGHREBIA VIE,2022-06-01,1.89,https://tunis-stockexchange.com/assurances-maghrebia-vie-dd-01-06-22,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:8
+dividend,TN0007830011,ASSURANCES MAGHREBIA,2022-06-01,2.21,https://tunis-stockexchange.com/assurances-maghrebia-dd-01-06-22,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:8
+dividend,TN0003900107,UIB,2022-05-30,0.7,https://tunis-stockexchange.com/uib-dd-30-05-22,https://tunis-stockexchange.com/informations-uib,dividendes:8
+dividend,TN0007310139,HANNIBAL LEASE,2022-05-26,0.2,https://tunis-stockexchange.com/hannibal-lease-dd-26-05-22,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:8
+dividend,TN0001100254,SFBT,2022-05-24,0.72,https://tunis-stockexchange.com/sfbt-dd-24-05-22,https://tunis-stockexchange.com/informations-sfbt,dividendes:8
+dividend,TN0007440019,TELNET HOLDING,2022-05-24,0.5,https://tunis-stockexchange.com/telnet-holding-dd-24-05-22,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:8
+dividend,TN0006610018,ATTIJARI LEASING,2022-05-24,1.2,https://tunis-stockexchange.com/attijari-leasing-dd-24-05-22,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:8
+dividend,TN0003100609,BNA,2022-05-23,0.8,https://tunis-stockexchange.com/bna-dd-23-05-22,https://tunis-stockexchange.com/informations-bna,dividendes:8
+dividend,TN0003400058,AMEN BANK,2022-05-16,1.45,https://tunis-stockexchange.com/amen-bank-dd-16-05-22,https://tunis-stockexchange.com/informations-amen-bank,dividendes:8
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2022-05-11,0.5,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-11-05-22,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:8
+dividend,TN0001900604,BH BANK,2022-05-10,0.95,https://tunis-stockexchange.com/bh-bank-dd-10-05-22,https://tunis-stockexchange.com/informations-bh-bank,dividendes:8
+dividend,TN0002200053,BT,2022-05-10,0.28,https://tunis-stockexchange.com/bt-dd-10-05-22,https://tunis-stockexchange.com/informations-bt,dividendes:8
+dividend,TN0001800457,BIAT,2022-05-09,5.2,https://tunis-stockexchange.com/biat-dd-09-05-22,https://tunis-stockexchange.com/informations-biat,dividendes:8
+dividend,TN0002400505,UBCI,2022-05-06,0.75,https://tunis-stockexchange.com/ubci-dd-06-05-22,https://tunis-stockexchange.com/informations-ubci,dividendes:9
+dividend,TN0001400704,SPDIT - SICAF,2022-04-28,0.6,https://tunis-stockexchange.com/spdit-sicaf-dd-28-04-22,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:9
+dividend,TN0004200853,CIL,2022-04-21,1.9,https://tunis-stockexchange.com/cil-dd-21-04-22,https://tunis-stockexchange.com/informations-cil,dividendes:9
+dividend,TN0001600154,ATTIJARI BANK,2022-04-19,3.15,https://tunis-stockexchange.com/attijari-bank-dd-19-04-22,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:9
+dividend,TN0006550016,BH ASSURANCE,2022-04-07,1.1,https://tunis-stockexchange.com/bh-assurance-dd-07-04-22,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:9
+dividend,TN0006530018,SOTETEL,2021-10-14,0.1,https://tunis-stockexchange.com/sotetel-dd-14-10-21,https://tunis-stockexchange.com/informations-sotetel,dividendes:9
+dividend,TNQPQXRODTH8,SMART TUNISIE,2021-09-28,1.33,https://tunis-stockexchange.com/smart-tunisie-dd-28-09-21,https://tunis-stockexchange.com/informations-smart-tunisie,dividendes:9
+dividend,TN0006580013,SOTUMAG,2021-09-23,0.22,https://tunis-stockexchange.com/sotumag-dd-23-09-21,https://tunis-stockexchange.com/informations-sotumag,dividendes:9
+dividend,TN0007300015,ARTES,2021-09-06,0.8,https://tunis-stockexchange.com/artes-dd-06-09-21,https://tunis-stockexchange.com/informations-artes,dividendes:9
+dividend,TN0007540016,NEW BODY LINE,2021-08-23,0.36,https://tunis-stockexchange.com/new-body-line-dd-23-08-21,https://tunis-stockexchange.com/informations-new-body-line,dividendes:9
+dividend,TN0004100202,TUNINVEST-SICAR,2021-07-23,1.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-23-07-21,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:9
+dividend,TN0007580012,BEST LEASE,2021-07-23,0.11,https://tunis-stockexchange.com/best-lease-dd-23-07-21,https://tunis-stockexchange.com/informations-best-lease,dividendes:9
+dividend,TN0007440019,TELNET HOLDING,2021-07-16,0.25,https://tunis-stockexchange.com/telnet-holding-dd-16-07-21,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:9
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2021-07-15,4.5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-15-07-21,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:9
+dividend,TN0006560015,SOTUVER,2021-07-15,0.34,https://tunis-stockexchange.com/sotuver-dd-15-07-21,https://tunis-stockexchange.com/informations-sotuver,dividendes:9
+dividend,TN0007510019,LAND OR,2021-07-15,0.2,https://tunis-stockexchange.com/land-or-dd-15-07-21,https://tunis-stockexchange.com/informations-land-or,dividendes:9
+dividend,TN0006590012,SIAME,2021-07-15,0.12,https://tunis-stockexchange.com/siame-dd-15-07-21,https://tunis-stockexchange.com/informations-siame,dividendes:9
+dividend,TN0007670011,DELICE HOLDING,2021-07-13,0.37,https://tunis-stockexchange.com/delice-holding-dd-13-07-21,https://tunis-stockexchange.com/informations-delice-holding,dividendes:9
+dividend,TN0006660013,SOTRAPIL,2021-07-12,1.05,https://tunis-stockexchange.com/sotrapil-dd-12-07-21,https://tunis-stockexchange.com/informations-sotrapil,dividendes:9
+dividend,TN0007550015,CITY CARS,2021-07-08,0.83,https://tunis-stockexchange.com/city-cars-dd-08-07-21,https://tunis-stockexchange.com/informations-city-cars,dividendes:9
+dividend,TN0007620016,MPBS,2021-07-08,0.1,https://tunis-stockexchange.com/mpbs-dd-08-07-21,https://tunis-stockexchange.com/informations-mpbs,dividendes:9
+dividend,TN0007270010,TPR,2021-07-07,0.3,https://tunis-stockexchange.com/tpr-dd-07-07-21,https://tunis-stockexchange.com/informations-tpr,dividendes:9
+dividend,TN0003200755,ICF,2021-07-06,1.5,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-06-07-21,,dividendes:9
+dividend,TNDKJ8O68X14,ASSURANCES MAGHREBIA VIE,2021-07-01,1.38,https://tunis-stockexchange.com/assurances-maghrebia-vie-dd-01-07-21,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:9
+dividend,TN0007830011,ASSURANCES MAGHREBIA,2021-07-01,1.87,https://tunis-stockexchange.com/assurances-maghrebia-dd-01-07-21-0,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:9
+dividend,TN0003100609,BNA,2021-07-01,0.5,https://tunis-stockexchange.com/bna-dd-01-07-21,https://tunis-stockexchange.com/informations-bna,dividendes:10
+dividend,TN0003000452,ASTREE,2021-06-30,2.8,https://tunis-stockexchange.com/astree-dd-30-06-21,https://tunis-stockexchange.com/informations-astree,dividendes:10
+dividend,TN0007720014,UNIMED,2021-06-30,0.47,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-30-06-21,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:10
+dividend,TN0005700018,POULINA GROUP HOLDING,2021-06-29,0.26,https://tunis-stockexchange.com/poulina-group-holding-dd-29-06-21,https://tunis-stockexchange.com/informations-poulina-gp-holding,dividendes:10
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2021-06-25,0.65,https://tunis-stockexchange.com/ennakl-automobiles-dd-25-06-21,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:10
+dividend,TN0007630015,SOTIPAPIER,2021-06-25,0.43,https://tunis-stockexchange.com/sotipapier-dd-25-06-21,https://tunis-stockexchange.com/informations-sotipapier,dividendes:10
+dividend,TN0007610017,Société d'Articles Hygiéniques,2021-06-23,0.23,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-23-06-21,,dividendes:10
+dividend,TN0001100254,SFBT,2021-06-03,0.72,https://tunis-stockexchange.com/sfbt-dd-03-06-21,https://tunis-stockexchange.com/informations-sfbt,dividendes:10
+dividend,TN0006610018,ATTIJARI LEASING,2021-05-28,0.5,https://tunis-stockexchange.com/attijari-leasing-dd-28-05-21,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:10
+dividend,TN0007380017,TUNIS RE,2021-05-28,0.25,https://tunis-stockexchange.com/tunis-re-dd-28-05-21,https://tunis-stockexchange.com/informations-tunis-re,dividendes:10
+dividend,TN0007530017,ONE TECH HOLDING,2021-05-18,0.25,https://tunis-stockexchange.com/one-tech-holding-dd-18-05-21,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:10
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2021-05-18,0.36,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-18-05-21,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:10
+dividend,TN0006060016,STAR,2021-05-17,2.84,https://tunis-stockexchange.com/star-dd-17-05-21,https://tunis-stockexchange.com/informations-star,dividendes:10
+dividend,TN0007570013,EURO-CYCLES,2021-05-17,1.52,https://tunis-stockexchange.com/euro-cycles-dd-17-05-21,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:10
+dividend,TN0001800457,BIAT,2021-05-10,5,https://tunis-stockexchange.com/biat-dd-10-05-21,https://tunis-stockexchange.com/informations-biat,dividendes:10
+dividend,TN0001900604,BH BANK,2021-05-10,0.6,https://tunis-stockexchange.com/bh-bank-dd-10-05-21,https://tunis-stockexchange.com/informations-bh-bank,dividendes:10
+dividend,TN0003400058,AMEN BANK,2021-05-06,2.15,https://tunis-stockexchange.com/amen-bank-dd-06-05-21,https://tunis-stockexchange.com/informations-amen-bank,dividendes:10
+dividend,TN0004200853,CIL,2021-05-06,1.8,https://tunis-stockexchange.com/cil-dd-06-05-21,https://tunis-stockexchange.com/informations-cil,dividendes:10
+dividend,TN0002400505,UBCI,2021-05-06,1,https://tunis-stockexchange.com/ubci-dd-06-05-21,https://tunis-stockexchange.com/informations-ubci,dividendes:10
+dividend,TN0001600154,ATTIJARI BANK,2021-05-05,2.7,https://tunis-stockexchange.com/attijari-bank-dd-05-05-21,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:10
+dividend,TN0002200053,BT,2021-05-04,0.35,https://tunis-stockexchange.com/bt-dd-04-05-21,https://tunis-stockexchange.com/informations-bt,dividendes:10
+dividend,TN0003900107,UIB,2021-05-03,0.7,https://tunis-stockexchange.com/uib-dd-03-05-21,https://tunis-stockexchange.com/informations-uib,dividendes:10
+dividend,TN0001400704,SPDIT - SICAF,2021-04-15,0.6,https://tunis-stockexchange.com/spdit-sicaf-dd-15-04-21,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:10
+dividend,TN0006550016,BH ASSURANCE,2021-04-15,1,https://tunis-stockexchange.com/bh-assurance-dd-15-04-21,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:10
+dividend,TN0007300015,ARTES,2020-10-21,0.29,https://tunis-stockexchange.com/artes-dd-21-10-20,https://tunis-stockexchange.com/informations-artes,dividendes:11
+dividend,TN0007530017,ONE TECH HOLDING,2020-10-16,0.25,https://tunis-stockexchange.com/one-tech-holding-dd-16-10-20,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:11
+dividend,TN0006560015,SOTUVER,2020-10-09,0.15,https://tunis-stockexchange.com/sotuver-dd-09-10-20,https://tunis-stockexchange.com/informations-sotuver,dividendes:11
+dividend,TN0007540016,NEW BODY LINE,2020-09-24,0.25,https://tunis-stockexchange.com/new-body-line-dd-24-09-20,https://tunis-stockexchange.com/informations-new-body-line,dividendes:11
+dividend,TN0007630015,SOTIPAPIER,2020-09-23,0.47,https://tunis-stockexchange.com/sotipapier-dd-23-09-20,https://tunis-stockexchange.com/informations-sotipapier,dividendes:11
+dividend,TN0006580013,SOTUMAG,2020-09-18,0.14,https://tunis-stockexchange.com/sotumag-dd-18-09-20,https://tunis-stockexchange.com/informations-sotumag,dividendes:11
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2020-09-15,0.25,https://tunis-stockexchange.com/ennakl-automobiles-dd-15-09-20,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:11
+dividend,TN0007550015,CITY CARS,2020-08-31,0.6,https://tunis-stockexchange.com/city-cars-dd-31-08-20,https://tunis-stockexchange.com/informations-city-cars,dividendes:11
+dividend,TN0007570013,EURO-CYCLES,2020-08-12,1.09,https://tunis-stockexchange.com/euro-cycles-dd-12-08-20,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:11
+dividend,TN0004100202,TUNINVEST-SICAR,2020-08-10,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-10-08-20,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:11
+dividend,TN0006590012,SIAME,2020-07-30,0.12,https://tunis-stockexchange.com/siame-dd-30-07-20,https://tunis-stockexchange.com/informations-siame,dividendes:11
+dividend,TN0007210016,ESSOUKNA,2020-07-29,0.04,https://tunis-stockexchange.com/essoukna-dd-29-07-20,https://tunis-stockexchange.com/informations-essoukna,dividendes:11
+dividend,TN0001100254,SFBT,2020-07-23,0.65,https://tunis-stockexchange.com/sfbt-dd-23-07-20,https://tunis-stockexchange.com/informations-sfbt,dividendes:11
+dividend,TN0007140015,ASSAD,2020-07-22,0.25,https://tunis-stockexchange.com/assad-dd-22-07-20,https://tunis-stockexchange.com/informations-assad,dividendes:11
+dividend,TN0007610017,Société d'Articles Hygiéniques,2020-07-20,0.15,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-20-07-20,,dividendes:11
+dividend,TN0003000452,ASTREE,2020-07-17,6,https://tunis-stockexchange.com/astree-dd-17-07-20,https://tunis-stockexchange.com/informations-astree,dividendes:11
+dividend,TN0007440019,TELNET HOLDING,2020-07-15,0.2,https://tunis-stockexchange.com/telnet-holding-dd-15-07-20,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:11
+dividend,TN0006060016,STAR,2020-07-15,3.82,https://tunis-stockexchange.com/star-dd-15-07-20,https://tunis-stockexchange.com/informations-star,dividendes:11
+dividend,TN0006660013,SOTRAPIL,2020-07-15,1.05,https://tunis-stockexchange.com/sotrapil-dd-15-07-20,https://tunis-stockexchange.com/informations-sotrapil,dividendes:11
+dividend,TN0007510019,LAND OR,2020-07-15,0.18,https://tunis-stockexchange.com/land-or-dd-15-07-20,https://tunis-stockexchange.com/informations-land-or,dividendes:11
+dividend,TN0007670011,DELICE HOLDING,2020-07-13,0.33,https://tunis-stockexchange.com/delice-holding-dd-13-07-20,https://tunis-stockexchange.com/informations-delice-holding,dividendes:11
+dividend,TN0006550016,BH ASSURANCE,2020-07-07,1,https://tunis-stockexchange.com/bh-assurance-dd-07-07-20,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:11
+dividend,TN0003200755,ICF,2020-07-07,8,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-07-07-20,,dividendes:11
+dividend,TN0001400704,SPDIT - SICAF,2020-05-06,0.6,https://tunis-stockexchange.com/spdit-sicaf-dd-06-05-20,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:11
+dividend,TN0006440010,MAGASIN GENERAL,2019-08-28,0.4,https://tunis-stockexchange.com/magasin-general-dd-28-08-19,https://tunis-stockexchange.com/informations-magasin-general,dividendes:11
+dividend,TN0007720014,UNIMED,2019-08-22,0.35,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-22-08-19,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:12
+dividend,TN0006530018,SOTETEL,2019-08-20,0.1,https://tunis-stockexchange.com/sotetel-dd-20-08-19,https://tunis-stockexchange.com/informations-sotetel,dividendes:12
+dividend,TN0007270010,TPR,2019-08-15,0.24,https://tunis-stockexchange.com/tpr-dd-15-08-19,https://tunis-stockexchange.com/informations-tpr,dividendes:12
+dividend,TN0007540016,NEW BODY LINE,2019-08-14,0.6,https://tunis-stockexchange.com/new-body-line-dd-14-08-19,https://tunis-stockexchange.com/informations-new-body-line,dividendes:12
+dividend,TN0006560015,SOTUVER,2019-08-09,0.3,https://tunis-stockexchange.com/sotuver-dd-09-08-19,https://tunis-stockexchange.com/informations-sotuver,dividendes:12
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2019-08-08,0.58,https://tunis-stockexchange.com/ennakl-automobiles-dd-08-08-19,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:12
+dividend,TN0007300015,ARTES,2019-08-02,0.53,https://tunis-stockexchange.com/artes-dd-02-08-19,https://tunis-stockexchange.com/informations-artes,dividendes:12
+dividend,TN0007510019,LAND OR,2019-08-01,0.6,https://tunis-stockexchange.com/land-or-dd-01-08-19,https://tunis-stockexchange.com/informations-land-or,dividendes:12
+dividend,TN0006580013,SOTUMAG,2019-07-17,0.11,https://tunis-stockexchange.com/sotumag-dd-17-07-19,https://tunis-stockexchange.com/informations-sotumag,dividendes:12
+dividend,TN0006590012,SIAME,2019-07-17,0.15,https://tunis-stockexchange.com/siame-dd-17-07-19,https://tunis-stockexchange.com/informations-siame,dividendes:12
+dividend,TN0007550015,CITY CARS,2019-07-15,0.95,https://tunis-stockexchange.com/city-cars-dd-15-07-19,https://tunis-stockexchange.com/informations-city-cars,dividendes:12
+dividend,TN0007580012,BEST LEASE,2019-07-15,0.13,https://tunis-stockexchange.com/best-lease-dd-15-07-19,https://tunis-stockexchange.com/informations-best-lease,dividendes:12
+dividend,TN0006660013,SOTRAPIL,2019-07-15,0.95,https://tunis-stockexchange.com/sotrapil-dd-15-07-19,https://tunis-stockexchange.com/informations-sotrapil,dividendes:12
+dividend,TN0007670011,DELICE HOLDING,2019-07-11,0.41,https://tunis-stockexchange.com/delice-holding-dd-11-07-19,https://tunis-stockexchange.com/informations-delice-holding,dividendes:12
+dividend,TN0007140015,ASSAD,2019-07-10,0.35,https://tunis-stockexchange.com/assad-dd-10-07-19,https://tunis-stockexchange.com/informations-assad,dividendes:12
+dividend,TN0007620016,MPBS,2019-07-10,0.2,https://tunis-stockexchange.com/mpbs-dd-10-07-19,https://tunis-stockexchange.com/informations-mpbs,dividendes:12
+dividend,TN0004100202,TUNINVEST-SICAR,2019-07-08,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-08-07-19,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:12
+dividend,TN0006610018,ATTIJARI LEASING,2019-06-26,1.2,https://tunis-stockexchange.com/attijari-leasing-dd-26-06-19,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:12
+dividend,TN0007630015,SOTIPAPIER,2019-06-26,0.33,https://tunis-stockexchange.com/sotipapier-dd-26-06-19,https://tunis-stockexchange.com/informations-sotipapier,dividendes:12
+dividend,TN0007440019,TELNET HOLDING,2019-06-25,0.7,https://tunis-stockexchange.com/telnet-holding-dd-25-06-19,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:12
+dividend,TN0007530017,ONE TECH HOLDING,2019-06-21,0.33,https://tunis-stockexchange.com/one-tech-holding-dd-21-06-19,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:12
+dividend,TN0007210016,ESSOUKNA,2019-06-20,0.07,https://tunis-stockexchange.com/essoukna-dd-20-06-19,https://tunis-stockexchange.com/informations-essoukna,dividendes:12
+dividend,TN0007570013,EURO-CYCLES,2019-06-20,1.2,https://tunis-stockexchange.com/euro-cycles-dd-20-06-19,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:12
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2019-06-14,4.5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-14-06-19,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:12
+dividend,TN0003200755,ICF,2019-06-10,9,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-10-06-19,,dividendes:12
+dividend,TN0003900107,UIB,2019-06-03,0.7,https://tunis-stockexchange.com/uib-dd-03-06-19,https://tunis-stockexchange.com/informations-uib,dividendes:13
+dividend,TN0007380017,TUNIS RE,2019-05-31,0.55,https://tunis-stockexchange.com/tunis-re-dd-31-05-19,https://tunis-stockexchange.com/informations-tunis-re,dividendes:13
+dividend,TN0007310139,HANNIBAL LEASE,2019-05-30,0.3,https://tunis-stockexchange.com/hannibal-lease-dd-30-05-19,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:13
+dividend,TN0003400058,AMEN BANK,2019-05-23,1.35,https://tunis-stockexchange.com/amen-bank-dd-23-05-19,https://tunis-stockexchange.com/informations-amen-bank,dividendes:13
+dividend,TN0001100254,SFBT,2019-05-20,0.65,https://tunis-stockexchange.com/sfbt-dd-20-05-19,https://tunis-stockexchange.com/informations-sfbt,dividendes:13
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2019-05-17,0.65,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-17-05-19,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:13
+dividend,TN0004200853,CIL,2019-05-16,1,https://tunis-stockexchange.com/cil-dd-16-05-19,https://tunis-stockexchange.com/informations-cil,dividendes:13
+dividend,TN0001900604,BH BANK,2019-05-15,0.6,https://tunis-stockexchange.com/bh-bank-dd-15-05-19,https://tunis-stockexchange.com/informations-bh-bank,dividendes:13
+dividend,TN0006060016,STAR,2019-05-15,3.08,https://tunis-stockexchange.com/star-dd-15-05-19,https://tunis-stockexchange.com/informations-star,dividendes:13
+dividend,TN0001600154,ATTIJARI BANK,2019-05-15,2.2,https://tunis-stockexchange.com/attijari-bank-dd-15-05-19,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:13
+dividend,TN0001800457,BIAT,2019-05-10,4.25,https://tunis-stockexchange.com/biat-dd-10-05-19,https://tunis-stockexchange.com/informations-biat,dividendes:13
+dividend,TN0003600350,ATB,2019-05-09,0.07,https://tunis-stockexchange.com/atb-dd-09-05-19,https://tunis-stockexchange.com/informations-atb,dividendes:13
+dividend,TN0002200053,BT,2019-05-06,0.25,https://tunis-stockexchange.com/bt-dd-06-05-19,https://tunis-stockexchange.com/informations-bt,dividendes:13
+dividend,TN0002400505,UBCI,2019-05-03,1.2,https://tunis-stockexchange.com/ubci-dd-03-05-19,https://tunis-stockexchange.com/informations-ubci,dividendes:13
+dividend,TN0003000452,ASTREE,2019-04-29,1.8,https://tunis-stockexchange.com/astree-dd-29-04-19,https://tunis-stockexchange.com/informations-astree,dividendes:13
+dividend,TN0001400704,SPDIT - SICAF,2019-04-25,0.6,https://tunis-stockexchange.com/spdit-sicaf-dd-25-04-19,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:13
+dividend,TN0007830011,ASSURANCES MAGHREBIA,2019-04-10,1.8,https://tunis-stockexchange.com/assurances-maghrebia-dd-10-04-19,https://tunis-stockexchange.com/informations-assurances-maghrebia-vie,dividendes:13
+dividend,TN0007690019,UADH,2018-12-28,0.15,https://tunis-stockexchange.com/uadh-dd-28-12-18,https://tunis-stockexchange.com/informations-uadh,dividendes:13
+dividend,TN0007140015,ASSAD,2018-11-30,0.35,https://tunis-stockexchange.com/assad-dd-30-11-18,https://tunis-stockexchange.com/informations-assad,dividendes:13
+dividend,TN0006780019,SOMOCER,2018-09-05,0.08,https://tunis-stockexchange.com/somocer-dd-05-09-18,https://tunis-stockexchange.com/informations-somocer,dividendes:13
+dividend,TN0007730013,SANIMED,2018-09-05,0.06,https://tunis-stockexchange.com/sanimed-dd-05-09-18,https://tunis-stockexchange.com/informations-sanimed,dividendes:13
+dividend,TN0006440010,MAGASIN GENERAL,2018-08-31,0.7,https://tunis-stockexchange.com/magasin-general-dd-31-08-18,https://tunis-stockexchange.com/informations-magasin-general,dividendes:13
+dividend,TN0007720014,UNIMED,2018-08-15,0.24,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-15-08-18,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:13
+dividend,TN0006560015,SOTUVER,2018-07-27,0.26,https://tunis-stockexchange.com/sotuver-dd-27-07-18,https://tunis-stockexchange.com/informations-sotuver,dividendes:13
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2018-07-24,0.65,https://tunis-stockexchange.com/ennakl-automobiles-dd-24-07-18,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:13
+dividend,TN0006580013,SOTUMAG,2018-07-23,0.1,https://tunis-stockexchange.com/sotumag-dd-23-07-18,https://tunis-stockexchange.com/informations-sotumag,dividendes:14
+dividend,TN0007440019,TELNET HOLDING,2018-07-20,0.5,https://tunis-stockexchange.com/telnet-holding-dd-20-07-18,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:14
+dividend,TN0007540016,NEW BODY LINE,2018-07-16,0.4,https://tunis-stockexchange.com/new-body-line-dd-16-07-18,https://tunis-stockexchange.com/informations-new-body-line,dividendes:14
+dividend,TN0007630015,SOTIPAPIER,2018-07-16,0.25,https://tunis-stockexchange.com/sotipapier-dd-16-07-18,https://tunis-stockexchange.com/informations-sotipapier,dividendes:14
+dividend,TN0006590012,SIAME,2018-07-16,0.1,https://tunis-stockexchange.com/siame-dd-16-07-18,https://tunis-stockexchange.com/informations-siame,dividendes:14
+dividend,TN0007270010,TPR,2018-07-12,0.23,https://tunis-stockexchange.com/tpr-dd-12-07-18,https://tunis-stockexchange.com/informations-tpr,dividendes:14
+dividend,TN0007300015,ARTES,2018-07-11,0.62,https://tunis-stockexchange.com/artes-dd-11-07-18,https://tunis-stockexchange.com/informations-artes,dividendes:14
+dividend,TN0003200755,ICF,2018-07-09,4,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-09-07-18,,dividendes:14
+dividend,TN0007580012,BEST LEASE,2018-07-09,0.12,https://tunis-stockexchange.com/best-lease-dd-09-07-18,https://tunis-stockexchange.com/informations-best-lease,dividendes:14
+dividend,TN0007550015,CITY CARS,2018-07-05,0.92,https://tunis-stockexchange.com/city-cars-dd-05-07-18,https://tunis-stockexchange.com/informations-city-cars,dividendes:14
+dividend,TN0007620016,MPBS,2018-07-05,0.18,https://tunis-stockexchange.com/mpbs-dd-05-07-18,https://tunis-stockexchange.com/informations-mpbs,dividendes:14
+dividend,TN0004000055,SIMPAR,2018-07-02,1.25,https://tunis-stockexchange.com/simpar-dd-02-07-18,https://tunis-stockexchange.com/informations-simpar,dividendes:14
+dividend,TN0004100202,TUNINVEST-SICAR,2018-07-02,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-02-07-18,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:14
+dividend,TN0006660013,SOTRAPIL,2018-06-29,0.8,https://tunis-stockexchange.com/sotrapil-dd-29-06-18,https://tunis-stockexchange.com/informations-sotrapil,dividendes:14
+dividend,TN0007570013,EURO-CYCLES,2018-06-28,1.5,https://tunis-stockexchange.com/euro-cycles-dd-28-06-18,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:14
+dividend,TN0007670011,DELICE HOLDING,2018-06-28,0.41,https://tunis-stockexchange.com/delice-holding-dd-28-06-18,https://tunis-stockexchange.com/informations-delice-holding,dividendes:14
+dividend,TN0006610018,ATTIJARI LEASING,2018-06-27,1.2,https://tunis-stockexchange.com/attijari-leasing-dd-27-06-18,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:14
+dividend,TN0007210016,ESSOUKNA,2018-06-20,0.24,https://tunis-stockexchange.com/essoukna-dd-20-06-18,https://tunis-stockexchange.com/informations-essoukna,dividendes:14
+dividend,TN0007310139,HANNIBAL LEASE,2018-06-18,0.5,https://tunis-stockexchange.com/hannibal-lease-dd-18-06-18,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:14
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2018-06-18,4.1,https://tunis-stockexchange.com/air-liquide-tunisie-dd-18-06-18,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:14
+dividend,TN0007380017,TUNIS RE,2018-06-14,0.5,https://tunis-stockexchange.com/tunis-re-dd-14-06-18,https://tunis-stockexchange.com/informations-tunis-re,dividendes:14
+dividend,TN0007530017,ONE TECH HOLDING,2018-06-12,0.3,https://tunis-stockexchange.com/one-tech-holding-dd-12-06-18,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:14
+dividend,TN0001000108,MONOPRIX,2018-06-01,0.2,https://tunis-stockexchange.com/monoprix-dd-01-06-18,https://tunis-stockexchange.com/informations-monoprix,dividendes:14
+dividend,TN0003900107,UIB,2018-06-01,0.65,https://tunis-stockexchange.com/uib-dd-01-06-18,https://tunis-stockexchange.com/informations-uib,dividendes:14
+dividend,TN0006060016,STAR,2018-05-30,1.22,https://tunis-stockexchange.com/star-dd-30-05-18,https://tunis-stockexchange.com/informations-star,dividendes:14
+dividend,TN0003000452,ASTREE,2018-05-22,1.6,https://tunis-stockexchange.com/astree-dd-22-05-18,https://tunis-stockexchange.com/informations-astree,dividendes:15
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2018-05-17,1,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-17-05-18,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:15
+dividend,TN0004200853,CIL,2018-05-17,0.9,https://tunis-stockexchange.com/cil-dd-17-05-18,https://tunis-stockexchange.com/informations-cil,dividendes:15
+dividend,TN0001900604,BH BANK,2018-05-15,0.6,https://tunis-stockexchange.com/bh-bank-dd-15-05-18,https://tunis-stockexchange.com/informations-bh-bank,dividendes:15
+dividend,TN0001800457,BIAT,2018-05-14,4.25,https://tunis-stockexchange.com/biat-dd-14-05-18,https://tunis-stockexchange.com/informations-biat,dividendes:15
+dividend,TN0002400505,UBCI,2018-05-09,1,https://tunis-stockexchange.com/ubci-dd-09-05-18,https://tunis-stockexchange.com/informations-ubci,dividendes:15
+dividend,TN0001600154,ATTIJARI BANK,2018-05-08,1.2,https://tunis-stockexchange.com/attijari-bank-dd-08-05-18,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:15
+dividend,TN0003400058,AMEN BANK,2018-05-07,1.25,https://tunis-stockexchange.com/amen-bank-dd-07-05-18,https://tunis-stockexchange.com/informations-amen-bank,dividendes:15
+dividend,TN0001100254,SFBT,2018-05-04,0.65,https://tunis-stockexchange.com/sfbt-dd-04-05-18,https://tunis-stockexchange.com/informations-sfbt,dividendes:15
+dividend,TN0002200053,BT,2018-05-04,0.4,https://tunis-stockexchange.com/bt-dd-04-05-18,https://tunis-stockexchange.com/informations-bt,dividendes:15
+dividend,TN0003600350,ATB,2018-05-03,0.23,https://tunis-stockexchange.com/atb-dd-03-05-18,https://tunis-stockexchange.com/informations-atb,dividendes:15
+dividend,TN0006720049,BH LEASING,2018-05-03,0.25,https://tunis-stockexchange.com/bh-leasing-dd-03-05-18,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:15
+dividend,TN0006550016,BH ASSURANCE,2018-04-30,1,https://tunis-stockexchange.com/bh-assurance-dd-30-04-18,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:15
+dividend,TN0001400704,SPDIT - SICAF,2018-04-19,0.55,https://tunis-stockexchange.com/spdit-sicaf-dd-19-04-18,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:15
+dividend,TN0007690019,UADH,2017-08-31,0.15,https://tunis-stockexchange.com/uadh-dd-31-08-17,https://tunis-stockexchange.com/informations-uadh,dividendes:15
+dividend,TN0007590011,CELLCOM,2017-08-15,0.22,https://tunis-stockexchange.com/cellcom-dd-15-08-17,https://tunis-stockexchange.com/informations-cellcom,dividendes:15
+dividend,TN0007300015,ARTES,2017-08-09,0.52,https://tunis-stockexchange.com/artes-dd-09-08-17,https://tunis-stockexchange.com/informations-artes,dividendes:15
+dividend,TN0007440019,TELNET HOLDING,2017-08-04,0.2,https://tunis-stockexchange.com/telnet-holding-dd-04-08-17,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:15
+dividend,TN0003200755,ICF,2017-08-01,1,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-01-08-17,,dividendes:15
+dividend,TN0007630015,SOTIPAPIER,2017-08-01,0.2,https://tunis-stockexchange.com/sotipapier-dd-01-08-17,https://tunis-stockexchange.com/informations-sotipapier,dividendes:15
+dividend,TN0007510019,LAND OR,2017-08-01,0.2,https://tunis-stockexchange.com/land-or-dd-01-08-17,https://tunis-stockexchange.com/informations-land-or,dividendes:15
+dividend,TN0007720014,UNIMED,2017-07-31,0.23,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-31-07-17,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:15
+dividend,TN0006440010,MAGASIN GENERAL,2017-07-31,0.6,https://tunis-stockexchange.com/magasin-general-dd-31-07-17,https://tunis-stockexchange.com/informations-magasin-general,dividendes:15
+dividend,TN0006560015,SOTUVER,2017-07-28,0.22,https://tunis-stockexchange.com/sotuver-dd-28-07-17,https://tunis-stockexchange.com/informations-sotuver,dividendes:15
+dividend,TN0007740012,ATELIER MEUBLE INTERIEURS,2017-07-28,0.3,https://tunis-stockexchange.com/atelier-meuble-interieurs-dd-28-07-17,https://tunis-stockexchange.com/informations-atelier-meuble-interieurs,dividendes:15
+dividend,TN0006580013,SOTUMAG,2017-07-27,0.1,https://tunis-stockexchange.com/sotumag-dd-27-07-17,https://tunis-stockexchange.com/informations-sotumag,dividendes:16
+dividend,TN0007270010,TPR,2017-07-20,0.2,https://tunis-stockexchange.com/tpr-dd-20-07-17,https://tunis-stockexchange.com/informations-tpr,dividendes:16
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2017-07-17,0.65,https://tunis-stockexchange.com/ennakl-automobiles-dd-17-07-17,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:16
+dividend,TN0006590012,SIAME,2017-07-17,0.07,https://tunis-stockexchange.com/siame-dd-17-07-17,https://tunis-stockexchange.com/informations-siame,dividendes:16
+dividend,TN0007730013,SANIMED,2017-07-17,0.07,https://tunis-stockexchange.com/sanimed-dd-17-07-17,https://tunis-stockexchange.com/informations-sanimed,dividendes:16
+dividend,TN0007540016,NEW BODY LINE,2017-07-14,0.37,https://tunis-stockexchange.com/new-body-line-dd-14-07-17,https://tunis-stockexchange.com/informations-new-body-line,dividendes:16
+dividend,TN0004000055,SIMPAR,2017-07-12,1.5,https://tunis-stockexchange.com/simpar-dd-12-07-17,https://tunis-stockexchange.com/informations-simpar,dividendes:16
+dividend,TN0007550015,CITY CARS,2017-07-10,0.92,https://tunis-stockexchange.com/city-cars-dd-10-07-17,https://tunis-stockexchange.com/informations-city-cars,dividendes:16
+dividend,TN0007620016,MPBS,2017-07-07,0.15,https://tunis-stockexchange.com/mpbs-dd-07-07-17,https://tunis-stockexchange.com/informations-mpbs,dividendes:16
+dividend,TN0002400505,UBCI,2017-07-07,0.7,https://tunis-stockexchange.com/ubci-dd-07-07-17,https://tunis-stockexchange.com/informations-ubci,dividendes:16
+dividend,TN0003900107,UIB,2017-07-03,0.6,https://tunis-stockexchange.com/uib-dd-03-07-17,https://tunis-stockexchange.com/informations-uib,dividendes:16
+dividend,TN0007210016,ESSOUKNA,2017-07-03,0.24,https://tunis-stockexchange.com/essoukna-dd-03-07-17,https://tunis-stockexchange.com/informations-essoukna,dividendes:16
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2017-07-03,3.7,https://tunis-stockexchange.com/air-liquide-tunisie-dd-03-07-17,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:16
+dividend,TN0006660013,SOTRAPIL,2017-06-30,0.65,https://tunis-stockexchange.com/sotrapil-dd-30-06-17,https://tunis-stockexchange.com/informations-sotrapil,dividendes:16
+dividend,TN0007380017,TUNIS RE,2017-06-30,0.5,https://tunis-stockexchange.com/tunis-re-dd-30-06-17,https://tunis-stockexchange.com/informations-tunis-re,dividendes:16
+dividend,TN0006610018,ATTIJARI LEASING,2017-06-29,1.4,https://tunis-stockexchange.com/attijari-leasing-dd-29-06-17,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:16
+dividend,TN0004100202,TUNINVEST-SICAR,2017-06-23,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-23-06-17,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:16
+dividend,TN0007530017,ONE TECH HOLDING,2017-06-20,0.26,https://tunis-stockexchange.com/one-tech-holding-dd-20-06-17,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:16
+dividend,TN0007140015,ASSAD,2017-06-15,0.06,https://tunis-stockexchange.com/assad-dd-15-06-17,https://tunis-stockexchange.com/informations-assad,dividendes:16
+dividend,TN0007670011,DELICE HOLDING,2017-06-15,0.42,https://tunis-stockexchange.com/delice-holding-dd-15-06-17,https://tunis-stockexchange.com/informations-delice-holding,dividendes:16
+dividend,TN0007310139,HANNIBAL LEASE,2017-06-15,0.55,https://tunis-stockexchange.com/hannibal-lease-dd-15-06-17,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:16
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2017-06-13,1,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-13-06-17,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:16
+dividend,TN0001800457,BIAT,2017-06-12,4,https://tunis-stockexchange.com/biat-dd-12-06-17,https://tunis-stockexchange.com/informations-biat,dividendes:16
+dividend,TN0001900604,BH BANK,2017-06-12,0.3,https://tunis-stockexchange.com/bh-bank-dd-12-06-17,https://tunis-stockexchange.com/informations-bh-bank,dividendes:16
+dividend,TN0001600154,ATTIJARI BANK,2017-06-08,2,https://tunis-stockexchange.com/attijari-bank-dd-08-06-17,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:17
+dividend,TN0006060016,STAR,2017-06-01,2.7,https://tunis-stockexchange.com/star-dd-01-06-17,https://tunis-stockexchange.com/informations-star,dividendes:17
+dividend,TN0003000452,ASTREE,2017-06-01,2.2,https://tunis-stockexchange.com/astree-dd-01-06-17,https://tunis-stockexchange.com/informations-astree,dividendes:17
+dividend,TN0007580012,BEST LEASE,2017-06-01,0.11,https://tunis-stockexchange.com/best-lease-dd-01-06-17,https://tunis-stockexchange.com/informations-best-lease,dividendes:17
+dividend,TN0003600350,ATB,2017-05-31,0.23,https://tunis-stockexchange.com/atb-dd-31-05-17,https://tunis-stockexchange.com/informations-atb,dividendes:17
+dividend,TN0004200853,CIL,2017-05-25,0.85,https://tunis-stockexchange.com/cil-dd-25-05-17,https://tunis-stockexchange.com/informations-cil,dividendes:17
+dividend,TN0006720049,BH LEASING,2017-05-18,0.3,https://tunis-stockexchange.com/bh-leasing-dd-18-05-17,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:17
+dividend,TN0007570013,EURO-CYCLES,2017-05-10,1.4,https://tunis-stockexchange.com/euro-cycles-dd-10-05-17,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:17
+dividend,TN0006550016,BH ASSURANCE,2017-05-10,1,https://tunis-stockexchange.com/bh-assurance-dd-10-05-17,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:17
+dividend,TN0003400058,AMEN BANK,2017-05-09,1.15,https://tunis-stockexchange.com/amen-bank-dd-09-05-17,https://tunis-stockexchange.com/informations-amen-bank,dividendes:17
+dividend,TN0001100254,SFBT,2017-05-08,0.65,https://tunis-stockexchange.com/sfbt-dd-08-05-17,https://tunis-stockexchange.com/informations-sfbt,dividendes:17
+dividend,TN0002200053,BT,2017-05-05,0.36,https://tunis-stockexchange.com/bt-dd-05-05-17,https://tunis-stockexchange.com/informations-bt,dividendes:17
+dividend,TN0001400704,SPDIT - SICAF,2017-04-13,0.55,https://tunis-stockexchange.com/spdit-sicaf-dd-13-04-17,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:17
+dividend,TN0007600018,SOTEMAIL,2016-09-30,0.04,https://tunis-stockexchange.com/sotemail-dd-30-09-16,https://tunis-stockexchange.com/informations-sotemail,dividendes:17
+dividend,TN0003200755,ICF,2016-08-18,0.8,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-18-08-16,,dividendes:17
+dividend,TN0006580013,SOTUMAG,2016-08-15,0.1,https://tunis-stockexchange.com/sotumag-dd-15-08-16,https://tunis-stockexchange.com/informations-sotumag,dividendes:17
+dividend,TN0007180011,SITS,2016-08-03,0.1,https://tunis-stockexchange.com/sits-dd-03-08-16,https://tunis-stockexchange.com/informations-sits,dividendes:17
+dividend,TN0007510019,LAND OR,2016-08-01,0.1,https://tunis-stockexchange.com/land-or-dd-01-08-16,https://tunis-stockexchange.com/informations-land-or,dividendes:17
+dividend,TN0007270010,TPR,2016-07-26,0.2,https://tunis-stockexchange.com/tpr-dd-26-07-16,https://tunis-stockexchange.com/informations-tpr,dividendes:17
+dividend,TN0007690019,UADH,2016-07-22,0.07,https://tunis-stockexchange.com/uadh-dd-22-07-16,https://tunis-stockexchange.com/informations-uadh,dividendes:17
+dividend,TN0001600154,ATTIJARI BANK,2016-07-20,1.5,https://tunis-stockexchange.com/attijari-bank-dd-20-07-16,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:17
+dividend,TN0006440010,MAGASIN GENERAL,2016-07-18,0.45,https://tunis-stockexchange.com/magasin-general-dd-18-07-16,https://tunis-stockexchange.com/informations-magasin-general,dividendes:17
+dividend,TN0004000055,SIMPAR,2016-07-15,1.5,https://tunis-stockexchange.com/simpar-dd-15-07-16,https://tunis-stockexchange.com/informations-simpar,dividendes:17
+dividend,TN0006560015,SOTUVER,2016-07-15,0.21,https://tunis-stockexchange.com/sotuver-dd-15-07-16,https://tunis-stockexchange.com/informations-sotuver,dividendes:17
+dividend,TN0006590012,SIAME,2016-07-15,0.12,https://tunis-stockexchange.com/siame-dd-15-07-16,https://tunis-stockexchange.com/informations-siame,dividendes:17
+dividend,TN0007620016,MPBS,2016-07-12,0.2,https://tunis-stockexchange.com/mpbs-dd-12-07-16,https://tunis-stockexchange.com/informations-mpbs,dividendes:18
+dividend,TN0007550015,CITY CARS,2016-07-11,0.92,https://tunis-stockexchange.com/city-cars-dd-11-07-16,https://tunis-stockexchange.com/informations-city-cars,dividendes:18
+dividend,TN0007300015,ARTES,2016-07-11,0.57,https://tunis-stockexchange.com/artes-dd-11-07-16,https://tunis-stockexchange.com/informations-artes,dividendes:18
+dividend,TN0007380017,TUNIS RE,2016-07-11,0.5,https://tunis-stockexchange.com/tunis-re-dd-11-07-16,https://tunis-stockexchange.com/informations-tunis-re,dividendes:18
+dividend,TN0007580012,BEST LEASE,2016-07-01,0.1,https://tunis-stockexchange.com/best-lease-dd-01-07-16,https://tunis-stockexchange.com/informations-best-lease,dividendes:18
+dividend,TN0007630015,SOTIPAPIER,2016-07-01,0.2,https://tunis-stockexchange.com/sotipapier-dd-01-07-16,https://tunis-stockexchange.com/informations-sotipapier,dividendes:18
+dividend,TN0006660013,SOTRAPIL,2016-07-01,0.6,https://tunis-stockexchange.com/sotrapil-dd-01-07-16,https://tunis-stockexchange.com/informations-sotrapil,dividendes:18
+dividend,TN0003900107,UIB,2016-07-01,0.55,https://tunis-stockexchange.com/uib-dd-01-07-16,https://tunis-stockexchange.com/informations-uib,dividendes:18
+dividend,TN0007540016,NEW BODY LINE,2016-06-30,0.45,https://tunis-stockexchange.com/new-body-line-dd-30-06-16,https://tunis-stockexchange.com/informations-new-body-line,dividendes:18
+dividend,TN0007670011,DELICE HOLDING,2016-06-30,0.45,https://tunis-stockexchange.com/delice-holding-dd-30-06-16,https://tunis-stockexchange.com/informations-delice-holding,dividendes:18
+dividend,TN0007210016,ESSOUKNA,2016-06-30,0.24,https://tunis-stockexchange.com/essoukna-dd-30-06-16,https://tunis-stockexchange.com/informations-essoukna,dividendes:18
+dividend,TN0003400058,AMEN BANK,2016-06-29,1.1,https://tunis-stockexchange.com/amen-bank-dd-29-06-16,https://tunis-stockexchange.com/informations-amen-bank,dividendes:18
+dividend,TN0007720014,UNIMED,2016-06-28,0.31,https://tunis-stockexchange.com/unite-de-fabrication-de-medicaments-dd-28-06-16,https://tunis-stockexchange.com/informations-unite-de-fabrication-de-medicaments,dividendes:18
+dividend,TN0007610017,Société d'Articles Hygiéniques,2016-06-28,0.29,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-28-06-16,,dividendes:18
+dividend,TN0002400505,UBCI,2016-06-27,1.1,https://tunis-stockexchange.com/ubci-dd-27-06-16,https://tunis-stockexchange.com/informations-ubci,dividendes:18
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2016-06-27,0.65,https://tunis-stockexchange.com/ennakl-automobiles-dd-27-06-16,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:18
+dividend,TN0007310139,HANNIBAL LEASE,2016-06-24,0.41,https://tunis-stockexchange.com/hannibal-lease-dd-24-06-16,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:18
+dividend,TN0001000108,MONOPRIX,2016-06-21,0.4,https://tunis-stockexchange.com/monoprix-dd-21-06-16,https://tunis-stockexchange.com/informations-monoprix,dividendes:18
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2016-06-21,1,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-21-06-16,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:18
+dividend,TN0004100202,TUNINVEST-SICAR,2016-06-20,0.5,https://tunis-stockexchange.com/tuninvest-sicar-dd-20-06-16,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:18
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2016-06-20,5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-20-06-16,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:18
+dividend,TN0007530017,ONE TECH HOLDING,2016-06-17,0.23,https://tunis-stockexchange.com/one-tech-holding-dd-17-06-16,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:18
+dividend,TN0001800457,BIAT,2016-06-15,4,https://tunis-stockexchange.com/biat-dd-15-06-16,https://tunis-stockexchange.com/informations-biat,dividendes:18
+dividend,TN0006610018,ATTIJARI LEASING,2016-06-15,1.4,https://tunis-stockexchange.com/attijari-leasing-dd-15-06-16,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:18
+dividend,TN0007590011,CELLCOM,2016-06-15,0.21,https://tunis-stockexchange.com/cellcom-dd-15-06-16,https://tunis-stockexchange.com/informations-cellcom,dividendes:18
+dividend,TN0006720049,BH LEASING,2016-06-13,0.25,https://tunis-stockexchange.com/bh-leasing-dd-13-06-16,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:19
+dividend,TN0002200053,BT,2016-06-03,0.3,https://tunis-stockexchange.com/bt-dd-03-06-16,https://tunis-stockexchange.com/informations-bt,dividendes:19
+dividend,TN0006060016,STAR,2016-06-01,9.2,https://tunis-stockexchange.com/star-dd-01-06-16,https://tunis-stockexchange.com/informations-star,dividendes:19
+dividend,TN0004200853,CIL,2016-05-26,0.85,https://tunis-stockexchange.com/cil-dd-26-05-16,https://tunis-stockexchange.com/informations-cil,dividendes:19
+dividend,TN0003600350,ATB,2016-05-26,0.23,https://tunis-stockexchange.com/atb-dd-26-05-16,https://tunis-stockexchange.com/informations-atb,dividendes:19
+dividend,TN0006550016,BH ASSURANCE,2016-05-23,1,https://tunis-stockexchange.com/bh-assurance-dd-23-05-16,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:19
+dividend,TN0003000452,ASTREE,2016-05-16,2,https://tunis-stockexchange.com/astree-dd-16-05-16,https://tunis-stockexchange.com/informations-astree,dividendes:19
+dividend,TN0007570013,EURO-CYCLES,2016-05-16,1.4,https://tunis-stockexchange.com/euro-cycles-dd-16-05-16,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:19
+dividend,TN0001100254,SFBT,2016-05-06,0.65,https://tunis-stockexchange.com/sfbt-dd-06-05-16,https://tunis-stockexchange.com/informations-sfbt,dividendes:19
+dividend,TN0001400704,SPDIT - SICAF,2016-04-08,0.55,https://tunis-stockexchange.com/spdit-sicaf-dd-08-04-16,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:19
+dividend,TN0006780019,SOMOCER,2015-09-23,0.05,https://tunis-stockexchange.com/somocer-dd-23-09-15,https://tunis-stockexchange.com/informations-somocer,dividendes:19
+dividend,TN0007600018,SOTEMAIL,2015-08-17,0.06,https://tunis-stockexchange.com/sotemail-dd-17-08-15,https://tunis-stockexchange.com/informations-sotemail,dividendes:19
+dividend,TN0003200755,ICF,2015-08-14,1.3,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-14-08-15,,dividendes:19
+dividend,TN0003800703,ALKIMIA,2015-08-10,5,https://tunis-stockexchange.com/alkimia-dd-10-08-15,https://tunis-stockexchange.com/informations-alkimia,dividendes:19
+dividend,TN0007180011,SITS,2015-08-05,0.1,https://tunis-stockexchange.com/sits-dd-05-08-15,https://tunis-stockexchange.com/informations-sits,dividendes:19
+dividend,TN0007650013,TAWASOL GROUP HOLDING,2015-07-31,0.035,https://tunis-stockexchange.com/tawasol-group-holding-dd-31-07-15,https://tunis-stockexchange.com/informations-tawasol-group-holding,dividendes:19
+dividend,TN0007540016,NEW BODY LINE,2015-07-30,0.42,https://tunis-stockexchange.com/new-body-line-dd-30-07-15,https://tunis-stockexchange.com/informations-new-body-line,dividendes:19
+dividend,TN0006560015,SOTUVER,2015-07-20,0.2,https://tunis-stockexchange.com/sotuver-dd-20-07-15,https://tunis-stockexchange.com/informations-sotuver,dividendes:19
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2015-07-15,5.2,https://tunis-stockexchange.com/air-liquide-tunisie-dd-15-07-15,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:19
+dividend,TN0007670011,DELICE HOLDING,2015-07-15,0.64,https://tunis-stockexchange.com/delice-holding-dd-15-07-15,https://tunis-stockexchange.com/informations-delice-holding,dividendes:19
+dividend,TN0007590011,CELLCOM,2015-07-10,0.17,https://tunis-stockexchange.com/cellcom-dd-10-07-15,https://tunis-stockexchange.com/informations-cellcom,dividendes:19
+dividend,TN0007300015,ARTES,2015-07-10,0.45,https://tunis-stockexchange.com/artes-dd-10-07-15,https://tunis-stockexchange.com/informations-artes,dividendes:19
+dividend,TN0004000055,SIMPAR,2015-07-09,1.5,https://tunis-stockexchange.com/simpar-dd-09-07-15,https://tunis-stockexchange.com/informations-simpar,dividendes:19
+dividend,TN0006590012,SIAME,2015-07-09,0.1,https://tunis-stockexchange.com/siame-dd-09-07-15,https://tunis-stockexchange.com/informations-siame,dividendes:19
+dividend,TN0007620016,MPBS,2015-07-07,0.23,https://tunis-stockexchange.com/mpbs-dd-07-07-15,https://tunis-stockexchange.com/informations-mpbs,dividendes:19
+dividend,TN0007270010,TPR,2015-07-06,0.23,https://tunis-stockexchange.com/tpr-dd-06-07-15,https://tunis-stockexchange.com/informations-tpr,dividendes:20
+dividend,TN0006580013,SOTUMAG,2015-07-06,0.1,https://tunis-stockexchange.com/sotumag-dd-06-07-15,https://tunis-stockexchange.com/informations-sotumag,dividendes:20
+dividend,TN0002400505,UBCI,2015-07-03,0.7,https://tunis-stockexchange.com/ubci-dd-03-07-15,https://tunis-stockexchange.com/informations-ubci,dividendes:20
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2015-07-01,0.5,https://tunis-stockexchange.com/ennakl-automobiles-dd-01-07-15,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:20
+dividend,TN0006440010,MAGASIN GENERAL,2015-06-30,0.3,https://tunis-stockexchange.com/magasin-general-dd-30-06-15,https://tunis-stockexchange.com/informations-magasin-general,dividendes:20
+dividend,TN0007210016,ESSOUKNA,2015-06-29,0.24,https://tunis-stockexchange.com/essoukna-dd-29-06-15,https://tunis-stockexchange.com/informations-essoukna,dividendes:20
+dividend,TN0007380017,TUNIS RE,2015-06-26,0.5,https://tunis-stockexchange.com/tunis-re-dd-26-06-15,https://tunis-stockexchange.com/informations-tunis-re,dividendes:20
+dividend,TN0002200053,BT,2015-06-26,0.3,https://tunis-stockexchange.com/bt-dd-26-06-15,https://tunis-stockexchange.com/informations-bt,dividendes:20
+dividend,TN0007310139,HANNIBAL LEASE,2015-06-25,0.35,https://tunis-stockexchange.com/hannibal-lease-dd-25-06-15,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:20
+dividend,TN0006610018,ATTIJARI LEASING,2015-06-25,1.2,https://tunis-stockexchange.com/attijari-leasing-dd-25-06-15,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:20
+dividend,TN0007550015,CITY CARS,2015-06-18,0.8,https://tunis-stockexchange.com/city-cars-dd-18-06-15,https://tunis-stockexchange.com/informations-city-cars,dividendes:20
+dividend,TN0006660013,SOTRAPIL,2015-06-18,0.5,https://tunis-stockexchange.com/sotrapil-dd-18-06-15,https://tunis-stockexchange.com/informations-sotrapil,dividendes:20
+dividend,TN0001600154,ATTIJARI BANK,2015-06-16,1.5,https://tunis-stockexchange.com/attijari-bank-dd-16-06-15,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:20
+dividend,TN0007530017,ONE TECH HOLDING,2015-06-16,0.23,https://tunis-stockexchange.com/one-tech-holding-dd-16-06-15,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:20
+dividend,TN0007610017,Société d'Articles Hygiéniques,2015-06-16,0.2,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-16-06-15,,dividendes:20
+dividend,TN0007630015,SOTIPAPIER,2015-06-16,0.15,https://tunis-stockexchange.com/sotipapier-dd-16-06-15,https://tunis-stockexchange.com/informations-sotipapier,dividendes:20
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2015-06-15,1,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-15-06-15-0,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:20
+dividend,TN0007140015,ASSAD,2015-06-15,0.3,https://tunis-stockexchange.com/assad-dd-15-06-15,https://tunis-stockexchange.com/informations-assad,dividendes:20
+dividend,TN0003900107,UIB,2015-06-15,0.5,https://tunis-stockexchange.com/uib-dd-15-06-15,https://tunis-stockexchange.com/informations-uib,dividendes:20
+dividend,TN0003400058,AMEN BANK,2015-06-15,1,https://tunis-stockexchange.com/amen-bank-dd-15-06-15,https://tunis-stockexchange.com/informations-amen-bank,dividendes:20
+dividend,TN0004100202,TUNINVEST-SICAR,2015-06-15,1,https://tunis-stockexchange.com/tuninvest-sicar-dd-15-06-15,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:20
+dividend,TN0001800457,BIAT,2015-06-15,3,https://tunis-stockexchange.com/biat-dd-15-06-15,https://tunis-stockexchange.com/informations-biat,dividendes:20
+dividend,TN0006060016,STAR,2015-06-01,3.4,https://tunis-stockexchange.com/star-dd-01-06-15,https://tunis-stockexchange.com/informations-star,dividendes:20
+dividend,TN0003000452,ASTREE,2015-05-29,1.7,https://tunis-stockexchange.com/astree-dd-29-05-15,https://tunis-stockexchange.com/informations-astree,dividendes:20
+dividend,TN0004200853,CIL,2015-05-28,0.75,https://tunis-stockexchange.com/cil-dd-28-05-15,https://tunis-stockexchange.com/informations-cil,dividendes:21
+dividend,TN0007570013,EURO-CYCLES,2015-05-15,1.01,https://tunis-stockexchange.com/euro-cycles-dd-15-05-15,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:21
+dividend,TN0006720049,BH LEASING,2015-05-14,0.25,https://tunis-stockexchange.com/bh-leasing-dd-14-05-15,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:21
+dividend,TN0003600350,ATB,2015-05-14,0.23,https://tunis-stockexchange.com/atb-dd-14-05-15,https://tunis-stockexchange.com/informations-atb,dividendes:21
+dividend,TN0001100254,SFBT,2015-05-14,0.65,https://tunis-stockexchange.com/sfbt-dd-14-05-15,https://tunis-stockexchange.com/informations-sfbt,dividendes:21
+dividend,TN0007580012,BEST LEASE,2015-05-05,0.1,https://tunis-stockexchange.com/best-lease-dd-05-05-15,https://tunis-stockexchange.com/informations-best-lease,dividendes:21
+dividend,TN0001400704,SPDIT - SICAF,2015-04-20,0.53,https://tunis-stockexchange.com/spdit-sicaf-dd-20-04-15,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:21
+dividend,TN0006550016,BH ASSURANCE,2015-04-17,0.95,https://tunis-stockexchange.com/bh-assurance-dd-17-04-15,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:21
+dividend,TN0002400505,UBCI,2015-02-20,0.3,https://tunis-stockexchange.com/ubci-dd-20-02-15,https://tunis-stockexchange.com/informations-ubci,dividendes:21
+dividend,TN0001300557,BTE (ADP),2014-09-04,1.8,https://tunis-stockexchange.com/bte-adp-dd-04-09-14,https://tunis-stockexchange.com/informations-bte-adp,dividendes:21
+dividend,TN0006780019,SOMOCER,2014-08-20,0.05,https://tunis-stockexchange.com/somocer-dd-20-08-14,https://tunis-stockexchange.com/informations-somocer,dividendes:21
+dividend,TN0007600018,SOTEMAIL,2014-08-15,0.05,https://tunis-stockexchange.com/sotemail-dd-15-08-14,https://tunis-stockexchange.com/informations-sotemail,dividendes:21
+dividend,TN0003200755,ICF,2014-08-15,2.23,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-15-08-14,,dividendes:21
+dividend,TN0007180011,SITS,2014-08-14,0.05,https://tunis-stockexchange.com/sits-dd-14-08-14,https://tunis-stockexchange.com/informations-sits,dividendes:21
+dividend,TN0007310139,HANNIBAL LEASE,2014-07-31,0.3,https://tunis-stockexchange.com/hannibal-lease-dd-31-07-14,https://tunis-stockexchange.com/informations-hannibal-lease,dividendes:21
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2014-07-24,0.4,https://tunis-stockexchange.com/ennakl-automobiles-dd-24-07-14,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:21
+dividend,TN0007610017,Société d'Articles Hygiéniques,2014-07-23,0.36,https://tunis-stockexchange.com/soci%C3%A9t%C3%A9-darticles-hygi%C3%A9niques-dd-23-07-14,,dividendes:21
+dividend,TN0007440019,TELNET HOLDING,2014-07-18,0.3,https://tunis-stockexchange.com/telnet-holding-dd-18-07-14,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:21
+dividend,TN0007540016,NEW BODY LINE,2014-07-17,0.4,https://tunis-stockexchange.com/new-body-line-dd-17-07-14,https://tunis-stockexchange.com/informations-new-body-line,dividendes:21
+dividend,TN0007590011,CELLCOM,2014-07-14,0.13,https://tunis-stockexchange.com/cellcom-dd-14-07-14,https://tunis-stockexchange.com/informations-cellcom,dividendes:21
+dividend,TN0001600154,ATTIJARI BANK,2014-07-11,1.34,https://tunis-stockexchange.com/attijari-bank-dd-11-07-14,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:21
+dividend,TN0006590012,SIAME,2014-07-10,0.1,https://tunis-stockexchange.com/siame-dd-10-07-14,https://tunis-stockexchange.com/informations-siame,dividendes:21
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2014-07-10,6.2,https://tunis-stockexchange.com/air-liquide-tunisie-dd-10-07-14,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:21
+dividend,TN0007300015,ARTES,2014-07-07,0.42,https://tunis-stockexchange.com/artes-dd-07-07-14,https://tunis-stockexchange.com/informations-artes,dividendes:21
+dividend,TN0006580013,SOTUMAG,2014-07-07,0.08,https://tunis-stockexchange.com/sotumag-dd-07-07-14,https://tunis-stockexchange.com/informations-sotumag,dividendes:21
+dividend,TN0007140015,ASSAD,2014-07-04,0.38,https://tunis-stockexchange.com/assad-dd-04-07-14,https://tunis-stockexchange.com/informations-assad,dividendes:22
+dividend,TN0007270010,TPR,2014-07-03,0.23,https://tunis-stockexchange.com/tpr-dd-03-07-14,https://tunis-stockexchange.com/informations-tpr,dividendes:22
+dividend,TN0004000055,SIMPAR,2014-07-03,1.5,https://tunis-stockexchange.com/simpar-dd-03-07-14,https://tunis-stockexchange.com/informations-simpar,dividendes:22
+dividend,TN0006560015,SOTUVER,2014-07-01,0.2,https://tunis-stockexchange.com/sotuver-dd-01-07-14,https://tunis-stockexchange.com/informations-sotuver,dividendes:22
+dividend,TN0007550015,CITY CARS,2014-07-01,0.67,https://tunis-stockexchange.com/city-cars-dd-01-07-14,https://tunis-stockexchange.com/informations-city-cars,dividendes:22
+dividend,TN0007620016,MPBS,2014-07-01,0.2,https://tunis-stockexchange.com/mpbs-dd-01-07-14,https://tunis-stockexchange.com/informations-mpbs,dividendes:22
+dividend,TN0002200053,BT,2014-06-30,0.26,https://tunis-stockexchange.com/bt-dd-30-06-14,https://tunis-stockexchange.com/informations-bt,dividendes:22
+dividend,TN0003400058,AMEN BANK,2014-06-26,1,https://tunis-stockexchange.com/amen-bank-dd-26-06-14,https://tunis-stockexchange.com/informations-amen-bank,dividendes:22
+dividend,TN0007380017,TUNIS RE,2014-06-26,0.35,https://tunis-stockexchange.com/tunis-re-dd-26-06-14,https://tunis-stockexchange.com/informations-tunis-re,dividendes:22
+dividend,TN0007210016,ESSOUKNA,2014-06-26,0.28,https://tunis-stockexchange.com/essoukna-dd-26-06-14,https://tunis-stockexchange.com/informations-essoukna,dividendes:22
+dividend,TN0007630015,SOTIPAPIER,2014-06-25,0.25,https://tunis-stockexchange.com/sotipapier-dd-25-06-14,https://tunis-stockexchange.com/informations-sotipapier,dividendes:22
+dividend,TN0006610018,ATTIJARI LEASING,2014-06-25,1.2,https://tunis-stockexchange.com/attijari-leasing-dd-25-06-14,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:22
+dividend,TN0006660013,SOTRAPIL,2014-06-20,0.5,https://tunis-stockexchange.com/sotrapil-dd-20-06-14,https://tunis-stockexchange.com/informations-sotrapil,dividendes:22
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2014-06-19,1,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-19-06-14,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:22
+dividend,TN0006550016,BH ASSURANCE,2014-06-18,0.85,https://tunis-stockexchange.com/bh-assurance-dd-18-06-14,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:22
+dividend,TN0004100202,TUNINVEST-SICAR,2014-06-17,1,https://tunis-stockexchange.com/tuninvest-sicar-dd-17-06-14,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:22
+dividend,TN0007530017,ONE TECH HOLDING,2014-06-16,0.21,https://tunis-stockexchange.com/one-tech-holding-dd-16-06-14,https://tunis-stockexchange.com/informations-one-tech-holding,dividendes:22
+dividend,TN0001000108,MONOPRIX,2014-06-06,0.6,https://tunis-stockexchange.com/monoprix-dd-06-06-14,https://tunis-stockexchange.com/informations-monoprix,dividendes:22
+dividend,TN0001800457,BIAT,2014-06-06,2.5,https://tunis-stockexchange.com/biat-dd-06-06-14,https://tunis-stockexchange.com/informations-biat,dividendes:22
+dividend,TN0003800703,ALKIMIA,2014-06-05,6.42,https://tunis-stockexchange.com/alkimia-dd-05-06-14,https://tunis-stockexchange.com/informations-alkimia,dividendes:22
+dividend,TN0007580012,BEST LEASE,2014-06-02,0.1,https://tunis-stockexchange.com/best-lease-dd-02-06-14,https://tunis-stockexchange.com/informations-best-lease,dividendes:22
+dividend,TN0006060016,STAR,2014-06-02,1.8,https://tunis-stockexchange.com/star-dd-02-06-14,https://tunis-stockexchange.com/informations-star,dividendes:22
+dividend,TN0007570013,EURO-CYCLES,2014-05-30,0.75,https://tunis-stockexchange.com/euro-cycles-dd-30-05-14,https://tunis-stockexchange.com/informations-euro-cycles,dividendes:22
+dividend,TN0003000452,ASTREE,2014-05-30,1.5,https://tunis-stockexchange.com/astree-dd-30-05-14,https://tunis-stockexchange.com/informations-astree,dividendes:22
+dividend,TN0004200853,CIL,2014-05-29,0.75,https://tunis-stockexchange.com/cil-dd-29-05-14,https://tunis-stockexchange.com/informations-cil,dividendes:22
+dividend,TN0001100254,SFBT,2014-05-23,0.65,https://tunis-stockexchange.com/sfbt-dd-23-05-14,https://tunis-stockexchange.com/informations-sfbt,dividendes:23
+dividend,TN0003600350,ATB,2014-05-21,0.22,https://tunis-stockexchange.com/atb-dd-21-05-14,https://tunis-stockexchange.com/informations-atb,dividendes:23
+dividend,TN0001400704,SPDIT - SICAF,2014-04-29,0.55,https://tunis-stockexchange.com/spdit-sicaf-dd-29-04-14,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:23
+dividend,TN0001300557,BTE (ADP),2013-09-25,1.8,https://tunis-stockexchange.com/bte-adp-dd-25-09-13,https://tunis-stockexchange.com/informations-bte-adp,dividendes:23
+dividend,TN0001900604,BH BANK,2013-09-06,0.4,https://tunis-stockexchange.com/bh-bank-dd-06-09-13,https://tunis-stockexchange.com/informations-bh-bank,dividendes:23
+dividend,TN0007180011,SITS,2013-08-15,0.18,https://tunis-stockexchange.com/sits-dd-15-08-13,https://tunis-stockexchange.com/informations-sits,dividendes:23
+dividend,TN0002400505,UBCI,2013-08-07,0.6,https://tunis-stockexchange.com/ubci-dd-07-08-13,https://tunis-stockexchange.com/informations-ubci,dividendes:23
+dividend,TN0003100609,BNA,2013-08-06,0.4,https://tunis-stockexchange.com/bna-dd-06-08-13,https://tunis-stockexchange.com/informations-bna,dividendes:23
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2013-07-30,0.33,https://tunis-stockexchange.com/ennakl-automobiles-dd-30-07-13,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:23
+dividend,TN0006530018,SOTETEL,2013-07-29,0.2,https://tunis-stockexchange.com/sotetel-dd-29-07-13,https://tunis-stockexchange.com/informations-sotetel,dividendes:23
+dividend,TN0007440019,TELNET HOLDING,2013-07-19,0.3,https://tunis-stockexchange.com/telnet-holding-dd-19-07-13,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:23
+dividend,TN0006560015,SOTUVER,2013-07-18,0.2,https://tunis-stockexchange.com/sotuver-dd-18-07-13,https://tunis-stockexchange.com/informations-sotuver,dividendes:23
+dividend,TN0006610018,ATTIJARI LEASING,2013-07-16,1.2,https://tunis-stockexchange.com/attijari-leasing-dd-16-07-13,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:23
+dividend,TN0006780019,SOMOCER,2013-07-15,0.06,https://tunis-stockexchange.com/somocer-dd-15-07-13,https://tunis-stockexchange.com/informations-somocer,dividendes:23
+dividend,TN0007540016,NEW BODY LINE,2013-07-10,0.34,https://tunis-stockexchange.com/new-body-line-dd-10-07-13,https://tunis-stockexchange.com/informations-new-body-line,dividendes:23
+dividend,TN0007300015,ARTES,2013-07-10,0.5,https://tunis-stockexchange.com/artes-dd-10-07-13,https://tunis-stockexchange.com/informations-artes,dividendes:23
+dividend,TN0003400058,AMEN BANK,2013-07-10,0.85,https://tunis-stockexchange.com/amen-bank-dd-10-07-13,https://tunis-stockexchange.com/informations-amen-bank,dividendes:23
+dividend,TN0001600154,ATTIJARI BANK,2013-07-09,1.34,https://tunis-stockexchange.com/attijari-bank-dd-09-07-13,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:23
+dividend,TN0006590012,SIAME,2013-07-08,0.07,https://tunis-stockexchange.com/siame-dd-08-07-13,https://tunis-stockexchange.com/informations-siame,dividendes:23
+dividend,TN0006660013,SOTRAPIL,2013-07-01,0.4,https://tunis-stockexchange.com/sotrapil-dd-01-07-13,https://tunis-stockexchange.com/informations-sotrapil,dividendes:23
+dividend,TN0001800457,BIAT,2013-07-01,2.5,https://tunis-stockexchange.com/biat-dd-01-07-13,https://tunis-stockexchange.com/informations-biat,dividendes:23
+dividend,TN0007270010,TPR,2013-06-25,0.22,https://tunis-stockexchange.com/tpr-dd-25-06-13,https://tunis-stockexchange.com/informations-tpr,dividendes:23
+dividend,TN0006580013,SOTUMAG,2013-06-24,0.06,https://tunis-stockexchange.com/sotumag-dd-24-06-13,https://tunis-stockexchange.com/informations-sotumag,dividendes:23
+dividend,TN0002200053,BT,2013-06-21,0.26,https://tunis-stockexchange.com/bt-dd-21-06-13,https://tunis-stockexchange.com/informations-bt,dividendes:23
+dividend,TN0007380017,TUNIS RE,2013-06-21,0.35,https://tunis-stockexchange.com/tunis-re-dd-21-06-13,https://tunis-stockexchange.com/informations-tunis-re,dividendes:23
+dividend,TN0004000055,SIMPAR,2013-06-20,1.5,https://tunis-stockexchange.com/simpar-dd-20-06-13,https://tunis-stockexchange.com/informations-simpar,dividendes:24
+dividend,TN0007210016,ESSOUKNA,2013-06-19,0.28,https://tunis-stockexchange.com/essoukna-dd-19-06-13,https://tunis-stockexchange.com/informations-essoukna,dividendes:24
+dividend,TN0003200755,ICF,2013-06-17,4.2,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-17-06-13,,dividendes:24
+dividend,TN0003000452,ASTREE,2013-06-14,1.3,https://tunis-stockexchange.com/astree-dd-14-06-13,https://tunis-stockexchange.com/informations-astree,dividendes:24
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2013-06-14,5.1,https://tunis-stockexchange.com/air-liquide-tunisie-dd-14-06-13,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:24
+dividend,TN0007140015,ASSAD,2013-06-13,0.38,https://tunis-stockexchange.com/assad-dd-13-06-13,https://tunis-stockexchange.com/informations-assad,dividendes:24
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2013-06-13,1,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-13-06-13,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:24
+dividend,TN0004100202,TUNINVEST-SICAR,2013-06-12,1,https://tunis-stockexchange.com/tuninvest-sicar-dd-12-06-13,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:24
+dividend,TN0001000108,MONOPRIX,2013-06-11,0.6,https://tunis-stockexchange.com/monoprix-dd-11-06-13,https://tunis-stockexchange.com/informations-monoprix,dividendes:24
+dividend,TN0006550016,BH ASSURANCE,2013-06-06,0.85,https://tunis-stockexchange.com/bh-assurance-dd-06-06-13,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:24
+dividend,TN0006060016,STAR,2013-06-03,1.8,https://tunis-stockexchange.com/star-dd-03-06-13,https://tunis-stockexchange.com/informations-star,dividendes:24
+dividend,TN0001100254,SFBT,2013-05-31,0.65,https://tunis-stockexchange.com/sfbt-dd-31-05-13,https://tunis-stockexchange.com/informations-sfbt,dividendes:24
+dividend,TN0004200853,CIL,2013-05-30,0.75,https://tunis-stockexchange.com/cil-dd-30-05-13,https://tunis-stockexchange.com/informations-cil,dividendes:24
+dividend,TN0003800703,ALKIMIA,2013-05-20,4.7,https://tunis-stockexchange.com/alkimia-dd-20-05-13,https://tunis-stockexchange.com/informations-alkimia,dividendes:24
+dividend,TN0001400704,SPDIT - SICAF,2013-04-26,0.55,https://tunis-stockexchange.com/spdit-sicaf-dd-26-04-13,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:24
+dividend,TN0003600350,ATB,2013-04-24,0.22,https://tunis-stockexchange.com/atb-dd-24-04-13,https://tunis-stockexchange.com/informations-atb,dividendes:24
+dividend,TN0001900604,BH BANK,2012-09-20,0.4,https://tunis-stockexchange.com/bh-bank-dd-20-09-12,https://tunis-stockexchange.com/informations-bh-bank,dividendes:24
+dividend,TN0001300557,BTE (ADP),2012-09-10,1.8,https://tunis-stockexchange.com/bte-adp-dd-10-09-12,https://tunis-stockexchange.com/informations-bte-adp,dividendes:24
+dividend,TN0003100609,BNA,2012-09-10,0.4,https://tunis-stockexchange.com/bna-dd-10-09-12,https://tunis-stockexchange.com/informations-bna,dividendes:24
+dividend,TN0006780019,SOMOCER,2012-08-31,0.05,https://tunis-stockexchange.com/somocer-dd-31-08-12,https://tunis-stockexchange.com/informations-somocer,dividendes:24
+dividend,TN0001600154,ATTIJARI BANK,2012-07-23,0.15,https://tunis-stockexchange.com/attijari-bank-dd-23-07-12,https://tunis-stockexchange.com/informations-attijari-bank,dividendes:24
+dividend,TN0007440019,TELNET HOLDING,2012-07-20,0.25,https://tunis-stockexchange.com/telnet-holding-dd-20-07-12,https://tunis-stockexchange.com/informations-telnet-holding,dividendes:24
+dividend,TN0006580013,SOTUMAG,2012-07-18,0.02,https://tunis-stockexchange.com/sotumag-dd-18-07-12,https://tunis-stockexchange.com/informations-sotumag,dividendes:24
+dividend,TN0006560015,SOTUVER,2012-07-16,0.25,https://tunis-stockexchange.com/sotuver-dd-16-07-12,https://tunis-stockexchange.com/informations-sotuver,dividendes:24
+dividend,TN0007350010,CIMENTS DE BIZERTE,2012-07-16,0.1,https://tunis-stockexchange.com/ciments-de-bizerte-dd-16-07-12,https://tunis-stockexchange.com/informations-ciments-de-bizerte,dividendes:25
+dividend,TN0001800457,BIAT,2012-07-16,2,https://tunis-stockexchange.com/biat-dd-16-07-12,https://tunis-stockexchange.com/informations-biat,dividendes:25
+dividend,TN0006610018,ATTIJARI LEASING,2012-07-15,1,https://tunis-stockexchange.com/attijari-leasing-dd-15-07-12,https://tunis-stockexchange.com/informations-attijari-leasing,dividendes:25
+dividend,TN0006590012,SIAME,2012-07-13,0.07,https://tunis-stockexchange.com/siame-dd-13-07-12,https://tunis-stockexchange.com/informations-siame,dividendes:25
+dividend,TN0007180011,SITS,2012-07-12,0.1,https://tunis-stockexchange.com/sits-dd-12-07-12,https://tunis-stockexchange.com/informations-sits,dividendes:25
+dividend,TN0001100254,SFBT,2012-07-11,0.6,https://tunis-stockexchange.com/sfbt-dd-11-07-12,https://tunis-stockexchange.com/informations-sfbt,dividendes:25
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2012-07-11,0.25,https://tunis-stockexchange.com/ennakl-automobiles-dd-11-07-12,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:25
+dividend,TN0007300015,ARTES,2012-07-09,0.55,https://tunis-stockexchange.com/artes-dd-09-07-12,https://tunis-stockexchange.com/informations-artes,dividendes:25
+dividend,TN0003600350,ATB,2012-07-06,0.2,https://tunis-stockexchange.com/atb-dd-06-07-12,https://tunis-stockexchange.com/informations-atb,dividendes:25
+dividend,TN0006530018,SOTETEL,2012-07-04,0.2,https://tunis-stockexchange.com/sotetel-dd-04-07-12,https://tunis-stockexchange.com/informations-sotetel,dividendes:25
+dividend,TN0004000055,SIMPAR,2012-06-29,1.5,https://tunis-stockexchange.com/simpar-dd-29-06-12,https://tunis-stockexchange.com/informations-simpar,dividendes:25
+dividend,TN0002400505,UBCI,2012-06-29,0.83,https://tunis-stockexchange.com/ubci-dd-29-06-12,https://tunis-stockexchange.com/informations-ubci,dividendes:25
+dividend,TN0002200053,BT,2012-06-29,0.24,https://tunis-stockexchange.com/bt-dd-29-06-12,https://tunis-stockexchange.com/informations-bt,dividendes:25
+dividend,TN0007270010,TPR,2012-06-25,0.22,https://tunis-stockexchange.com/tpr-dd-25-06-12,https://tunis-stockexchange.com/informations-tpr,dividendes:25
+dividend,TN0006660013,SOTRAPIL,2012-06-25,0.45,https://tunis-stockexchange.com/sotrapil-dd-25-06-12,https://tunis-stockexchange.com/informations-sotrapil,dividendes:25
+dividend,TN0007210016,ESSOUKNA,2012-06-20,0.28,https://tunis-stockexchange.com/essoukna-dd-20-06-12,https://tunis-stockexchange.com/informations-essoukna,dividendes:25
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2012-06-15,4.8,https://tunis-stockexchange.com/air-liquide-tunisie-dd-15-06-12,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:25
+dividend,TN0003800703,ALKIMIA,2012-06-15,2,https://tunis-stockexchange.com/alkimia-dd-15-06-12,https://tunis-stockexchange.com/informations-alkimia,dividendes:25
+dividend,TN0007380017,TUNIS RE,2012-06-15,0.33,https://tunis-stockexchange.com/tunis-re-dd-15-06-12,https://tunis-stockexchange.com/informations-tunis-re,dividendes:25
+dividend,TN0007140015,ASSAD,2012-06-12,0.38,https://tunis-stockexchange.com/assad-dd-12-06-12,https://tunis-stockexchange.com/informations-assad,dividendes:25
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2012-06-07,0.85,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-07-06-12-0,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:25
+dividend,TN0003400058,AMEN BANK,2012-06-07,1.4,https://tunis-stockexchange.com/amen-bank-dd-07-06-12,https://tunis-stockexchange.com/informations-amen-bank,dividendes:25
+dividend,TN0006060016,STAR,2012-06-01,1.8,https://tunis-stockexchange.com/star-dd-01-06-12,https://tunis-stockexchange.com/informations-star,dividendes:25
+dividend,TN0003000452,ASTREE,2012-05-31,1.6,https://tunis-stockexchange.com/astree-dd-31-05-12,https://tunis-stockexchange.com/informations-astree,dividendes:25
+dividend,TN0004100202,TUNINVEST-SICAR,2012-05-31,1,https://tunis-stockexchange.com/tuninvest-sicar-dd-31-05-12,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:26
+dividend,TN0004200853,CIL,2012-05-31,0.75,https://tunis-stockexchange.com/cil-dd-31-05-12,https://tunis-stockexchange.com/informations-cil,dividendes:26
+dividend,TN0001000108,MONOPRIX,2012-05-29,0.4,https://tunis-stockexchange.com/monoprix-dd-29-05-12,https://tunis-stockexchange.com/informations-monoprix,dividendes:26
+dividend,TN0006550016,BH ASSURANCE,2012-05-18,0.7,https://tunis-stockexchange.com/bh-assurance-dd-18-05-12,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:26
+dividend,TN0001400704,SPDIT - SICAF,2012-05-14,0.42,https://tunis-stockexchange.com/spdit-sicaf-dd-14-05-12,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:26
+dividend,TN0001300557,BTE (ADP),2011-09-27,1.8,https://tunis-stockexchange.com/bte-adp-dd-27-09-11,https://tunis-stockexchange.com/informations-bte-adp,dividendes:26
+dividend,TN0003100609,BNA,2011-09-12,0.4,https://tunis-stockexchange.com/bna-dd-12-09-11,https://tunis-stockexchange.com/informations-bna,dividendes:26
+dividend,TN0003200755,ICF,2011-08-26,2.5,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-26-08-11,,dividendes:26
+dividend,TN0007410012,ENNAKL AUTOMOBILES,2011-08-01,0.25,https://tunis-stockexchange.com/ennakl-automobiles-dd-01-08-11,https://tunis-stockexchange.com/informations-ennakl-automobiles,dividendes:26
+dividend,TN0006580013,SOTUMAG,2011-08-01,0.02,https://tunis-stockexchange.com/sotumag-dd-01-08-11,https://tunis-stockexchange.com/informations-sotumag,dividendes:26
+dividend,TN0007180011,SITS,2011-07-22,0.15,https://tunis-stockexchange.com/sits-dd-22-07-11,https://tunis-stockexchange.com/informations-sits,dividendes:26
+dividend,TN0006670012,SIPHAT,2011-07-18,0.2,https://tunis-stockexchange.com/siphat-dd-18-07-11,https://tunis-stockexchange.com/informations-siphat,dividendes:26
+dividend,TN0007380017,TUNIS RE,2011-07-15,0.38,https://tunis-stockexchange.com/tunis-re-dd-15-07-11,https://tunis-stockexchange.com/informations-tunis-re,dividendes:26
+dividend,TN0004000055,SIMPAR,2011-07-08,1.5,https://tunis-stockexchange.com/simpar-dd-08-07-11,https://tunis-stockexchange.com/informations-simpar,dividendes:26
+dividend,TN0006530018,SOTETEL,2011-07-08,0.4,https://tunis-stockexchange.com/sotetel-dd-08-07-11,https://tunis-stockexchange.com/informations-sotetel,dividendes:26
+dividend,TN0007300015,ARTES,2011-07-05,0.86,https://tunis-stockexchange.com/artes-dd-05-07-11,https://tunis-stockexchange.com/informations-artes,dividendes:26
+dividend,TN0001800457,BIAT,2011-07-04,2,https://tunis-stockexchange.com/biat-dd-04-07-11,https://tunis-stockexchange.com/informations-biat,dividendes:26
+dividend,TN0006060016,STAR,2011-07-04,1.8,https://tunis-stockexchange.com/star-dd-04-07-11,https://tunis-stockexchange.com/informations-star,dividendes:26
+dividend,TN0006660013,SOTRAPIL,2011-07-01,0.4,https://tunis-stockexchange.com/sotrapil-dd-01-07-11,https://tunis-stockexchange.com/informations-sotrapil,dividendes:26
+dividend,TN0002200053,BT,2011-07-01,0.24,https://tunis-stockexchange.com/bt-dd-01-07-11,https://tunis-stockexchange.com/informations-bt,dividendes:26
+dividend,TN0004100202,TUNINVEST-SICAR,2011-06-30,1,https://tunis-stockexchange.com/tuninvest-sicar-dd-30-06-11,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:26
+dividend,TN0007350010,CIMENTS DE BIZERTE,2011-06-28,0.06,https://tunis-stockexchange.com/ciments-de-bizerte-dd-28-06-11,https://tunis-stockexchange.com/informations-ciments-de-bizerte,dividendes:26
+dividend,TN0006560015,SOTUVER,2011-06-27,0.25,https://tunis-stockexchange.com/sotuver-dd-27-06-11,https://tunis-stockexchange.com/informations-sotuver,dividendes:26
+dividend,TN0001100254,SFBT,2011-06-27,0.6,https://tunis-stockexchange.com/sfbt-dd-27-06-11,https://tunis-stockexchange.com/informations-sfbt,dividendes:26
+dividend,TN0003400058,AMEN BANK,2011-06-24,1.4,https://tunis-stockexchange.com/amen-bank-dd-24-06-11,https://tunis-stockexchange.com/informations-amen-bank,dividendes:26
+dividend,TN0003600350,ATB,2011-06-20,0.22,https://tunis-stockexchange.com/atb-dd-20-06-11,https://tunis-stockexchange.com/informations-atb,dividendes:27
+dividend,TN0002400505,UBCI,2011-06-17,0.83,https://tunis-stockexchange.com/ubci-dd-17-06-11,https://tunis-stockexchange.com/informations-ubci,dividendes:27
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2011-06-15,10.5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-15-06-11,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:27
+dividend,TN0006590012,SIAME,2011-06-15,0.07,https://tunis-stockexchange.com/siame-dd-15-06-11,https://tunis-stockexchange.com/informations-siame,dividendes:27
+dividend,TN0007270010,TPR,2011-06-15,0.25,https://tunis-stockexchange.com/tpr-dd-15-06-11,https://tunis-stockexchange.com/informations-tpr,dividendes:27
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2011-06-07,0.85,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-07-06-11,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:27
+dividend,TN0007210016,ESSOUKNA,2011-06-06,0.28,https://tunis-stockexchange.com/essoukna-dd-06-06-11,https://tunis-stockexchange.com/informations-essoukna,dividendes:27
+dividend,TN0004200853,CIL,2011-06-02,0.75,https://tunis-stockexchange.com/cil-dd-02-06-11,https://tunis-stockexchange.com/informations-cil,dividendes:27
+dividend,TN0007140015,ASSAD,2011-06-02,0.37,https://tunis-stockexchange.com/assad-dd-02-06-11,https://tunis-stockexchange.com/informations-assad,dividendes:27
+dividend,TN0003000452,ASTREE,2011-06-01,1.6,https://tunis-stockexchange.com/astree-dd-01-06-11,https://tunis-stockexchange.com/informations-astree,dividendes:27
+dividend,TN0006550016,BH ASSURANCE,2011-05-19,0.7,https://tunis-stockexchange.com/bh-assurance-dd-19-05-11,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:27
+dividend,TN0006720049,BH LEASING,2011-05-02,0.35,https://tunis-stockexchange.com/bh-leasing-dd-02-05-11,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:27
+dividend,TN0001400704,SPDIT - SICAF,2011-04-27,0.42,https://tunis-stockexchange.com/spdit-sicaf-dd-27-04-11,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:27
+dividend,TN0007180011,SITS,2010-07-23,0.18,https://tunis-stockexchange.com/sits-dd-23-07-10,https://tunis-stockexchange.com/informations-sits,dividendes:27
+dividend,TN0006670012,SIPHAT,2010-07-12,0.3,https://tunis-stockexchange.com/siphat-dd-12-07-10,https://tunis-stockexchange.com/informations-siphat,dividendes:27
+dividend,TN0006660013,SOTRAPIL,2010-07-09,0.35,https://tunis-stockexchange.com/sotrapil-dd-09-07-10,https://tunis-stockexchange.com/informations-sotrapil,dividendes:27
+dividend,TN0007350010,CIMENTS DE BIZERTE,2010-07-09,0.06,https://tunis-stockexchange.com/ciments-de-bizerte-dd-09-07-10,https://tunis-stockexchange.com/informations-ciments-de-bizerte,dividendes:27
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2010-07-05,9.7,https://tunis-stockexchange.com/air-liquide-tunisie-dd-05-07-10,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:27
+dividend,TN0006580013,SOTUMAG,2010-07-05,0.04,https://tunis-stockexchange.com/sotumag-dd-05-07-10,https://tunis-stockexchange.com/informations-sotumag,dividendes:27
+dividend,TN0002400505,UBCI,2010-07-05,1.25,https://tunis-stockexchange.com/ubci-dd-05-07-10,https://tunis-stockexchange.com/informations-ubci,dividendes:27
+dividend,TN0004000055,SIMPAR,2010-07-01,1.75,https://tunis-stockexchange.com/simpar-dd-01-07-10,https://tunis-stockexchange.com/informations-simpar,dividendes:27
+dividend,TN0007380017,TUNIS RE,2010-07-01,0.38,https://tunis-stockexchange.com/tunis-re-dd-01-07-10,https://tunis-stockexchange.com/informations-tunis-re,dividendes:27
+dividend,TN0001300557,BTE (ADP),2010-06-30,1.8,https://tunis-stockexchange.com/bte-adp-dd-30-06-10,https://tunis-stockexchange.com/informations-bte-adp,dividendes:27
+dividend,TN0002600955,STB,2010-06-28,0.45,https://tunis-stockexchange.com/stb-dd-28-06-10,https://tunis-stockexchange.com/informations-stb,dividendes:27
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2010-06-24,0.85,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-24-06-10,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:27
+dividend,TN0003200755,ICF,2010-06-21,3.5,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-21-06-10,,dividendes:28
+dividend,TN0006560015,SOTUVER,2010-06-21,2,https://tunis-stockexchange.com/sotuver-dd-21-06-10,https://tunis-stockexchange.com/informations-sotuver,dividendes:28
+dividend,TN0001900604,BH BANK,2010-06-18,0.65,https://tunis-stockexchange.com/bh-bank-dd-18-06-10,https://tunis-stockexchange.com/informations-bh-bank,dividendes:28
+dividend,TN0006060016,STAR,2010-06-15,1.8,https://tunis-stockexchange.com/star-dd-15-06-10,https://tunis-stockexchange.com/informations-star,dividendes:28
+dividend,TN0007300015,ARTES,2010-06-15,0.73,https://tunis-stockexchange.com/artes-dd-15-06-10,https://tunis-stockexchange.com/informations-artes,dividendes:28
+dividend,TN0001800457,BIAT,2010-06-14,2,https://tunis-stockexchange.com/biat-dd-14-06-10,https://tunis-stockexchange.com/informations-biat,dividendes:28
+dividend,TN0004200853,CIL,2010-06-10,0.72,https://tunis-stockexchange.com/cil-dd-10-06-10,https://tunis-stockexchange.com/informations-cil,dividendes:28
+dividend,TN0003400058,AMEN BANK,2010-06-09,1.4,https://tunis-stockexchange.com/amen-bank-dd-09-06-10,https://tunis-stockexchange.com/informations-amen-bank,dividendes:28
+dividend,TN0003100609,BNA,2010-06-07,0.45,https://tunis-stockexchange.com/bna-dd-07-06-10,https://tunis-stockexchange.com/informations-bna,dividendes:28
+dividend,TN0007210016,ESSOUKNA,2010-06-07,0.28,https://tunis-stockexchange.com/essoukna-dd-07-06-10,https://tunis-stockexchange.com/informations-essoukna,dividendes:28
+dividend,TN0003600350,ATB,2010-06-03,0.2,https://tunis-stockexchange.com/atb-dd-03-06-10,https://tunis-stockexchange.com/informations-atb,dividendes:28
+dividend,TN0007140015,ASSAD,2010-06-02,0.37,https://tunis-stockexchange.com/assad-dd-02-06-10,https://tunis-stockexchange.com/informations-assad,dividendes:28
+dividend,TN0003000452,ASTREE,2010-05-31,2,https://tunis-stockexchange.com/astree-dd-31-05-10,https://tunis-stockexchange.com/informations-astree,dividendes:28
+dividend,TN0006550016,BH ASSURANCE,2010-05-28,0.7,https://tunis-stockexchange.com/bh-assurance-dd-28-05-10-0,https://tunis-stockexchange.com/informations-bh-assurance,dividendes:28
+dividend,TN0007270010,TPR,2010-05-25,0.25,https://tunis-stockexchange.com/tpr-dd-25-05-10,https://tunis-stockexchange.com/informations-tpr,dividendes:28
+dividend,TN0002200053,BT,2010-05-20,2.9,https://tunis-stockexchange.com/bt-dd-20-05-10,https://tunis-stockexchange.com/informations-bt,dividendes:28
+dividend,TN0001100254,SFBT,2010-05-12,0.6,https://tunis-stockexchange.com/sfbt-dd-12-05-10,https://tunis-stockexchange.com/informations-sfbt,dividendes:28
+dividend,TN0001400704,SPDIT - SICAF,2010-04-29,0.34,https://tunis-stockexchange.com/spdit-sicaf-dd-29-04-10,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:28
+dividend,TN0001000108,MONOPRIX,2010-04-14,5.8,https://tunis-stockexchange.com/monoprix-dd-14-04-10,https://tunis-stockexchange.com/informations-monoprix,dividendes:28
+dividend,TN0007350010,CIMENTS DE BIZERTE,2009-07-31,0.06,https://tunis-stockexchange.com/ciments-de-bizerte-dd-31-07-09,https://tunis-stockexchange.com/informations-ciments-de-bizerte,dividendes:28
+dividend,TN0003200755,ICF,2009-07-31,3.5,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-31-07-09,,dividendes:28
+dividend,TN0001200401,TUNISAIR,2009-07-17,0.05,https://tunis-stockexchange.com/tunisair-dd-17-07-09,https://tunis-stockexchange.com/informations-tunisair,dividendes:28
+dividend,TN0007300015,ARTES,2009-07-15,0.6,https://tunis-stockexchange.com/artes-dd-15-07-09,https://tunis-stockexchange.com/informations-artes,dividendes:28
+dividend,TN0006060016,STAR,2009-07-13,19.3,https://tunis-stockexchange.com/star-dd-13-07-09,https://tunis-stockexchange.com/informations-star,dividendes:28
+dividend,TN0006670012,SIPHAT,2009-07-13,0.7,https://tunis-stockexchange.com/siphat-dd-13-07-09,https://tunis-stockexchange.com/informations-siphat,dividendes:29
+dividend,TN0002600955,STB,2009-07-13,0.4,https://tunis-stockexchange.com/stb-dd-13-07-09,https://tunis-stockexchange.com/informations-stb,dividendes:29
+dividend,TN0006580013,SOTUMAG,2009-07-06,0.1,https://tunis-stockexchange.com/sotumag-dd-06-07-09,https://tunis-stockexchange.com/informations-sotumag,dividendes:29
+dividend,TN0006660013,SOTRAPIL,2009-07-01,0.3,https://tunis-stockexchange.com/sotrapil-dd-01-07-09,https://tunis-stockexchange.com/informations-sotrapil,dividendes:29
+dividend,TN0006780019,SOMOCER,2009-07-01,0.05,https://tunis-stockexchange.com/somocer-dd-01-07-09,https://tunis-stockexchange.com/informations-somocer,dividendes:29
+dividend,TN0007180011,SITS,2009-07-01,0.12,https://tunis-stockexchange.com/sits-dd-01-07-09,https://tunis-stockexchange.com/informations-sits,dividendes:29
+dividend,TN0004000055,SIMPAR,2009-07-01,1.5,https://tunis-stockexchange.com/simpar-dd-01-07-09,https://tunis-stockexchange.com/informations-simpar,dividendes:29
+dividend,TN0006560015,SOTUVER,2009-06-30,1,https://tunis-stockexchange.com/sotuver-dd-30-06-09,https://tunis-stockexchange.com/informations-sotuver,dividendes:29
+dividend,TN0002300358,AIR LIQUIDE TUNISIE,2009-06-23,10.5,https://tunis-stockexchange.com/air-liquide-tunisie-dd-23-06-09,https://tunis-stockexchange.com/informations-air-liquide-tunisie,dividendes:29
+dividend,TN0001300557,BTE (ADP),2009-06-22,1.8,https://tunis-stockexchange.com/bte-adp-dd-22-06-09,https://tunis-stockexchange.com/informations-bte-adp,dividendes:29
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2009-06-22,0.74,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-22-06-09,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:29
+dividend,TN0003400058,AMEN BANK,2009-06-19,1.1,https://tunis-stockexchange.com/amen-bank-dd-19-06-09,https://tunis-stockexchange.com/informations-amen-bank,dividendes:29
+dividend,TN0001100254,SFBT,2009-06-18,0.6,https://tunis-stockexchange.com/sfbt-dd-18-06-09,https://tunis-stockexchange.com/informations-sfbt,dividendes:29
+dividend,TN0001800457,BIAT,2009-06-15,0.9,https://tunis-stockexchange.com/biat-dd-15-06-09,https://tunis-stockexchange.com/informations-biat,dividendes:29
+dividend,TN0007200017,WIFAK INTERNATIONAL BANK,2009-06-10,0.29,https://tunis-stockexchange.com/wifak-international-bank-dd-10-06-09,https://tunis-stockexchange.com/informations-wifak-international-bank,dividendes:29
+dividend,TN0002200053,BT,2009-06-10,3,https://tunis-stockexchange.com/bt-dd-10-06-09,https://tunis-stockexchange.com/informations-bt,dividendes:29
+dividend,TN0007140015,ASSAD,2009-06-10,0.35,https://tunis-stockexchange.com/assad-dd-10-06-09,https://tunis-stockexchange.com/informations-assad,dividendes:29
+dividend,TN0001900604,BH BANK,2009-06-05,0.6,https://tunis-stockexchange.com/bh-bank-dd-05-06-09,https://tunis-stockexchange.com/informations-bh-bank,dividendes:29
+dividend,TN0003100609,BNA,2009-06-02,0.4,https://tunis-stockexchange.com/bna-dd-02-06-09,https://tunis-stockexchange.com/informations-bna,dividendes:29
+dividend,TN0007210016,ESSOUKNA,2009-06-01,0.27,https://tunis-stockexchange.com/essoukna-dd-01-06-09,https://tunis-stockexchange.com/informations-essoukna,dividendes:29
+dividend,TN0003600350,ATB,2009-05-28,0.17,https://tunis-stockexchange.com/atb-dd-28-05-09,https://tunis-stockexchange.com/informations-atb,dividendes:29
+dividend,TN0002400505,UBCI,2009-05-20,1.06,https://tunis-stockexchange.com/ubci-dd-20-05-09,https://tunis-stockexchange.com/informations-ubci,dividendes:29
+dividend,TN0007270010,TPR,2009-05-20,0.25,https://tunis-stockexchange.com/tpr-dd-20-05-09,https://tunis-stockexchange.com/informations-tpr,dividendes:29
+dividend,TN0003000452,ASTREE,2009-05-08,2,https://tunis-stockexchange.com/astree-dd-08-05-09,https://tunis-stockexchange.com/informations-astree,dividendes:29
+dividend,TN0001400704,SPDIT - SICAF,2009-04-27,0.3,https://tunis-stockexchange.com/spdit-sicaf-dd-27-04-09,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:29
+dividend,TN0004200853,CIL,2009-04-23,0.73,https://tunis-stockexchange.com/cil-dd-23-04-09,https://tunis-stockexchange.com/informations-cil,dividendes:30
+dividend,TN0001000108,MONOPRIX,2009-04-14,5.6,https://tunis-stockexchange.com/monoprix-dd-14-04-09,https://tunis-stockexchange.com/informations-monoprix,dividendes:30
+dividend,TN0002500650,PLACEMENT DE TUNISIE -SICAF,2009-03-27,1.5,https://tunis-stockexchange.com/placement-de-tunisie-sicaf-dd-27-03-09,https://tunis-stockexchange.com/informations-placement-de-tunisie-sicaf,dividendes:30
+dividend,TN0001200401,TUNISAIR,2008-09-01,0.05,https://tunis-stockexchange.com/tunisair-dd-01-09-08,https://tunis-stockexchange.com/informations-tunisair,dividendes:30
+dividend,TN0006590012,SIAME,2008-07-18,0.11,https://tunis-stockexchange.com/siame-dd-18-07-08,https://tunis-stockexchange.com/informations-siame,dividendes:30
+dividend,TN0007180011,SITS,2008-07-09,0.11,https://tunis-stockexchange.com/sits-dd-09-07-08,https://tunis-stockexchange.com/informations-sits,dividendes:30
+dividend,TN0006580013,SOTUMAG,2008-07-07,0.11,https://tunis-stockexchange.com/sotumag-dd-07-07-08,https://tunis-stockexchange.com/informations-sotumag,dividendes:30
+dividend,TN0003400058,AMEN BANK,2008-06-27,1.2,https://tunis-stockexchange.com/amen-bank-dd-27-06-08,https://tunis-stockexchange.com/informations-amen-bank,dividendes:30
+dividend,TN0002600955,STB,2008-06-26,0.4,https://tunis-stockexchange.com/stb-dd-26-06-08,https://tunis-stockexchange.com/informations-stb,dividendes:30
+dividend,TN0001300557,BTE (ADP),2008-06-25,1.8,https://tunis-stockexchange.com/bte-adp-dd-25-06-08,https://tunis-stockexchange.com/informations-bte-adp,dividendes:30
+dividend,TN0002200053,BT,2008-06-20,2.9,https://tunis-stockexchange.com/bt-dd-20-06-08-0,https://tunis-stockexchange.com/informations-bt,dividendes:30
+dividend,TN0001100254,SFBT,2008-06-20,0.58,https://tunis-stockexchange.com/sfbt-dd-20-06-08,https://tunis-stockexchange.com/informations-sfbt,dividendes:30
+dividend,TN0007270010,TPR,2008-06-20,0.22,https://tunis-stockexchange.com/tpr-dd-20-06-08,https://tunis-stockexchange.com/informations-tpr,dividendes:30
+dividend,TN0007300015,ARTES,2008-06-16,0.8,https://tunis-stockexchange.com/artes-dd-16-06-08,https://tunis-stockexchange.com/informations-artes,dividendes:30
+dividend,TN0004000055,SIMPAR,2008-06-16,1.25,https://tunis-stockexchange.com/simpar-dd-16-06-08,https://tunis-stockexchange.com/informations-simpar,dividendes:30
+dividend,TN0003100609,BNA,2008-06-16,0.4,https://tunis-stockexchange.com/bna-dd-16-06-08,https://tunis-stockexchange.com/informations-bna,dividendes:30
+dividend,TN0006670012,SIPHAT,2008-06-13,0.7,https://tunis-stockexchange.com/siphat-dd-13-06-08,https://tunis-stockexchange.com/informations-siphat,dividendes:30
+dividend,TN0002100907,TUNISIE LEASING ET FACTORING,2008-06-12,0.75,https://tunis-stockexchange.com/tunisie-leasing-et-factoring-dd-12-06-08,https://tunis-stockexchange.com/informations-tunisie-leasing-et-factoring,dividendes:30
+dividend,TN0004100202,TUNINVEST-SICAR,2008-06-12,0.7,https://tunis-stockexchange.com/tuninvest-sicar-dd-12-06-08,https://tunis-stockexchange.com/informations-tuninvest-sicar,dividendes:30
+dividend,TN0001800457,BIAT,2008-06-12,1,https://tunis-stockexchange.com/biat-dd-12-06-08,https://tunis-stockexchange.com/informations-biat,dividendes:30
+dividend,TN0007140015,ASSAD,2008-06-10,0.3,https://tunis-stockexchange.com/assad-dd-10-06-08,https://tunis-stockexchange.com/informations-assad,dividendes:30
+dividend,TN0001900604,BH BANK,2008-06-04,0.6,https://tunis-stockexchange.com/bh-bank-dd-04-06-08,https://tunis-stockexchange.com/informations-bh-bank,dividendes:30
+dividend,TN0003600350,ATB,2008-06-03,0.17,https://tunis-stockexchange.com/atb-dd-03-06-08,https://tunis-stockexchange.com/informations-atb,dividendes:30
+dividend,TN0007210016,ESSOUKNA,2008-06-02,0.24,https://tunis-stockexchange.com/essoukna-dd-02-06-08,https://tunis-stockexchange.com/informations-essoukna,dividendes:31
+dividend,TN0002400505,UBCI,2008-05-16,1.2,https://tunis-stockexchange.com/ubci-dd-16-05-08,https://tunis-stockexchange.com/informations-ubci,dividendes:31
+dividend,TN0004200853,CIL,2008-05-08,0.75,https://tunis-stockexchange.com/cil-dd-08-05-08,https://tunis-stockexchange.com/informations-cil,dividendes:31
+dividend,TN0001400704,SPDIT - SICAF,2008-05-07,0.3,https://tunis-stockexchange.com/spdit-sicaf-dd-07-05-08,https://tunis-stockexchange.com/informations-spdit-sicaf,dividendes:31
+dividend,TN0003000452,ASTREE,2008-05-02,2,https://tunis-stockexchange.com/astree-dd-02-05-08,https://tunis-stockexchange.com/informations-astree,dividendes:31
+dividend,TN0003200755,ICF,2008-04-30,3.5,https://tunis-stockexchange.com/industries-chimiques-du-fluor-dd-30-04-08,,dividendes:31
+dividend,TN0001000108,MONOPRIX,2008-04-17,5.6,https://tunis-stockexchange.com/monoprix-dd-17-04-08,https://tunis-stockexchange.com/informations-monoprix,dividendes:31
+dividend,TN0007200017,WIFAK INTERNATIONAL BANK,2008-04-15,0.35,https://tunis-stockexchange.com/wifak-international-bank-dd-15-04-08,https://tunis-stockexchange.com/informations-wifak-international-bank,dividendes:31
+dividend,TN0002500650,PLACEMENT DE TUNISIE -SICAF,2008-04-04,1.5,https://tunis-stockexchange.com/placement-de-tunisie-sicaf-dd-04-04-08,https://tunis-stockexchange.com/informations-placement-de-tunisie-sicaf,dividendes:31
+dividend,TN0006720049,BH LEASING,,0.100,https://tunis-stockexchange.com/bh-leasing-dd-0,https://tunis-stockexchange.com/informations-bh-leasing,dividendes:31

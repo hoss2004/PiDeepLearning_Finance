@@ -1,0 +1,1 @@
+{"isin": "TN0001100254", "exercice": 2016, "reponse_brute": "{\n  \"decision\": \"distribution\",\n  \"dividende_par_action\": 0.65,\n  \"montant_total\": null,\n  \"exercice\": 2016,\n  \"statut\": \"adopte\",\n  \"date_paiement\": null,\n  \"source\": 5,\n  \"citation\": \"DIVIDENDE TOTAL PAR ACTION = 0 D,650\"\n}", "ids_passages": [660, 670, 680, 685, 793, 1315]}

@@ -276,7 +276,8 @@
       const v = document.createElement('div'); v.className = 'curtain'; document.body.appendChild(v);
       document.addEventListener('click', e => {
         const a = e.target.closest('a[href]');
-        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+        // Clic déjà pris en charge (ex. lien « Demander à l'assistant » qui pose la question sur place) : pas de navigation.
+        if (!a || e.defaultPrevented || a.hasAttribute('data-ask') || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
         const u = new URL(a.href, location.href);
         if (u.origin !== location.origin || u.pathname.startsWith('/api') || (u.pathname === location.pathname && u.hash)) return;
         e.preventDefault();

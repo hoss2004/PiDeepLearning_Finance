@@ -550,10 +550,12 @@ def page_marche():
 
 
 @app.get("/assistant")
-def page_assistant():
-    """L'assistant est désormais unique et présent sur toutes les pages : on l'ouvre sur l'accueil."""
+def page_assistant(q: str = ""):
+    """L'assistant est désormais unique et présent sur toutes les pages : on l'ouvre sur l'accueil,
+    en gardant la question éventuelle (anciens liens /assistant?q=…)."""
+    from urllib.parse import quote
     from fastapi.responses import RedirectResponse
-    return RedirectResponse("/?chat=1")
+    return RedirectResponse("/?chat=1" + (f"&q={quote(q)}" if q.strip() else ""))
 
 
 @app.get("/module/{n}")

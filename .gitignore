@@ -22,6 +22,7 @@ ENV/
 # Binary caches and large temporary data
 *.npy
 !results/bge_m3_embeddings.npy
+!data/rag/vecteurs.npy
 *.npz
 *.zip
 *.tar.gz
@@ -31,16 +32,14 @@ RA_2025_fr.pdf
 scratch/
 results/*_dryrun/
 worshop/
-data/*
-# dividendes et modèle retenu (13 Mo) : versionnés pour que le site marche dès le clone
-!data/dividende-final/
-data/dividende-final.lien
+# data/ est versionné pour que l'équipe puisse tester le site dès le clone (fichiers < 100 Mo).
+# Les liens locaux vers une autre copie restent hors du dépôt.
+data/*.lien
 data/gmu_dataset_cache.pt
 data/candlesticks_repo.zip
 data/candlesticks_repo/
 data/international_candle_images/
 data/farshid_candle_dataset/
-data/trading/
 
 # Local tools and screenshots
 .claude/
