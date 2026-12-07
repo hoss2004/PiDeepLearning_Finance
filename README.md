@@ -1,161 +1,321 @@
-# BCT Macroeconomic Q&A & Reporting System
+<div align="center">
+  <img src="docs/assets/investiq-logo.svg" alt="Logo InvestIQ : trois barres montantes, violet, lavande et blanc" width="88" height="88" />
+  <h1>InvestIQ · Bourse de Tunis</h1>
+  <p><strong>Comprendre une action avant d'investir.</strong></p>
+  <p>Dividendes, marché, liquidité, actionnariat, risque et économie de la BVMT<br/>réunis dans une seule application, avec un assistant qui cite ses sources.</p>
+</div>
 
-**Author:** Israa Omri (`Israa` branch) | **Corpus:** Annual Report of the Central Bank of Tunisia (*BCT 2025*, 253 pages)
+<div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat) ![PyTorch](https://img.shields.io/badge/PyTorch-2.x%20NF4-EE4C2C?style=flat) ![RAG](https://img.shields.io/badge/RAG-BGE--M3%20%2B%20Qwen2.5--7B-1E3A8A?style=flat) ![Status](https://img.shields.io/badge/Status-Production%20Ready-2EA44F?style=flat)
+![Python](https://img.shields.io/badge/Python-3.11-3b5b7a?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-site%20local-2f6f62?logo=fastapi&logoColor=white)
+![LLM](https://img.shields.io/badge/LLM-Gemini%20%C2%B7%20Qwen%20(Ollama)-5b4a8a)
+![Langues](https://img.shields.io/badge/Langues-FR%20%C2%B7%20EN%20%C2%B7%20AR%20%C2%B7%20Derja-6b5a3a)
 
-An end-to-end Retrieval-Augmented Generation (RAG) and automated economic reporting engine built on the official **253-page Annual Report of the Central Bank of Tunisia (BCT 2025)**. Through a clean single-page web interface (`app/app.py`) or live Kaggle demo, users and analysts can **ask any question in natural language**—receiving verified answers with exact page citations and verbatim source proofs (with automatic fallback to extracted VLM chart series for chart/trend queries)—and **generate and download an executive PDF report** summarizing Tunisia's macro-financial signals, Qwen-written plain-language chapters, and analytical charts linking central bank policy to the Tunisian stock market (BVMT).
+[Explorer](#ce-que-fait-investiq) · [Architecture](#architecture) · [Lancer en local](#lancer-en-local) · [Vérification](#vérification) · [Documentation](#documentation)
 
----
-
-## 1. Pipeline Architecture
-
-The system follows a 4-stage pipeline validated through empirical benchmarks at both the document parsing stage (Stage 1) and the LLM reasoning stage (Stage 3):
-
-```text
-+-----------------------------------------------------------------------------+
-|                    BCT MACROECONOMIC Q&A & REPORTING SYSTEM                 |
-+-----------------------------------------------------------------------------+
-| Stage 1: Document Extraction  | - Benchmarked PP-OCRv5, Qwen2-VL &          |
-|          (253 Pages)          |   PaddleOCR-VL on RA_2025_fr.pdf            |
-|                               | - Selected vl_full.json                     |
-+-----------------------------------------------------------------------------+
-| Stage 2: Chunking & Retrieval | - 835 Cards + OCR Letter-Spacing Repair     |
-|                               | - BAAI/bge-m3 Dense Embeddings (1024-dim)   |
-+-----------------------------------------------------------------------------+
-| Stage 3: LLM Selection        | - Evaluated Qwen2.5-7B, LLaMA-3-8B, Mistral |
-|          (4-bit NF4, Temp=0)  | - Selected Qwen2.5-7B (88.9%, 0 halluc.)    |
-+-----------------------------------------------------------------------------+
-| Stage 4: Summarization,       | - Dynamic Extraction, 6 Chapters & 3 Charts |
-|          PDF & Web Interface  | - Interactive Chatbox + 1-Click PDF App     |
-+-----------------------------------------------------------------------------+
-```
-
-* **Stage 1 — Document Extraction:** Benchmarks 3 extraction engines across all 253 pages and selects **PaddleOCR-VL (`results/vl_full.json`)**, the only parser that preserves multi-column financial tables cleanly in HTML and isolates chart blocks accurately.
-* **Stage 2 — Structured Chunking & Retrieval:** Converts `vl_full.json` into **835 structured cards** (`588` text paragraphs, `144` HTML tables, `103` isolated charts tagged `chart_estimated`), repairs typographical letter-spacing OCR artifacts (e.g., `p e r f o r m a n c e` -> `performance`), excludes front-matter pages (`p <= 12`), and indexes all chunks using **`BAAI/bge-m3`**. Retrieval prioritizes certified `text + table` chunks first and falls back to `chart_estimated` blocks only for chart/trend queries or when data resides solely in visual figures.
-* **Stage 3 — Grounded Q&A & LLM Selection:** Evaluates 3 open-weight LLMs in 4-bit NF4 (`do_sample=False`). Each Q&A answer must provide `[page N]` citations and a verbatim proof checked by a 2-level grounding audit (`validate_factual_grounding`: 100% number verification + >= 85% proof overlap).
-* **Stage 4 — Live Summarization, PDF Generation & Web App:** **Qwen2.5-7B** extracts all start/end macroeconomic metrics live via RAG (without hardcoded fallback numbers), computes derived indicators deterministically in Python, writes **6 accessible economic chapters**, renders **3 Matplotlib analytical figures**, and compiles **`results/rapport_macro_2025.pdf`**—all accessible via `app/app.py`.
+</div>
 
 ---
 
-## 2. Stage 1 Benchmark — Document Extraction (253 Pages)
+InvestIQ répond à trois questions qu'un épargnant se pose sur une action de la Bourse de Tunis : **combien va-t-elle me rapporter ?**, **pourrai-je la revendre ?** et **qu'est-ce qui pourrait la faire chuter ?**
 
-Three extraction pipelines were executed on Kaggle Tesla T4 GPU across the full 253-page report (`RA_2025_fr.pdf`):
+Les chiffres viennent de calculs réels : modèle de dividende entraîné sur les bulletins du CMF (2016–2025), optimisation Black-Litterman, simulation de liquidité sur les volumes BVMT, graphe d'actionnariat daté et sourcé, modèle de risque à 20 séances, lecture de PDF par LayoutLMv3. Les LLM (Gemini, ou Qwen en local via Ollama) **rédigent** les explications à partir de ces chiffres ; ils ne les inventent pas, et plusieurs modules vérifient que chaque nombre du texte figure dans les données.
 
-| Extraction Engine | Notebook | Output File | Runtime (T4) | Tables & Layout Quality | Chart Handling | Decision |
-| :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| **PP-OCRv5** | `ppocr.ipynb` | `ocr_RA_2025.json` | 113 min | ❌ Flat text lines (`0` HTML tables, headers/footers mixed) | ❌ Not supported | ❌ **Rejected** (breaks 2D table columns) |
-| **Qwen2-VL-2B** | `qwen2vl.ipynb` | `qwen_full.json` | ~45–50 min | ❌ Free-text Markdown prompt output (no structured HTML `<table>` or layout tags) | ⚠️ Outputs `has_chart` flag + visual series text inline without layout separation | ❌ **Rejected** (unstructured output for exact 2D table RAG) |
-| **PaddleOCR-VL** | `paddleocr_vl.ipynb` | `vl_full.json` | 130 min | ✅ **144 HTML `<table>` blocks** + clean filtering of `174` headers / `227` footers | ✅ **Accurately isolates & parses 103 chart blocks** separately from tables | 🏆 **SELECTED (`vl_full.json`, 2.2 MB)** |
+**InvestIQ informe, il ne conseille pas : il ne passe aucun ordre.** Le bouton « J'investis » télécharge un ordre d'achat en CSV, rien de plus.
 
----
+## Ce que fait InvestIQ
 
-## 3. Stage 3 Benchmark — LLM Evaluation (18 Questions: 10 DEV + 8 FRESH)
-
-All three open-weight LLMs were evaluated on the exact same `vl_full.json` + `BAAI/bge-m3` index (**4-bit NF4**, `do_sample=False`) across **10 development questions (`DEV`)** and **8 unseen held-out questions (`FRESH`)**, including 2 deliberate out-of-scope traps (*Bitcoin price* and *Airbus deliveries*, absent from the BCT report):
-
-| Model Tested (4-bit NF4) | Notebook | DEV (10 Qs) | FRESH (8 Qs) | Overall Score | Runtime (Latency) | VRAM | Anti-Hallucination *(Bitcoin & Airbus)* | Generated PDF Quality | Decision |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- | :--- |
-| **Qwen2.5-7B-Instruct** | `qwen.ipynb` | **9 / 10** | **7 / 8** | **16 / 18 (88.9%)** | **236 s (13.1 s/Q)** | 6.71 GB | ✅ **2 / 2 (Zero hallucination)** | ✅ Clean layout, well-structured French summaries | 🏆 **SELECTED** |
-| **LLaMA-3-8B-Instruct** | `llama3.ipynb` | 8 / 10 | **8 / 8** | **16 / 18 (88.9%)** | 571 s (31.7 s/Q) *(2.4× slower)* | 6.85 GB | ❌ **1 / 2** *(Invented Bitcoin = 1.1B TND)* | ⚠️ Higher latency, formatting artifacts | ❌ **Rejected** |
-| **Mistral-7B-Instruct-v0.3** | `mistral.ipynb` | 7 / 10 | 5 / 8 | 12 / 18 (66.7%) | 382 s (21.2 s/Q) | **5.29 GB** | ❌ **0 / 2** *(Invented Bitcoin = 5.3B TND)* | ⚠️ Lower accuracy & occasional text glitches | ❌ **Rejected** |
-
-![LLM Comparison Chart](figures/accuracy_comparison.png)
-
-### Why Qwen2.5-7B-Instruct Was Chosen for Production
-1. **Top Accuracy & 2.4× Faster Inference:** Matches the highest overall accuracy (**88.9%**) while running **2.4× faster** than LLaMA-3-8B (`236s` vs `571s`), making live interactive Q&A practical.
-2. **Strict Zero Hallucination (`2/2`):** When asked about data absent from the BCT report (Bitcoin and Airbus), both Mistral (`5.3B dinars`) and LLaMA-3 (`1.1B dinars`) fabricated numbers from unrelated tables, whereas Qwen2.5-7B refused both cleanly.
-3. **Clean Summarization & Formatting:** Produces clean, readable French chapters aligned directly with retrieved BCT sections.
-
----
-
-## 4. Investor Insights & Generated Executive PDF Report
-
-Using the retrieved BCT passages, **Qwen2.5-7B** turns 253 pages of dense central-bank prose into a clean executive PDF (`results/rapport_macro_2025.pdf`) designed for everyday savers and analysts: a generalist **3 Key Points** box followed by **6 accessible chapters**—summarizing *(1) what officially happened* and *(2) what it concretely means for household budgets, borrowing costs, and savings*.
-
-The pipeline also builds **three fully dynamic, year-agnostic Matplotlib visualizations** (`figures/`) from RAG-extracted numbers and deterministic Python formulas:
-
-1. **Disinflation & Real Interest Rate (`figures/fig3_inflation_taux_reel.png`):**  
-   Compares extracted start-to-end inflation (`6.20%` -> `4.90%`) against the policy rate (`8.00%` -> `7.00%`), highlighting the positive **real interest rate (`+2.10%`)** via the Fisher approximation ($r = i - \pi$). *Helps savers verify that dinar savings preserve real purchasing power.*
-2. **External Shield & Dinar Stability (`figures/fig2_bouclier_devises.png`):**  
-   Quantifies how **tourism receipts (`+5.7 Mrd DT`) + diaspora remittances (`+11.4 Mrd DT`)** absorb **`78.8%`** of Tunisia's **`-21.8 Mrd DT`** FOB-CAF trade deficit while preserving FX reserves at **`106 days` of imports** (`25,115 MDT`).
-3. **Monetary Policy & Stock Market Performance (`figures/fig1_transmission_bourse.png`):**  
-   Plots the BCT's policy rate trajectory extracted chronologically (`8.00%` -> `7.00%`) alongside **Base-100 `TUNINDEX`** performance (`100 -> 135.1`, `+35.12%`). *Shows equity investors how monetary easing aligns with BVMT performance without hardcoded index baselines.*
-
----
-
-## 5. Notebooks & Repository Layout
-
-### Notebooks in Pipeline Order
-
-| Notebook | Location | Role |
+| Page | Adresse | Ce que vous pouvez faire |
 | :--- | :--- | :--- |
-| `ppocr.ipynb` | `notebooks/ocr/` | PP-OCRv5 full 253-page extraction (`ocr_RA_2025.json`) |
-| `paddleocr_vl.ipynb` | `notebooks/ocr/` | PaddleOCR-VL full 253-page parser -> `vl_full.json` *(Selected)* |
-| `qwen2vl.ipynb` | `notebooks/ocr/` | Standalone Qwen2-VL-2B-Instruct visual extraction (`qwen_full.json`) |
-| `qwen.ipynb` | `notebooks/llm&rag/` | **Main Production Pipeline (Qwen2.5-7B RAG + 2-Stage Chart Fallback + 18-Q Benchmark + Dynamic PDF)** |
-| `mistral.ipynb` | `notebooks/llm&rag/` | Mistral-7B-Instruct-v0.3 benchmark & PDF generation |
-| `llama3.ipynb` | `notebooks/llm&rag/` | LLaMA-3-8B-Instruct benchmark & PDF generation |
-| `llm_comparaison.ipynb` | `notebooks/` | Final 3-LLM comparison; outputs chart saved in `figures/accuracy_comparison.png` |
+| **Accueil** | `/` | Chercher une action, voir les dividendes prévus en direct, parcourir la plateforme. |
+| **Marché** | `/marche` | TUNINDEX et chaque action en bougies (jour / semaine), MM 20 / MM 50, volumes, plus haut / plus bas sur un an. |
+| **Fiche 360°** | `/action/<isin>` | Tous les modules sur une action : dividende, liquidité, risque, actionnariat, contagion, chocs, avec une synthèse. |
+| **Dividendes** | `/dividendes` | Dividende prévu de 1 à 5 ans avec une fourchette, la phrase du bulletin qui prouve chaque dividende passé, un scénario de croissance. |
+| **Portefeuille** | `/portefeuille` | Décrire son objectif avec ses mots, calculer la répartition (Black-Litterman), comprendre, retirer des actions, décider. |
+| **Risque IA** | `/risk` | Risque à 20 séances, figures de chandeliers vérifiées et contexte des opérations sur titres, pour 15 actions liquides. |
+| **Rapports** | `/documents` | Déposer le PDF d'indicateurs trimestriels d'une société : chiffres clés vérifiés, explication simple, tableau CSV, page annotée. |
+| **Actionnariat** | `/actionnariat` | Qui détient qui (13 567 entités, 53 073 liens datés et sourcés), chemins entre deux sociétés, prévision de contagion, chocs de cours et leur cause. |
+| **Économie** | `/macro` | Questions sur l'économie tunisienne, vérifiées dans le Rapport Annuel 2025 de la BCT, et synthèse PDF. |
+| **Liquidité** | `/module/2` | Délai et chances de revendre une position sous 1, 5 et 10 séances (71 actions). |
+| **Assistant** | panneau sur toutes les pages | Une question en français, anglais, arabe ou derja : il choisit le bon module, affiche ses chiffres et cite ses sources. |
+| **Plateforme** | `/#plateforme`, `/module/<n>` | Les 9 outils, leur méthode et leur état (7 disponibles, 2 à venir : sentiment des médias, filtre charia et ESG). |
 
-### Folder Structure
+Toutes les pages partagent le même en-tête : langue **FR · EN · ع** (l'arabe passe la mise en page de droite à gauche), **thème clair ou sombre** mémorisé, et le bouton de l'assistant. La sélection d'actions (« Ajouter au portefeuille ») suit l'utilisateur d'une page à l'autre.
+
+### Un parcours en quatre gestes
+
+1. **Chercher** — tapez « SFBT » dans l'accueil : la fiche 360° résume dividende, liquidité, risque et actionnariat.
+2. **Comparer** — la page Dividendes classe les actions par rendement prévu, face au taux sans risque (TMM 7,5 %).
+3. **Répartir** — écrivez « 10 000 DT, prudent, je veux des dividendes » : le LLM traduit la demande, Black-Litterman calcule les parts.
+4. **Décider** — retirez les actions que vous refusez, recalculez, puis investissez ou non.
+
+> **Les preuves d'abord.** Un dividende prévu n'est pas un dividende promis, une probabilité de revente n'est pas une garantie d'exécution, et un risque « faible » n'est pas une absence de risque. Chaque chiffre affiché vient d'un modèle ou d'un document daté ; le texte de l'IA ne fait que l'expliquer.
+
+## Architecture
+
+### L'application et ses services
+
+```mermaid
+flowchart TB
+  U["Navigateur<br/>pages HTML + static/*.js<br/>FR · EN · AR · clair / sombre"]:::shell
+  S["serveur.py<br/>FastAPI · uvicorn · port 8600"]:::shell
+
+  subgraph R["Routeurs"]
+    H["hub_router<br/>/api/chat · /api/hub/*<br/>assistant unique"]:::hub
+    D["moteur (demo/)<br/>/api/action · /api/portefeuille<br/>dividendes · Black-Litterman"]:::rendement
+    T["trading.py<br/>/api/marche/*<br/>cours en bougies"]:::marche
+    L["liquidite_router<br/>/api/liquidite/*"]:::marche
+    O["ownership_router<br/>/api/actionnariat/*"]:::marche
+    K["risk_router<br/>/api/risk/*"]:::marche
+    M["macro_router<br/>/api/macro/*"]:::marche
+    P["documents_router<br/>/api/documents/*<br/>LayoutLMv3"]:::docs
+  end
+
+  subgraph DATA["Données locales · data/"]
+    DF[("dividende-final<br/>modèle retenu, prévisions")]:::rendement
+    RG[("rag<br/>33 637 extraits CMF, FAISS")]:::rendement
+    TR[("trading · clean-data<br/>cours 2010–2026")]:::marche
+    OW[("ownership<br/>graphe, chocs, contagion")]:::marche
+  end
+
+  G["Gemini API<br/>derja · arabe · rédaction"]:::llm
+  Q["Ollama local<br/>Qwen · port 11434"]:::llm
+
+  U -->|"pages + JSON"| S
+  S --> H & D & T & L & O & K & M & P
+  H -->|"faits des modules"| D & T & L & O & K
+  D --> DF & RG
+  T --> TR
+  L --> TR
+  O --> OW
+  H -->|"rédige"| G
+  H -->|"rédige"| Q
+  P -->|"explication vérifiée"| G
+
+  classDef shell fill:#12243a,stroke:#758da8,color:#f1f5f9
+  classDef hub fill:#2a1f45,stroke:#b9a6ff,color:#f3efff
+  classDef rendement fill:#102f43,stroke:#7fd6ff,color:#e7f6ff
+  classDef marche fill:#362a20,stroke:#f2a65a,color:#fff0dd
+  classDef docs fill:#303238,stroke:#d8d2c4,color:#f7f4eb
+  classDef llm fill:#15362e,stroke:#76cdb0,color:#e9fff6
+  style R fill:#0e1726,stroke:#53657a,color:#cad5e2
+  style DATA fill:#0e1726,stroke:#53657a,color:#cad5e2
+```
+
+Le schéma est **logique** : tout tourne dans un seul processus Python (`site/serveur.py`), qui monte chaque routeur. Les données sont des fichiers locaux sous `data/` ; il n'y a pas de base de données serveur. Gemini est le seul service externe, et il est facultatif.
+
+| Frontière | Responsabilité réelle |
+| :--- | :--- |
+| **Navigateur** | Affichage, traduction (dictionnaire FR / EN / AR), thème, sélection d'actions. Aucune clé, aucun calcul de modèle. |
+| **Routeurs FastAPI** | Tous les calculs : prévisions, optimisation, simulations, graphe, lecture de PDF. |
+| **`hub_router`** | Comprend la question, choisit le module, rassemble ses chiffres, demande au LLM de les rédiger. |
+| **LLM** | Rédaction et compréhension de la langue. Jamais source d'un chiffre. |
+
+### Une question à l'assistant
+
+```mermaid
+sequenceDiagram
+  actor V as Visiteur
+  participant C as chat.js
+  participant H as hub_router (/api/chat)
+  participant Mo as Module (dividendes, marché, liquidité…)
+  participant LLM as Gemini ou Qwen
+
+  V->>C: « chkoun ymalk Poulina ? »
+  C->>H: POST /api/chat
+  H->>H: détecter la langue (fr · en · ar · derja)
+  H->>Mo: chiffres et sources de la société
+  Mo-->>H: faits datés
+  H-->>C: événements route · etape · carte · sources
+  H->>LLM: faits + consigne dans la langue du visiteur
+  loop réponse en flux (NDJSON)
+    LLM-->>H: texte
+    H-->>C: événement texte
+  end
+  H-->>C: événement fin (durée)
+  Note over H,LLM: Derja et arabe → Gemini si une clé existe, sinon Qwen via Ollama
+```
+
+Les cartes de chiffres et les sources arrivent **avant** le texte de l'IA : la réponse reste lisible même si le LLM est indisponible. `INVESTIQ_LLM=gemini` ou `ollama` force un moteur pour toutes les langues.
+
+### Lire un rapport trimestriel
+
+```mermaid
+flowchart LR
+  subgraph A["1 · Lire et vérifier"]
+    F["PDF déposé"] --> LM["LayoutLMv3<br/>lignes, colonnes, chiffres"] --> RC["règles comptables<br/>sommes = totaux"]
+  end
+  subgraph B["2 · Expliquer"]
+    RC --> EX["explication calculée<br/>sans IA"] --> LV["LLM facultatif<br/>chaque nombre vérifié"]
+  end
+  A --> B
+  classDef docs fill:#303238,stroke:#d8d2c4,color:#f7f4eb
+  classDef llm fill:#15362e,stroke:#76cdb0,color:#e9fff6
+  class F,LM,RC,EX docs
+  class LV llm
+  style A fill:#0e1726,stroke:#53657a,color:#cad5e2
+  style B fill:#0e1726,stroke:#53657a,color:#cad5e2
+```
+
+Sans clé LLM, l'explication est entièrement calculée. Avec une clé, le texte rédigé est rejeté s'il contient un nombre absent du rapport. Détails : [module1_disclosure/README.md](module1_disclosure/README.md).
+
+## Lancer en local
+
+**Prérequis** : Python **3.11** (testé avec 3.11.0), Git LFS. Facultatif : [Ollama](https://ollama.com) pour l'assistant hors ligne, une clé Gemini pour la derja et l'arabe.
+
+Depuis la racine du dépôt :
+
+```powershell
+python -m uvicorn serveur:app --app-dir site --port 8600
+```
+
+Puis ouvrir **[http://127.0.0.1:8600](http://127.0.0.1:8600)**. Le serveur charge les modèles au démarrage ; le RAG des bulletins est prêt environ une minute plus tard. Il ne télécharge rien et n'appelle aucun service tant qu'on ne pose pas de question à l'assistant.
+
+<details>
+<summary><strong>Première installation</strong></summary>
+
+```powershell
+git clone https://github.com/hoss2004/PiDeepLearning_Finance.git
+cd PiDeepLearning_Finance
+git lfs install
+git lfs pull
+python -m pip install -r requirements.txt
+```
+
+`requirements.txt` couvre aussi les notebooks (torch, PaddleOCR…). Pour le site et la démo seuls, `demo/requirements-demo.txt` suffit, avec `rapidfuzz`, `pymupdf`, `transformers`, `httpx` et `google-genai` en plus.
+
+Modèles locaux, une seule fois :
+
+```powershell
+python telecharger_disclosure.py
+ollama pull qwen2.5:3b
+ollama pull bge-m3
+```
+
+`telecharger_disclosure.py` copie le modèle LayoutLMv3 de la page Rapports (environ 480 Mo, Hugging Face). Les données de `data/` sont déjà dans le dépôt ; `telecharger_donnees.py` (Kaggle) et `telecharger_actionnariat.py` ne servent qu'à les régénérer.
+
+</details>
+
+<details>
+<summary><strong>Lancement manuel en plusieurs terminaux</strong></summary>
+
+**Terminal 1** — Ollama (si l'application de bureau ne tourne pas déjà) :
+
+```powershell
+ollama serve
+```
+
+**Terminal 2** — le site :
+
+```powershell
+python -m uvicorn serveur:app --app-dir site --port 8600
+```
+
+Sous macOS ou Linux, les mêmes commandes fonctionnent dans un terminal bash.
+
+</details>
+
+### Ports
+
+| Service | Port local | Route de santé ou d'entrée |
+| :--- | :---: | :--- |
+| Site InvestIQ (FastAPI) | `8600` | `/`, `/api/assistant/etat` |
+| Page Rapports | `8600` | `/api/documents/etat` |
+| Économie (BCT) | `8600` | `/api/macro/etat` |
+| Actionnariat | `8600` | `/api/actionnariat/etat` |
+| Ollama | `11434` | `/api/tags` |
+
+## Configuration
+
+Le serveur lit `site/.env`, puis `.env` à la racine. Une variable déjà définie dans l'environnement est prioritaire.
 
 ```text
-├── README.md                              # Project documentation & empirical benchmarks
-├── requirements.txt                       # Full GPU/Kaggle pipeline dependencies
-├── .gitignore                             # Exclusions for caches & temporary files
-│
-├── app/
-│   ├── app.py                             # Single-page Chatbox (with 2-Stage Chart Fallback)
-│   └── requirements.txt                   # Lightweight CPU dependencies for the web interface
-│
-├── notebooks/
-│   ├── llm_comparaison.ipynb              # Final 3-LLM comparative benchmark
-│   ├── ocr/                               # ppocr.ipynb, paddleocr_vl.ipynb, qwen2vl.ipynb
-│   └── llm&rag/                           # qwen.ipynb, mistral.ipynb, llama3.ipynb
-│
-├── results/                               # Extracted JSONs, evals & PDFs
-│   ├── vl_full.json                       # Selected PaddleOCR-VL output (2.2 MB)
-│   ├── ocr_RA_2025.json                   # PP-OCRv5 full extraction output (2.4 MB)
-│   ├── qwen_full.json                     # Qwen2-VL full extraction output
-│   ├── qwen_eval_results.json             # Quantitative metrics — Qwen2.5-7B-Instruct
-│   ├── mistral_eval_results.json          # Quantitative metrics — Mistral-7B-Instruct-v0.3
-│   ├── llama3_eval_results.json           # Quantitative metrics — LLaMA-3-8B-Instruct
-│   ├── rapport_macro_2025.pdf             # Selected Qwen2.5-7B generated report
-│   ├── rapport_macro_mistral_2025.pdf     # Mistral-7B generated report
-│   └── rapport_macro_llama3_2025.pdf      # LLaMA-3-8B generated report
-│
-└── figures/                               # Macro & benchmark visualizations (PNG)
-    ├── fig1_transmission_bourse.png
-    ├── fig2_bouclier_devises.png
-    ├── fig3_inflation_taux_reel.png
-    └── accuracy_comparison.png
+variable d'environnement  >  site/.env  >  .env (racine)  >  valeur par défaut du code
 ```
 
----
+| Variable | Rôle |
+| :--- | :--- |
+| `GEMINI_API_KEY` ou `GOOGLE_API_KEY` | Active Gemini pour la derja, l'arabe, l'analyse IA de la liquidité et la rédaction des rapports. |
+| `GEMINI_MODEL` | Modèle Gemini essayé en premier ; les suivants servent de repli s'il est saturé. |
+| `INVESTIQ_LLM` | `gemini` ou `ollama` : force le moteur de l'assistant pour toutes les langues. |
+| `OLLAMA_MODEL` | Modèle Ollama de l'analyse IA de la liquidité (défaut `gemma3:4b`). |
+| `ASK_MODEL` · `OWNERSHIP_ASSISTANT_PROFILE` | Assistant Actionnariat : modèle Ollama (défaut `qwen3.5:4b`) et profil `gpu`, `cloud` ou `none`. |
+| `GROQ_API_KEY` | Profil `cloud` de l'assistant Actionnariat. |
+| `LLM_API_KEY` · `LLM_BASE_URL` · `LLM_MODEL` | Page Rapports : autre LLM au format OpenAI. Sans eux, la clé Gemini du site est utilisée. |
+| `DISCLOSURE_MODELE` · `OWNERSHIP_DATA_DIR` · `BGE_M3_PATH` | Autres emplacements pour le modèle LayoutLMv3, les données d'actionnariat et le modèle bge-m3. |
 
-## 6. Quickstart & Testing Options
+Les clés restent côté serveur : le navigateur ne les voit jamais. `.env` est exclu du dépôt par `.gitignore`.
 
-### Option 1 — Run the Local Web Interface (`app/app.py`)
-Ideal for testing directly on any standard laptop (CPU only, no GPU or manual upload required):
-```bash
-git clone -b Israa https://github.com/hoss2004/PiDeepLearning_Finance.git
-cd PiDeepLearning_Finance
-pip install -r app/requirements.txt
-streamlit run app/app.py
+> **Coût.** Chaque question en derja ou en arabe, chaque analyse IA de liquidité et chaque rapport rédigé appellent l'API Gemini, soumise aux quotas de votre clé. Sans clé, tout fonctionne avec Ollama ou en mode calculé.
+
+## Données et fichiers locaux
+
+| Emplacement | Ce qu'il contient |
+| :--- | :--- |
+| `data/dividende-final/` | Dividendes votés, modèle retenu (gradient boosting), prévisions, réponses du LLM (13 Mo). |
+| `data/rag/` | 33 637 extraits des bulletins du CMF, index FAISS et vecteurs (110 Mo). |
+| `data/trading/` · `data/clean-data/` | Cours et volumes 2010–2026, panel de marché nettoyé. |
+| `data/ownership/` | Graphe d'actionnariat, cours, chocs et contagion (79 Mo). L'index plein texte `ask/docs.sqlite` (135 Mo) passe par Git LFS. |
+| `data/ownership_conversations/` | Conversations enregistrées de l'assistant Actionnariat. |
+| `site/liquidite_data/` | Modèle de liquidité du 27 octobre 2026 (71 actions). |
+| Navigateur | Langue, thème, sélection d'actions (`localStorage`) et historique du chat (`sessionStorage`). |
+
+**Jamais dans le dépôt** : `.env`, `kaggle.json`, jetons d'accès, le modèle LayoutLMv3 (`module1_disclosure/modele_disclosure_reader/`) et les modèles Ollama.
+
+## Vérification
+
+**Base enregistrée le 7 décembre 2026 : 5 tests unitaires passent** (module Liquidité). Ce n'est ni une mesure de couverture ni une certification.
+
+| Vérification | Résultat enregistré | Commande |
+| :--- | :--- | :--- |
+| Tests unitaires du site | **5 / 5 OK** (7 déc. 2026) | `python -m unittest discover -s site -p "test_*.py"` |
+| Parcours des routes de l'API | **38 / 38 en 200** (7 déc. 2026, script local hors dépôt) | — |
+| Page Rapports sur un vrai PDF | **13 indicateurs lus**, fiabilité élevée (SFBT, T3 2026) | `POST /api/documents/analyser` |
+
+```powershell
+python -m unittest discover -s site -p "test_*.py"
+python -m uvicorn serveur:app --app-dir site --port 8600
 ```
-* Automatically loads `results/vl_full.json` silently in the background.
-* Provides clickable pre-tested benchmark examples, **multimodal chart Q&A via 2-Stage Chart Fallback** (e.g., `Graphique 3-7` air transport export share), live BM25 extractive retrieval for any custom BCT question, plus **1-click automatic PDF generation and download**.
 
-### Option 2 — Test Live `Qwen2.5-7B` Directly Inside Kaggle Notebook (GPU T4)
-Open `notebooks/llm&rag/qwen.ipynb` on Kaggle (Accelerator: **GPU T4**) with `results/vl_full.json` attached, run the notebook, and execute the interactive `show(question)` cell at the end to ask live questions directly to Qwen2.5-7B-Instruct.
+Le dépôt n'a **pas d'intégration continue** : ces résultats viennent de lancements locaux.
 
-### Option 3 — Live Neural Inference via API / Cloud Backend (Optional)
-For full live LLM inference powering a separate client UI, the pipeline can also be served via **Kaggle T4 FastAPI + Cloudflare Tunnel** or **Hugging Face Inference API / local Ollama (`qwen2.5:7b`)**.
+## Limites
 
----
+- **Dividendes** — le modèle prévoit l'exercice suivant ; de 2 à 5 ans, la prévision est enchaînée et la fourchette s'élargit. Les comptes futurs sont supposés « comme le dernier exercice ».
+- **Liquidité** — estimations à partir des volumes passés, avec au plus 15 % des échanges du jour ; pas une garantie d'exécution.
+- **Risque IA** — 15 actions liquides seulement ; une probabilité de baisse, pas une prévision de cours.
+- **Rapports** — conçu pour les indicateurs trimestriels ; les rapports scannés et les états financiers complets ne sont pas encore lus.
+- **Assistant** — la qualité en derja dépend de Gemini ; sans clé, Qwen local répond moins bien en dialecte.
+- **À venir** — sentiment des médias et filtre charia / ESG sont décrits sur la plateforme mais pas encore calculés.
+- **Dans tout le projet** — aucun conseil d'investissement, aucun ordre passé, aucun lien avec la BVMT, le CMF ou la BCT, et pas d'authentification : le site est prévu pour un usage local.
 
-## 7. Compliance & Guardrails
+## Plan du dépôt
 
-* **Zero Investment Advice:** Strictly descriptive macroeconomic analysis—any buy/sell/allocation query (`ADVICE_RE`) is automatically blocked with *"Je ne donne pas de conseil d'investissement."*
-* **Zero Hallucination & Source Traceability:** Certified Q&A answers cite `[page N]` and pass numerical + verbatim proof verification (`validate_factual_grounding`); chart-fallback answers are transparently tagged `(graphique estimé)`, and absent out-of-scope queries return *"Information absente des passages."*
+```text
+site/                  application web : serveur FastAPI, routeurs, pages HTML, static/ (CSS, JS, traductions)
+demo/                  moteur des dividendes et du portefeuille, démo Streamlit d'origine
+module1_disclosure/    lecture des rapports trimestriels (LayoutLMv3), données d'entraînement
+module2_liquidity/     construction du modèle de liquidité
+src/                   pipeline Risque IA (YOLO, ResNet, fusion GMU, rapports PDF)
+app/                   application Streamlit d'origine de l'assistant macro BCT
+notebooks/             notebooks Kaggle : extraction, nettoyage, dividendes, portefeuille, OCR, LLM
+data/                  données prêtes pour le site (voir « Données et fichiers locaux »)
+models/ artifacts/     modèles du pipeline Risque IA
+reports/ results/      rapports PDF et graphiques générés
+docs/                  documentation complémentaire et logo
+telecharger_*.py       scripts de (re)téléchargement des données et du modèle LayoutLMv3
+```
+
+## Documentation
+
+| À lire ensuite | Ce qu'il explique |
+| :--- | :--- |
+| [site/LISEZMOI.md](site/LISEZMOI.md) | Pages, routes et fonctionnement détaillé du site (liquidité, actionnariat, prévision multi-années). |
+| [module1_disclosure/README.md](module1_disclosure/README.md) | Lecture des rapports trimestriels : données, entraînement, vérification. |
+| [module2_liquidity/README.md](module2_liquidity/README.md) | Construction du modèle de liquidité. |
+| [docs/MACRO_BCT.md](docs/MACRO_BCT.md) | Assistant macro BCT : extraction du rapport, choix du LLM, synthèse PDF. |
+| [docs/PRESENTATION_CODE_CHEATSHEET.md](docs/PRESENTATION_CODE_CHEATSHEET.md) | Pipeline Risque IA multimodal. |
+| [demo/DEMO.md](demo/DEMO.md) | Démo Streamlit des dividendes et du portefeuille. |
+
+Ce README et `site/LISEZMOI.md` décrivent l'application actuelle. `docs/MACRO_BCT.md` et `demo/DEMO.md` décrivent les versions d'origine des modules, avant leur intégration dans le site.
