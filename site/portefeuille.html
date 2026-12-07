@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/iq.css?v=17">
+<script>try{if(localStorage.getItem("iq-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="/static/iq.css?v=22">
 </head>
-<body data-page="portefeuille" style="background:#07060b;color:#f4f2fa">
+<body data-page="portefeuille" style="background:var(--bg);color:var(--fg)">
 <div class="grain" aria-hidden="true"></div>
 <header id="header" class="header solid"></header>
 
@@ -71,7 +72,7 @@
       <div class="panel res" id="pfRes" data-reveal>
         <div class="empty" style="margin:auto">
           <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" style="display:block;margin:0 auto 18px" id="emptyDonut">
-            <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="14"/>
+            <circle cx="60" cy="60" r="44" fill="none" style="stroke:rgba(var(--ink),.07)" stroke-width="14"/>
             <circle cx="60" cy="60" r="44" fill="none" stroke="#8b6cff" stroke-width="14" stroke-dasharray="90 400" transform="rotate(-90 60 60)"/>
             <circle cx="60" cy="60" r="44" fill="none" stroke="#b9a6ff" stroke-width="14" stroke-dasharray="60 400" stroke-dashoffset="-94" transform="rotate(-90 60 60)"/>
             <circle cx="60" cy="60" r="44" fill="none" stroke="#3ecf8e" stroke-width="14" stroke-dasharray="40 400" stroke-dashoffset="-158" transform="rotate(-90 60 60)"/>
@@ -88,9 +89,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="/static/i18n-dict.js?v=5"></script>
+<script src="/static/i18n-dict.js?v=7"></script>
 <script src="/static/i18n.js?v=2"></script>
-<script src="/static/commun.js?v=20"></script>
-<script src="/static/portefeuille.js?v=14"></script>
+<script src="/static/commun.js?v=24"></script>
+<script src="/static/portefeuille.js?v=15"></script>
 </body>
 </html>

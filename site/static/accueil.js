@@ -10,22 +10,22 @@
 
   /* ---------- Les 4 piliers et leurs modules (diapositive « Proposed solution ») ---------- */
   const PILIERS = [
-    {k: 'Documents', t: 'Lire les publications', d: 'Rapports, états financiers et bulletins du CMF lus par OCR et Table Transformer, puis vérifiés.', mods: [1]},
+    {k: 'Documents', t: 'Lire les publications', d: 'Les rapports trimestriels des sociétés cotées lus par l\'IA, chaque chiffre vérifié avant d\'être affiché.', mods: [1]},
     {k: 'Marché', t: 'Voir les risques cachés', d: 'Liquidité, liens d\'actionnariat, macroéconomie et ton des médias : ce qui ne se lit pas dans le cours.', mods: [2, 3, 4, 5]},
     {k: 'Rendement', t: 'Prévoir et répartir', d: 'Le dividende de chaque action jusqu\'à cinq ans, puis un portefeuille calculé pour votre montant.', mods: [6, 7], live: true},
-    {k: 'Conseiller', t: 'Parler à InvestIQ', d: 'Une réponse en derja, en arabe ou en français, qui cite ses sources, et un filtre charia.', mods: [8, 9]},
+    {k: 'Conseiller', t: 'Parler à InvestIQ', d: 'Une réponse en derja, en arabe, en français ou en anglais, qui cite ses sources.', mods: [8, 9]},
   ];
-  const st = m => `<span class="status ${m.etat === 'ok' ? 'ok' : m.etat === 'part' ? 'part' : ''}"><i></i>${esc(m.etat_txt)}</span>`;
+  const st = m => `<span class="status ${m.etat === 'dev' ? '' : 'ok'}"><i></i>${esc(m.etat_txt)}</span>`;
   $('#track').innerHTML = PILIERS.map((p, i) => `
     <article class="pillar ${p.live ? 'live' : ''}">
       <span class="big-n" aria-hidden="true">0${i + 1}</span>
       <span class="k">${esc(p.k)}</span>
       <h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
-      <ul>${p.mods.map(n => MODULES[n - 1]).map(m => `<li><a href="${lienModule(m)}"><span>${esc(m.court)}</span>${st(m)}</a></li>`).join('')}</ul>
+      <ul>${p.mods.map(n => MODULES[n - 1]).map(m => `<li><a href="${lienModule(m)}" class="${m.etat === 'dev' ? 'soon' : ''}"><span>${esc(m.court)}</span>${st(m)}</a></li>`).join('')}</ul>
     </article>`).join('') + `
     <article class="pillar end">
       <span class="k">Tout est relié</span>
-      <h3>Dividendes et portefeuille sont en ligne.</h3>
+      <h3>Sept outils disponibles aujourd'hui.</h3>
       <p>Commencez par une action, finissez par un portefeuille.</p>
       <a class="btn btn-solid" href="/dividendes" style="margin-top:8px">Essayer maintenant</a>
     </article>`;

@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/iq.css?v=17">
+<script>try{if(localStorage.getItem("iq-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="/static/iq.css?v=22">
 <style>
   .doc-drop { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:38px 20px;
     border:1.5px dashed rgba(185,166,255,.45); border-radius:16px; background:rgba(139,108,255,.05); cursor:pointer;
@@ -20,7 +21,7 @@
   .doc-drop small { color:var(--muted); }
   .doc-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:16px; }
   .doc-row label { color:var(--muted); font-size:13px; }
-  .doc-row input[type=number] { width:80px; background:#12101c; color:#f4f2fa; border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:8px 10px; }
+  .doc-row input[type=number] { width:80px; background:var(--card2); color:var(--fg); border:1px solid rgba(var(--ink),.14); border-radius:10px; padding:8px 10px; }
   .doc-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-end; margin-bottom:18px; }
   .doc-head h2 { margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; }
   .doc-head p { margin:4px 0 0; color:var(--fg2); }
@@ -29,7 +30,7 @@
   .doc-badge.moy { background:rgba(245,158,11,.16); color:#fcd34d; }
   .doc-badge.bas { background:rgba(239,68,68,.16); color:#fca5a5; }
   .doc-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:20px; }
-  .doc-card { padding:18px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); }
+  .doc-card { padding:18px; border-radius:14px; background:rgba(var(--ink),.03); border:1px solid rgba(var(--ink),.08); }
   .doc-card .t { font-weight:600; font-size:15px; }
   .doc-card .d { color:var(--muted); font-size:12.5px; min-height:34px; margin-top:3px; }
   .doc-card .v { font-size:22px; font-weight:650; margin-top:10px; line-height:1.2; }
@@ -39,24 +40,24 @@
   .doc-resume { line-height:1.7; color:#ded9ee; font-size:15px; }
   .doc-resume ul { margin:8px 0; padding-left:20px; }
   .doc-resume li { margin:4px 0; }
-  .doc-resume b { color:#fff; }
-  details.doc-more { margin-top:14px; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:12px 16px; background:rgba(255,255,255,.02); }
+  .doc-resume b { color:var(--hi); }
+  details.doc-more { margin-top:14px; border:1px solid rgba(var(--ink),.08); border-radius:12px; padding:12px 16px; background:rgba(var(--ink),.02); }
   details.doc-more summary { cursor:pointer; font-weight:600; }
   .doc-table-wrap { overflow-x:auto; margin-top:12px; }
   .doc-table { width:100%; border-collapse:collapse; font-size:13px; }
-  .doc-table th, .doc-table td { padding:7px 10px; border-bottom:1px solid rgba(255,255,255,.08); text-align:left; white-space:nowrap; }
+  .doc-table th, .doc-table td { padding:7px 10px; border-bottom:1px solid rgba(var(--ink),.08); text-align:left; white-space:nowrap; }
   .doc-table td:nth-child(2) { white-space:normal; min-width:220px; }
   .doc-table th { color:#b9a6ff; font-weight:600; }
   .doc-table tr.section td { color:#b9a6ff; font-weight:600; }
-  .doc-img { width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#fff; margin-top:12px; }
+  .doc-img { width:100%; border-radius:12px; border:1px solid rgba(var(--ink),.08); background:#fff; margin-top:12px; }
   .doc-leg { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
   .doc-leg span { font-size:12px; padding:2px 8px; border-radius:6px; border:2px solid; }
-  .doc-spin { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.25); border-top-color:#b9a6ff; border-radius:50%; animation:docspin .8s linear infinite; vertical-align:-3px; margin-right:8px; }
+  .doc-spin { display:inline-block; width:16px; height:16px; border:2px solid rgba(var(--ink),.25); border-top-color:#b9a6ff; border-radius:50%; animation:docspin .8s linear infinite; vertical-align:-3px; margin-right:8px; }
   @keyframes docspin { to { transform:rotate(360deg); } }
   .doc-err { padding:12px 16px; border-radius:12px; background:rgba(239,68,68,.1); border-left:3px solid #ef4444; color:#fecaca; }
 </style>
 </head>
-<body data-page="documents" style="background:#07060b;color:#f4f2fa">
+<body data-page="documents" style="background:var(--bg);color:var(--fg)">
 <div class="grain" aria-hidden="true"></div>
 <header id="header" class="header solid"></header>
 
@@ -126,9 +127,9 @@
 </main>
 <footer id="footer"></footer>
 
-<script src="/static/i18n-dict.js?v=5"></script>
+<script src="/static/i18n-dict.js?v=7"></script>
 <script src="/static/i18n.js?v=2"></script>
-<script src="/static/commun.js?v=20"></script>
-<script src="/static/documents.js?v=1"></script>
+<script src="/static/commun.js?v=24"></script>
+<script src="/static/documents.js?v=2"></script>
 </body>
 </html>

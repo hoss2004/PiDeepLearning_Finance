@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/iq.css?v=17">
+<script>try{if(localStorage.getItem("iq-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="/static/iq.css?v=22">
 <script>
   /* L'ouverture se joue quand on arrive sur le site, pas quand on revient d'une autre page du site,
      ni si l'utilisateur préfère réduire les animations. */
@@ -31,7 +32,7 @@
   })();
 </script>
 </head>
-<body data-page="accueil" style="background:#07060b;color:#f4f2fa">
+<body data-page="accueil" style="background:var(--bg);color:var(--fg)">
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ============ OUVERTURE ============ -->
@@ -47,7 +48,7 @@
     </div>
     <div class="io-card c-pf">
       <small>Mon portefeuille</small>
-      <svg class="io-donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16"/><g id="ioArcs"></g></svg>
+      <svg class="io-donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" style="stroke:rgba(var(--ink),.08)" stroke-width="16"/><g id="ioArcs"></g></svg>
       <div class="io-legend" id="ioLeg"></div>
     </div>
     <div class="io-card c-bars">
@@ -144,8 +145,8 @@
 <section id="plateforme" class="platform">
   <div class="wrap">
     <span class="eyebrow" data-reveal>La plateforme</span>
-    <h2 class="title" data-reveal>Neuf modules, <em>un seul fil</em>,<br>des documents à la décision.</h2>
-    <p class="sub" data-reveal>Chaque module nourrit le suivant. Les modules marqués « en ligne » fonctionnent déjà sur les vraies données ; les autres sont en cours de construction.</p>
+    <h2 class="title" data-reveal>Neuf outils, <em>un seul fil</em>,<br>des documents à la décision.</h2>
+    <p class="sub" data-reveal>Chaque outil s'appuie sur les autres. Sept sont disponibles aujourd'hui sur les données réelles de la Bourse de Tunis, deux arrivent bientôt.</p>
   </div>
   <div class="pin" id="pin">
     <div class="track" id="track"></div>
@@ -235,9 +236,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="/static/i18n-dict.js?v=5"></script>
+<script src="/static/i18n-dict.js?v=7"></script>
 <script src="/static/i18n.js?v=2"></script>
-<script src="/static/commun.js?v=20"></script>
-<script src="/static/accueil.js?v=14"></script>
+<script src="/static/commun.js?v=24"></script>
+<script src="/static/accueil.js?v=16"></script>
 </body>
 </html>

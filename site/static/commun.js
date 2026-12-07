@@ -26,63 +26,63 @@
     pie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   };
-  const logo = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="2" fill="#8b6cff"/><rect x="10" y="7" width="4" height="14" rx="2" fill="#b9a6ff"/><rect x="17" y="3" width="4" height="18" rx="2" fill="#fff"/></svg>';
+  const logo = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="2" fill="#8b6cff"/><rect x="10" y="7" width="4" height="14" rx="2" fill="#b9a6ff"/><rect x="17" y="3" width="4" height="18" rx="2" fill="currentColor"/></svg>';
 
   /* Les 9 modules de la présentation « Investigate Phase » (arbre des objectifs). */
   const MODULES = [
-    {n: 1, pilier: 'Documents', titre: 'Extraire et valider les données financières', court: 'Lire les filings',
-     etat: 'ok', etat_txt: 'En ligne', lien: '/documents',
-     objectif: 'Porter à au moins 90 % la précision des chiffres extraits (revenus, bénéfice net, dette, dividende), sur 90 % des publications du CMF, d\'ici avril 2027.',
+    {n: 1, pilier: 'Documents', titre: 'Extraire et valider les données financières', court: 'Lire un rapport',
+     etat: 'ok', etat_txt: 'Disponible', lien: '/documents',
+     objectif: 'Lire les indicateurs trimestriels publiés par les sociétés cotées, vérifier chaque chiffre et l\'expliquer en langage simple.',
      modeles: ['LayoutLMv3 (image + texte + position) pour lire les tableaux des indicateurs trimestriels', 'Règles comptables (sommes des lignes = totaux) pour vérifier les chiffres et créer les données d\'entraînement', 'LLM ancré sur les chiffres lus, chaque nombre de son texte vérifié', 'PaddleOCR et Table Transformer (TATR) pour les rapports scannés et les états financiers'],
      apporte: ['Les chiffres clés de chaque rapport trimestriel (2 009 PDF, 87 sociétés, 2019–2026)', 'Une explication en langage simple, sans chiffre inventé', 'Les dividendes votés, lus dans 33 637 extraits de bulletins'],
-     nourrit: [2, 6, 8], deja: 'La page « Lire un rapport » est en ligne : déposez un PDF d\'indicateurs trimestriels, InvestIQ en tire les chiffres clés et une explication simple. Les notebooks 01, 06a et 06b alimentent déjà les pages Dividendes et Portefeuille.'},
+     nourrit: [2, 6, 8], deja: 'Déposez le PDF d\'indicateurs trimestriels d\'une société : InvestIQ en tire les chiffres clés, vérifiés, et une explication simple.'},
     {n: 2, pilier: 'Marché', titre: 'Liquidité et risques de négociation', court: 'Mesurer la liquidité',
-     etat: 'part', etat_txt: 'Analyse locale disponible',
+     etat: 'ok', etat_txt: 'Disponible',
      objectif: 'Estimer le temps nécessaire pour vendre des actions et la part qui pourrait être vendue selon le volume des échanges.',
      modeles: ['Prévision des volumes échangés', 'Analyse de la fréquence des échanges et de la volatilité', 'Simulations de différents délais de vente'],
      apporte: ['Comparer les chances de vente sur 1, 5 et 10 séances', 'Repérer les positions les plus lentes et leur impact potentiel'],
-     nourrit: [7], deja: 'Analyse de liquidité disponible localement pour 71 actions, à partir du modèle BVMT du 27 octobre 2026.'},
+     nourrit: [7], deja: 'Analyse disponible pour 71 actions, à partir des données BVMT du 27 octobre 2026.'},
     {n: 3, pilier: 'Marché', titre: 'Contagion par l\'actionnariat', court: 'Liens d\'actionnariat',
-     etat: 'ok', etat_txt: 'En ligne', lien: '/actionnariat',
+     etat: 'ok', etat_txt: 'Disponible', lien: '/actionnariat',
      objectif: 'Détecter les risques de contagion financière qui passent par les liens d\'actionnariat entre sociétés cotées.',
      modeles: ['Graphe de 13 567 entités et 53 073 liens datés (BVMT, CMF, JORT, rapports annuels lus par LLM)', 'Étude d\'événements sur les chocs 2004–2026 : part transmise selon le type de lien', 'Cause de chaque choc lue par un LLM dans les documents du jour, citation vérifiée', 'Assistant RAG à outils (Ollama ou Groq) qui cite ses sources'],
      apporte: ['Voir qui détient qui, avec le document qui le prouve', 'Prévoir l\'effet d\'une chute sur les sociétés cotées liées', 'Comprendre pourquoi un cours a bougé'],
-     nourrit: [7], deja: 'La page Actionnariat est en ligne : fiche de chaque société, chemins entre deux sociétés, prévision de contagion, chocs de cours et assistant.'},
-    {n: 4, pilier: 'Marché', titre: 'Macroéconomie et signaux de la BCT', court: 'Macro BCT',
-     etat: 'ok', etat_txt: 'En ligne', lien: '/macro',
+     nourrit: [7], deja: 'Fiche de chaque société, chemins entre deux sociétés, prévision de contagion, chocs de cours et leur cause.'},
+    {n: 4, pilier: 'Marché', titre: 'Macroéconomie et signaux de la BCT', court: 'Indicateurs BCT',
+     etat: 'ok', etat_txt: 'Disponible', lien: '/macro',
      objectif: 'Suivre les changements macroéconomiques et les signaux de la Banque centrale de Tunisie.',
      modeles: ['PaddleOCR-VL pour structurer le Rapport Annuel BCT 2025 (texte, tableaux, graphiques)', 'BAAI/bge-m3 avec routage en 2 étapes (textes/tableaux puis graphiques)', 'Qwen2.5 avec audit numérique et ancrage des preuves', 'Synthèse PDF exécutive automatisée (ReportLab + Matplotlib)'],
      apporte: ['Des réponses vérifiées issues du Rapport Annuel BCT 2025 avec citation de page', 'Un lexique macroéconomique clair et accessible', 'Le rapport exécutif PDF 2025 téléchargeable en un clic'],
-     nourrit: [6, 7], deja: 'La page Macro BCT est en ligne avec l\'assistant ancré sur le rapport BCT 2025 et la synthèse PDF.'},
-    {n: 5, pilier: 'Marché', titre: 'Sentiment des médias financiers', court: 'Ton des médias',
-     etat: 'dev', etat_txt: 'En développement',
+     nourrit: [6, 7], deja: 'Questions sur l\'économie tunisienne, vérifiées dans le Rapport Annuel 2025 de la BCT, et synthèse PDF.'},
+    {n: 5, pilier: 'Marché', titre: 'Sentiment des médias financiers', court: 'Sentiment des médias',
+     etat: 'dev', etat_txt: 'Bientôt',
      objectif: 'Analyser le sentiment des médias financiers et repérer les signaux de marché, en derja, en français et en arabe.',
-     modeles: ['Whisper pour la transcription (derja, français, arabe)', 'wav2vec 2.0 ou TuniSpeech pour le ton et la prosodie', 'CamemBERT et AraBERT pour le sentiment des transcriptions', 'ViT pour les expressions du visage (optionnel)'],
+     modeles: ['Whisper pour la transcription (derja, français, arabe)', 'wav2vec 2.0 ou TuniSpeech pour le ton et la prosodie', 'CamemBERT et AraBERT pour le sentiment des transcriptions', 'ViT pour les expressions du visage'],
      apporte: ['Mesurer le ton des émissions et articles sur une société', 'Repérer tôt les signaux qui précèdent un mouvement'],
      nourrit: [7, 9]},
     {n: 6, pilier: 'Rendement', titre: 'Prévoir les dividendes et les rendements', court: 'Prévoir le dividende',
-     etat: 'ok', etat_txt: 'En ligne', lien: '/dividendes',
-     objectif: 'Ramener sous 15 % l\'erreur moyenne sur le dividende par action prévu, sur les 3 derniers exercices de 20 sociétés cotées, d\'ici décembre 2026.',
+     etat: 'ok', etat_txt: 'Disponible', lien: '/dividendes',
+     objectif: 'Prévoir le dividende par action de chaque société cotée, de 1 à 5 ans, avec une fourchette et les documents qui le justifient.',
      modeles: ['LightGBM ou XGBoost pour la classe du dividende', 'TATR pour les tableaux des états financiers', 'RAG (e5 + FAISS) et Qwen2.5-3B pour lire le dividende voté'],
      apporte: ['Le dividende prévu de chaque action, de 1 à 5 ans', 'Une fourchette et un niveau de confiance', 'Les sources : le bulletin et la phrase qui prouvent chaque dividende'],
      nourrit: [7, 9]},
     {n: 7, pilier: 'Rendement', titre: 'Diversifier le portefeuille', court: 'Construire un portefeuille',
-     etat: 'ok', etat_txt: 'En ligne', lien: '/portefeuille',
+     etat: 'ok', etat_txt: 'Disponible', lien: '/portefeuille',
      objectif: 'Répartir un montant entre plusieurs actions en tenant compte du risque et des dividendes prévus.',
      modeles: ['Optimisation moyenne-variance (Markowitz)', 'Black-Litterman, avec les dividendes prévus comme opinions', 'LSTM pour la prévision des rendements', 'PaddleOCR pour lire un relevé de courtier', 'LLM + RAG pour comprendre la demande et expliquer'],
      apporte: ['Un portefeuille pour votre montant et votre profil', 'Les dividendes attendus année par année', 'Une explication vérifiée et une veille des risques'],
      nourrit: [9]},
     {n: 8, pilier: 'Conseiller', titre: 'Conformité charia et durabilité', court: 'Filtre charia et ESG',
-     etat: 'dev', etat_txt: 'En développement',
+     etat: 'dev', etat_txt: 'Bientôt',
      objectif: 'Évaluer la conformité à la charia (activité, endettement) et les critères de durabilité de chaque société.',
      modeles: ['Filtre charia par règles sur les ratios de dette et l\'activité', 'CamemBERT et AraBERT pour la grille ESG', 'TATR pour les tableaux de ratios'],
      apporte: ['Savoir si une action est conforme, avec la raison', 'Le montant de dividende à purifier', 'Exclure ces actions du portefeuille en un clic'],
      nourrit: [7]},
-    {n: 9, pilier: 'Conseiller', titre: 'Conseiller conversationnel en derja', court: 'Poser une question',
-     etat: 'ok', etat_txt: 'Assistant multilingue en ligne', lien: '/?chat=1',
-     objectif: 'Atteindre au moins 80 % de bonnes réponses sur 50 questions en derja, en moins de 5 secondes, d\'ici mai 2027.',
-     modeles: ['Whisper pour la parole en derja', 'TunBERT ou AraBERT pour comprendre l\'intention', 'LLM avec RAG ancré dans les sorties des autres modules', 'Synthèse vocale en arabe'],
-     apporte: ['Poser une question avec vos mots', 'Une réponse qui cite le bulletin officiel'],
+    {n: 9, pilier: 'Conseiller', titre: 'Assistant conversationnel multilingue', court: 'Assistant multilingue',
+     etat: 'ok', etat_txt: 'Disponible', lien: '/?chat=1',
+     objectif: 'Répondre à vos questions en derja, en arabe, en français ou en anglais, en s\'appuyant sur les autres outils et en citant ses sources.',
+     modeles: ['Gemini pour la derja et la rédaction des réponses', 'Qwen2.5 en local (Ollama) quand Gemini n\'est pas joignable', 'Routage de chaque question vers le bon outil : dividendes, marché, actionnariat, économie, portefeuille', 'RAG sur 33 637 extraits du CMF, sources citées'],
+     apporte: ['Poser une question avec vos mots, dans votre langue', 'Une réponse qui cite le bulletin officiel'],
      nourrit: []},
   ];
   const lienModule = m => m.lien || `/module/${m.n}`;
@@ -116,7 +116,7 @@
 
   /* ---------------- En-tête et pied de page ---------------- */
   const PAGES = [['/', 'Accueil'], ['/marche', 'Marché'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/documents', 'Rapports'], ['/actionnariat', 'Actionnariat'], ['/macro', 'Économie'], ['/#plateforme', 'Modules']];
+                 ['/documents', 'Rapports'], ['/actionnariat', 'Actionnariat'], ['/macro', 'Économie'], ['/#plateforme', 'Plateforme']];
   function entete() {
     const h = $('#header'); if (!h) return;
     const ici = location.pathname.replace(/\/$/, '') || '/';
@@ -128,6 +128,10 @@
       </nav>
       <div class="cta">
         <a href="/portefeuille" class="btn btn-ghost btn-sm panier-btn" style="display:none" aria-label="Ma sélection">Sélection <span class="n" id="panierN">0</span></a>
+        <button type="button" class="theme-sw" id="themeSw" aria-label="Changer de thème" title="Changer de thème">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        </button>
         <div class="lang-sw" role="group" aria-label="Langue">${Object.entries(I18N.LANGS).map(([k, v]) => `<button type="button" data-lang="${k}" lang="${k}" class="${k === I18N.langue ? 'on' : ''}" title="${v.nom}" data-noi18n>${v.c}</button>`).join('')}</div>
         <button type="button" class="btn btn-solid btn-sm" id="hdrAsk">${icon.chat} Demander</button>
         <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
@@ -137,6 +141,14 @@
     majPanier();
     $('#hdrAsk').addEventListener('click', () => IQ.chat && IQ.chat.ouvrir());
     $$('.lang-sw button', h).forEach(b => b.addEventListener('click', () => I18N.changer(b.dataset.lang)));
+    $('#themeSw').addEventListener('click', () => {
+      const r = document.documentElement, clair = r.getAttribute('data-theme') !== 'light';
+      r.classList.add('theme-anim');
+      if (clair) r.setAttribute('data-theme', 'light'); else r.removeAttribute('data-theme');
+      try { localStorage.setItem('iq-theme', clair ? 'light' : 'dark'); } catch (_) {}
+      document.dispatchEvent(new CustomEvent('iq:theme', {detail: clair ? 'light' : 'dark'}));
+      setTimeout(() => r.classList.remove('theme-anim'), 450);
+    });
     $('#burger').addEventListener('click', () => { const o = document.body.classList.toggle('menu'); $('#burger').setAttribute('aria-expanded', o); });
     addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('menu'); });
     if (document.body.dataset.page === 'accueil') {
@@ -278,7 +290,7 @@
     document.documentElement.classList.add('js');
     entete(); pied(); anim.transitions();
     if (document.body.dataset.page !== 'module') marche().catch(() => {});
-    const sc = document.createElement('script'); sc.src = '/static/chat.js?v=7'; sc.defer = true; document.body.appendChild(sc);
+    const sc = document.createElement('script'); sc.src = '/static/chat.js?v=8'; sc.defer = true; document.body.appendChild(sc);
     document.addEventListener('DOMContentLoaded', () => {});
   }
 

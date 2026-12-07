@@ -16,10 +16,10 @@
     $('#fiche').innerHTML = `<div class="fiche-empty">
       <div class="panel"><span class="eyebrow">Comment lire une fiche</span>
         <ol class="howto">
-          <li><span><b style="font-weight:500;color:#fff">Le passé, prouvé.</b> Chaque dividende voté depuis 2016 est lu dans les bulletins du CMF, avec la phrase et la page.</span></li>
-          <li><span><b style="font-weight:500;color:#fff">La prévision, avec sa marge.</b> Le modèle prévoit l'an prochain ; au-delà, la prévision s'enchaîne et la fourchette s'élargit.</span></li>
-          <li><span><b style="font-weight:500;color:#fff">Un scénario à vous.</b> Changez la croissance du bénéfice et voyez le dividende réagir.</span></li>
-          <li><span><b style="font-weight:500;color:#fff">Vers le portefeuille.</b> Ajoutez l'action à votre sélection, puis répartissez votre montant.</span></li>
+          <li><span><b style="font-weight:500;color:var(--hi)">Le passé, prouvé.</b> Chaque dividende voté depuis 2016 est lu dans les bulletins du CMF, avec la phrase et la page.</span></li>
+          <li><span><b style="font-weight:500;color:var(--hi)">La prévision, avec sa marge.</b> Le modèle prévoit l'an prochain ; au-delà, la prévision s'enchaîne et la fourchette s'élargit.</span></li>
+          <li><span><b style="font-weight:500;color:var(--hi)">Un scénario à vous.</b> Changez la croissance du bénéfice et voyez le dividende réagir.</span></li>
+          <li><span><b style="font-weight:500;color:var(--hi)">Vers le portefeuille.</b> Ajoutez l'action à votre sélection, puis répartissez votre montant.</span></li>
         </ol></div>
       <div class="panel"><span class="eyebrow">Suggestions : signal favorable</span>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">${sugg.map(a => `
@@ -128,7 +128,7 @@
     const sep = last ? X(last.exercice + .5) : null;
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dividendes votés et prévisions de ${esc(A.nom)}">
       <defs><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b6cff" stop-opacity=".38"/><stop offset="1" stop-color="#8b6cff" stop-opacity=".06"/></linearGradient></defs>
-      ${grid.map(g => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(255,255,255,.07)"/><text x="${pad.l - 8}" y="${Y(g) + 4}" fill="#6d6a7a" font-size="11" text-anchor="end">${fr(g, g < 1 ? 2 : 1)}</text>`).join('')}
+      ${grid.map(g => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(g)}" y2="${Y(g)}" style="stroke:rgba(var(--ink),.07)"/><text x="${pad.l - 8}" y="${Y(g) + 4}" fill="#6d6a7a" font-size="11" text-anchor="end">${fr(g, g < 1 ? 2 : 1)}</text>`).join('')}
       ${sep ? `<rect x="${sep}" y="${pad.t}" width="${W - pad.r - sep}" height="${H - pad.t - pad.b}" fill="rgba(139,108,255,.04)"/><text x="${sep + 8}" y="${pad.t + 12}" fill="#b9a6ff" font-size="11" letter-spacing="1.5">PRÉVISION</text>` : ''}
       <polygon id="cBand" points="${area}" fill="url(#gb)"/>
       <path id="cHist" d="${lineH}" fill="none" stroke="#f4f2fa" stroke-width="2.2" stroke-linejoin="round"/>

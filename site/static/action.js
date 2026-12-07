@@ -95,7 +95,7 @@
   function liquidite(l) {
     const c = $('#cLiq'), h3 = $('h3', c).outerHTML;
     if (!l) { c.innerHTML = h3 + '<p class="note" style="margin-top:12px">Pas de prévision de liquidité pour cette action.</p>'; return; }
-    c.innerHTML = h3 + `<div class="fx-slider"><span>Montant</span><input type="range" min="0" max="${PALIERS.length - 1}" step="1" value="3" id="liqR" aria-label="Montant à revendre"><b class="num" id="liqM" style="color:#fff;min-width:90px;text-align:right"></b></div>
+    c.innerHTML = h3 + `<div class="fx-slider"><span>Montant</span><input type="range" min="0" max="${PALIERS.length - 1}" step="1" value="3" id="liqR" aria-label="Montant à revendre"><b class="num" id="liqM" style="color:var(--hi);min-width:90px;text-align:right"></b></div>
       <div class="big"><span id="liqS">—</span> <small class="note">séances en général</small></div><p class="note" id="liqP90"></p>
       <div class="fx-ladder"><div><small>vendu en 1 séance</small><b id="l1">—</b></div><div><small>en 5 séances</small><b id="l5">—</b></div><div><small>en 10 séances</small><b id="l10">—</b></div></div>
       <p class="note" style="margin-top:8px">Prévision des volumes BVMT, en ne prenant pas plus de 15 % des échanges du jour.</p>
@@ -135,9 +135,9 @@
       const k = R.risque, p = k.proba_baisse || 0, ang = Math.PI * (1 - Math.min(1, p / .3));
       const col = {LOW: '#3ecf8e', MODERATE: '#f2b84b', ELEVATED: '#ff6b5e', MEDIUM: '#f2b84b', HIGH: '#ff6b5e'}[k.niveau] || '#b9a6ff';
       c.innerHTML = h3 + `<div class="fx-gauge"><svg viewBox="0 0 130 78" role="img" aria-label="Probabilité de forte baisse ${pct(p, 1)}">
-          <path d="M10 70 A55 55 0 0 1 120 70" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M10 70 A55 55 0 0 1 120 70" fill="none" style="stroke:rgba(var(--ink),.08)" stroke-width="10" stroke-linecap="round"/>
           <path d="M10 70 A55 55 0 0 1 120 70" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(100, p / .3 * 100)} 100" class="g"/>
-          <line x1="65" y1="70" x2="${65 + 44 * Math.cos(ang)}" y2="${70 - 44 * Math.sin(ang)}" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="65" cy="70" r="4" fill="#fff"/></svg>
+          <line x1="65" y1="70" x2="${65 + 44 * Math.cos(ang)}" y2="${70 - 44 * Math.sin(ang)}" style="stroke:var(--hi)" stroke-width="2" stroke-linecap="round"/><circle cx="65" cy="70" r="4" style="fill:var(--hi)"/></svg>
           <div><div class="big" style="margin:0;color:${col}">${niveau(k.niveau)}</div><p class="note">sur ${k.horizon || 20} séances · au ${esc(k.date || '')}</p></div></div>
         <div style="margin-top:12px"><div class="fx-row"><span>Probabilité de forte baisse</span><b>${pct(p, 1)}</b></div>
         <div class="fx-row"><span>Volatilité annualisée prévue</span><b>${fr(k.volatilite, 1)} %</b></div>
@@ -165,14 +165,14 @@
     });
     liees.forEach((l, i) => {
       const [x, y] = pos(i, liees.length, -Math.PI * .34, Math.PI * .34, 170), e = eff[l.id];
-      svg += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${e ? '#ff6b5e' : 'rgba(255,255,255,.22)'}" stroke-width="${e ? 2.5 : 1.2}" ${e ? '' : 'stroke-dasharray="4 4"'} class="ln"/>
-        <a href="/action/${esc(l.id)}"><circle cx="${x}" cy="${y}" r="${e ? 9 : 7}" fill="${e ? 'rgba(255,107,94,.25)' : '#171421'}" stroke="${e ? '#ff6b5e' : 'rgba(255,255,255,.4)'}"/>
+      svg += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" style=\"stroke:${e ? '#ff6b5e' : 'rgba(var(--ink),.22)'}\" stroke-width="${e ? 2.5 : 1.2}" ${e ? '' : 'stroke-dasharray="4 4"'} class="ln"/>
+        <a href="/action/${esc(l.id)}"><circle cx="${x}" cy="${y}" r="${e ? 9 : 7}" style="fill:${e ? 'rgba(255,107,94,.25)' : 'var(--card2)'}" style=\"stroke:${e ? '#ff6b5e' : 'rgba(var(--ink),.4)'}\"/>
         <text x="${x + 14}" y="${y + 4}">${esc(court(l.nom))}${e && e.effet != null ? ` <tspan fill="#ff6b5e">${signe(e.effet)}</tspan>` : ''}</text></a>`;
     });
     svg += `<g class="c"><circle cx="${cx}" cy="${cy}" r="34" fill="url(#gC)" stroke="#b9a6ff"/><text x="${cx}" y="${cy + 4}" text-anchor="middle">${esc(court(F.mnemo || F.nom))}</text></g>`;
     c.innerHTML = h3 + `<svg class="fx-net" viewBox="0 0 ${W} ${H}" role="img" aria-label="Actionnaires à gauche, sociétés cotées liées à droite ; en rouge, celles où une chute de ${esc(F.nom)} se transmet.">
         <defs><radialGradient id="gC"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#2b1d66"/></radialGradient></defs>${svg}</svg>
-      <div class="fx-legend"><span><i style="background:rgba(185,166,255,.6)"></i>actionnaire (épaisseur = % du capital)</span><span><i style="background:#ff6b5e"></i>contagion mesurée si ${esc(F.nom)} chute de 10 % (6 séances)</span><span><i style="background:rgba(255,255,255,.4)"></i>lien sans effet mesurable</span></div>
+      <div class="fx-legend"><span><i style="background:rgba(185,166,255,.6)"></i>actionnaire (épaisseur = % du capital)</span><span><i style="background:#ff6b5e"></i>contagion mesurée si ${esc(F.nom)} chute de 10 % (6 séances)</span><span><i style="background:rgba(var(--ink),.4)"></i>lien sans effet mesurable</span></div>
       ${!liees.length && !own.length ? '<p class="note">Aucun lien connu.</p>' : ''}
       <button class="ask" type="button" data-q="Si ${esc(F.nom)} chute de 10 %, qui est touché ?">Simuler la contagion avec l'assistant →</button>`;
     if (anim.actif) {
@@ -187,7 +187,7 @@
     if (!o) { c.innerHTML = h3 + '<p class="note" style="margin-top:12px">Pas de données d\'actionnariat.</p>'; return; }
     const g = o.groupe || {};
     c.innerHTML = h3 + `<div style="margin-top:10px">${o.proprietaires.map(p => `<div class="fx-row"><span>${esc(p.nom)}</span><div class="fx-bar"><i style="width:${Math.min(100, p.pct || 0)}%"></i></div><b>${p.pct != null ? fr(p.pct, 1) + ' %' : '—'}</b></div>`).join('') || '<p class="note">Aucun actionnaire connu.</p>'}</div>
-      ${g.tete ? `<p class="note" style="margin-top:12px">Tête de groupe : <b style="color:#fff">${esc(g.tete)}</b> · ${g.membres} entités, dont ${g.cotees} cotée(s).</p>` : ''}
+      ${g.tete ? `<p class="note" style="margin-top:12px">Tête de groupe : <b style="color:var(--hi)">${esc(g.tete)}</b> · ${g.membres} entités, dont ${g.cotees} cotée(s).</p>` : ''}
       ${o.prochaine_publication ? `<p class="note">Prochaine publication officielle : ${esc(o.prochaine_publication)}</p>` : ''}
       <button class="ask" type="button" data-q="Qui sont les actionnaires de ${esc(F.nom)} ?">Qui contrôle vraiment ? Demander →</button>`;
   }
@@ -196,7 +196,7 @@
     const c = $('#cChocs'), h3 = $('h3', c).outerHTML;
     if (!o || !o.chocs.length) { c.innerHTML = h3 + '<p class="note" style="margin-top:12px">Aucun choc de cours récent détecté.</p>'; return; }
     c.innerHTML = h3 + `<div style="margin-top:8px">${o.chocs.map(x => `<div class="fx-shock"><span class="note">${esc(x.date)}</span>
-        <b class="${x.sens === 'up' ? 'up' : 'down'} num">${signe(x.ecart)}</b><p><b style="color:#fff">${esc(x.cause || '')}</b> — ${esc(x.resume || '')}</p></div>`).join('')}</div>
+        <b class="${x.sens === 'up' ? 'up' : 'down'} num">${signe(x.ecart)}</b><p><b style="color:var(--hi)">${esc(x.cause || '')}</b> — ${esc(x.resume || '')}</p></div>`).join('')}</div>
       <button class="ask" type="button" data-q="Pourquoi le cours de ${esc(F.nom)} a-t-il bougé récemment ?">Demander à l'assistant →</button>`;
   }
 
