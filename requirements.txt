@@ -39,3 +39,14 @@ python-multipart>=0.0.12
 requests>=2.32.0
 streamlit>=1.38.0
 gradio>=4.44.0
+
+# Module 1 — Disclosure Reader (LayoutLMv3 + rédaction LLM vérifiée)
+huggingface_hub>=0.30
+httpx>=0.27
+
+# Imports utilisés par le code mais absents de la liste
+python-dotenv
+openai
+anthropic
+ollama
+scipy

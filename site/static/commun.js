@@ -29,11 +29,11 @@
   /* Les 9 modules de la présentation « Investigate Phase » (arbre des objectifs). */
   const MODULES = [
     {n: 1, pilier: 'Documents', titre: 'Extraire et valider les données financières', court: 'Lire les filings',
-     etat: 'part', etat_txt: 'Données en ligne', lien: '/dividendes',
+     etat: 'ok', etat_txt: 'En ligne', lien: '/documents',
      objectif: 'Porter à au moins 90 % la précision des chiffres extraits (revenus, bénéfice net, dette, dividende), sur 90 % des publications du CMF, d\'ici avril 2027.',
-     modeles: ['PaddleOCR pour les rapports PDF scannés', 'Table Transformer (TATR) pour les tableaux financiers', 'CNN ou ViT pour reconnaître les figures des graphiques', 'CamemBERT et AraBERT pour le texte des publications', 'LSTM pour les cours et volumes autour des événements'],
-     apporte: ['Les dividendes votés, lus dans 33 637 extraits de bulletins', 'Les bénéfices et capitaux propres lus par TATR', 'Les cours et volumes 2025 de la BVMT'],
-     nourrit: [2, 6, 8], deja: 'Les notebooks 01, 06a et 06b tournent déjà : leurs données alimentent les pages Dividendes et Portefeuille.'},
+     modeles: ['LayoutLMv3 (image + texte + position) pour lire les tableaux des indicateurs trimestriels', 'Règles comptables (sommes des lignes = totaux) pour vérifier les chiffres et créer les données d\'entraînement', 'LLM ancré sur les chiffres lus, chaque nombre de son texte vérifié', 'PaddleOCR et Table Transformer (TATR) pour les rapports scannés et les états financiers'],
+     apporte: ['Les chiffres clés de chaque rapport trimestriel (2 009 PDF, 87 sociétés, 2019–2026)', 'Une explication en langage simple, sans chiffre inventé', 'Les dividendes votés, lus dans 33 637 extraits de bulletins'],
+     nourrit: [2, 6, 8], deja: 'La page « Lire un rapport » est en ligne : déposez un PDF d\'indicateurs trimestriels, InvestIQ en tire les chiffres clés et une explication simple. Les notebooks 01, 06a et 06b alimentent déjà les pages Dividendes et Portefeuille.'},
     {n: 2, pilier: 'Marché', titre: 'Liquidité et risques de négociation', court: 'Mesurer la liquidité',
      etat: 'part', etat_txt: 'Analyse locale disponible',
      objectif: 'Estimer le temps nécessaire pour vendre des actions et la part qui pourrait être vendue selon le volume des échanges.',
@@ -114,7 +114,7 @@
 
   /* ---------------- En-tête et pied de page ---------------- */
   const PAGES = [['/', 'Accueil'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/marche', 'Marché'], ['/module/2', 'Liquidité'], ['/actionnariat', 'Actionnariat'], ['/assistant', 'Assistant'],
+                 ['/marche', 'Marché'], ['/documents', 'Rapports'], ['/module/2', 'Liquidité'], ['/actionnariat', 'Actionnariat'], ['/assistant', 'Assistant'],
                  ['/risk', 'Risque IA'], ['/macro', 'Macro BCT'], ['/#plateforme', 'Modules']];
   function entete() {
     const h = $('#header'); if (!h) return;
@@ -143,7 +143,7 @@
     const f = $('#footer'); if (!f) return;
     f.innerHTML = `<div class="wrap"><div class="cols">
       <div><a href="/" class="logo">${logo} InvestIQ</a><p style="margin-top:14px;max-width:30ch;color:var(--muted)">Comprendre la Bourse de Tunis avant d'investir. Projet Smart Investment.</p></div>
-      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li><li><a href="/macro">Analyser la macro (BCT)</a></li><li><a href="/actionnariat">Explorer l'actionnariat</a></li></ul></div>
+      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li><li><a href="/macro">Analyser la macro (BCT)</a></li><li><a href="/actionnariat">Explorer l'actionnariat</a></li><li><a href="/documents">Comprendre un rapport</a></li></ul></div>
       <div><h5>Modules</h5><ul>${MODULES.slice(0, 5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
       <div><h5>&nbsp;</h5><ul>${MODULES.slice(5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
     </div><div class="base"><span>InvestIQ informe, il ne conseille pas. La décision d'investir vous appartient.</span><span>Sources : BVMT · CMF · BCT · cours au <span id="dateCours">31/12/2025</span></span></div></div>`;

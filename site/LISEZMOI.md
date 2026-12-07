@@ -22,6 +22,7 @@ python -m uvicorn serveur:app --app-dir site --port 8600
 | Dividendes | `/dividendes` | recherche, fiche action (prévision 1 à 5 ans, fourchette, scénario, sources), suggestions, opportunités | en ligne |
 | Portefeuille | `/portefeuille` | ① décrire (LLM) ② calculer (Black-Litterman) ③ comprendre (explication vérifiée, veille des risques) ④ décider (retirer des actions, recalculer, investir ou non) | en ligne |
 | Marché | `/marche` | TUNINDEX et chaque action en bougies (TradingView Lightweight Charts), jour ou semaine, MM 20 / MM 50, volumes, plus haut / plus bas sur 1 an, volatilité, liquidité, dividende prévu. Données : `python telecharger_trading.py` les copie dans `data/trading/` | en ligne |
+| Rapports | `/documents` | déposer le PDF d'indicateurs trimestriels d'une société : chiffres clés, explication en langage simple, tableau complet (CSV), page annotée par le modèle | en ligne |
 | Actionnariat | `/actionnariat` | qui détient qui (13 567 entités, 53 073 liens datés et sourcés), chemins entre deux sociétés, prévision de contagion, chocs de cours et leur cause, assistant RAG à outils | en ligne |
 | Assistant | `/assistant` | RAG sur 33 637 extraits du CMF + Qwen local, sources à côté | en ligne, français |
 | Modules | `/module/1` à `/module/9` | objectif, modèles prévus, avancement, liens entre modules; estimation des délais de vente pour le module 2 | en développement |
@@ -84,3 +85,14 @@ Le modèle prévoit l'année suivante. Pour 2 à 5 ans, la prévision est encha�
 chaque année, la tendance est tirée selon les probabilités du modèle, puis l'ampleur selon les variations réellement
 observées pour cette tendance entre 2016 et 2025 (5 % extrêmes écartés). Les comptes futurs sont supposés
 « comme le dernier exercice » ; le curseur « croissance du bénéfice » permet de tester un autre scénario.
+
+## Module 1 — lire les rapports trimestriels (Disclosure Reader)
+
+La page `/documents` lit le PDF d'indicateurs trimestriels d'une société cotée avec un modèle LayoutLMv3
+(`module1_disclosure/`). Le modèle (environ 480 Mo) est sur Hugging Face : `python telecharger_disclosure.py`
+le copie dans `module1_disclosure/modele_disclosure_reader/` (autre emplacement : variable `DISCLOSURE_MODELE`).
+Il se charge au premier PDF analysé. L'explication est calculée sans IA générative ; avec `LLM_API_KEY`
+(Gemini par défaut, ou toute API au format OpenAI), un LLM la rédige et chaque nombre de son texte est vérifié.
+
+Routes : `GET /api/documents/etat`, `POST /api/documents/analyser` (formulaire : `fichier` PDF, `page`, 0 = automatique).
+Détails : `module1_disclosure/README.md`.

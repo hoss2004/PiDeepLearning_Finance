@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprendre un rapport financier — InvestIQ</title>
+<meta name="description" content="Déposez le rapport trimestriel d'une société cotée : InvestIQ lit les chiffres et vous explique l'essentiel en langage simple.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=12">
+<style>
+  .doc-drop { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:38px 20px;
+    border:1.5px dashed rgba(185,166,255,.45); border-radius:16px; background:rgba(139,108,255,.05); cursor:pointer;
+    text-align:center; transition:background .2s, border-color .2s; }
+  .doc-drop:hover, .doc-drop.over { background:rgba(139,108,255,.12); border-color:#b9a6ff; }
+  .doc-drop svg { width:38px; height:38px; color:#b9a6ff; }
+  .doc-drop b { font-size:17px; font-weight:600; }
+  .doc-drop small { color:var(--muted); }
+  .doc-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:16px; }
+  .doc-row label { color:var(--muted); font-size:13px; }
+  .doc-row input[type=number] { width:80px; background:#12101c; color:#f4f2fa; border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:8px 10px; }
+  .doc-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-end; margin-bottom:18px; }
+  .doc-head h2 { margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; }
+  .doc-head p { margin:4px 0 0; color:var(--fg2); }
+  .doc-badge { display:inline-block; padding:4px 11px; border-radius:999px; font-size:12px; font-weight:600; }
+  .doc-badge.ok { background:rgba(16,185,129,.16); color:#6ee7b7; }
+  .doc-badge.moy { background:rgba(245,158,11,.16); color:#fcd34d; }
+  .doc-badge.bas { background:rgba(239,68,68,.16); color:#fca5a5; }
+  .doc-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:20px; }
+  .doc-card { padding:18px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); }
+  .doc-card .t { font-weight:600; font-size:15px; }
+  .doc-card .d { color:var(--muted); font-size:12.5px; min-height:34px; margin-top:3px; }
+  .doc-card .v { font-size:22px; font-weight:650; margin-top:10px; line-height:1.2; }
+  .doc-card .p { color:var(--muted); font-size:12.5px; }
+  .doc-card .e { font-size:16px; font-weight:700; margin-top:10px; }
+  .doc-card .e.up { color:#34d399; } .doc-card .e.down { color:#f87171; } .doc-card .e.flat { color:var(--muted); }
+  .doc-resume { line-height:1.7; color:#ded9ee; font-size:15px; }
+  .doc-resume ul { margin:8px 0; padding-left:20px; }
+  .doc-resume li { margin:4px 0; }
+  .doc-resume b { color:#fff; }
+  details.doc-more { margin-top:14px; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:12px 16px; background:rgba(255,255,255,.02); }
+  details.doc-more summary { cursor:pointer; font-weight:600; }
+  .doc-table-wrap { overflow-x:auto; margin-top:12px; }
+  .doc-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .doc-table th, .doc-table td { padding:7px 10px; border-bottom:1px solid rgba(255,255,255,.08); text-align:left; white-space:nowrap; }
+  .doc-table td:nth-child(2) { white-space:normal; min-width:220px; }
+  .doc-table th { color:#b9a6ff; font-weight:600; }
+  .doc-table tr.section td { color:#b9a6ff; font-weight:600; }
+  .doc-img { width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#fff; margin-top:12px; }
+  .doc-leg { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .doc-leg span { font-size:12px; padding:2px 8px; border-radius:6px; border:2px solid; }
+  .doc-spin { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.25); border-top-color:#b9a6ff; border-radius:50%; animation:docspin .8s linear infinite; vertical-align:-3px; margin-right:8px; }
+  @keyframes docspin { to { transform:rotate(360deg); } }
+  .doc-err { padding:12px 16px; border-radius:12px; background:rgba(239,68,68,.1); border-left:3px solid #ef4444; color:#fecaca; }
+</style>
+</head>
+<body data-page="documents" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head" style="padding-bottom:10px">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><a href="/module/1">Module 1</a><span>/</span><span>Lire un rapport</span></div>
+    <h1 data-in>Comprendre un <em>rapport</em> financier.</h1>
+    <p class="lede" data-in>Chaque trimestre, les sociétés cotées publient leurs chiffres dans un PDF difficile à lire.
+      Déposez-le ici : InvestIQ lit le tableau et vous explique l'essentiel en quelques phrases.</p>
+  </div>
+</div>
+
+<section style="padding-top:16px">
+  <div class="wrap">
+    <div class="panel" style="padding:22px;margin-bottom:20px">
+      <div id="docEtat" class="note" style="margin-bottom:12px"></div>
+      <label class="doc-drop" id="docDrop" for="docFichier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14l3-3 3 3"/></svg>
+        <b id="docNom">Déposez le rapport PDF ici</b>
+        <small>ou cliquez pour le choisir · indicateurs trimestriels publiés sur le site du CMF ou de la BVMT</small>
+        <input id="docFichier" type="file" accept="application/pdf,.pdf" hidden>
+      </label>
+      <div class="doc-row">
+        <button id="docBtn" class="btn btn-accent" type="button" disabled>Expliquer ce rapport</button>
+        <label for="docPage">Page du tableau</label>
+        <input id="docPage" type="number" min="0" value="0" title="0 = trouvée automatiquement">
+        <span class="note">0 = trouvée automatiquement</span>
+        <span id="docStatut" class="note" style="margin-left:auto"></span>
+      </div>
+    </div>
+
+    <div id="docResultats" style="display:none">
+      <div class="doc-head">
+        <div><h2 id="docSociete"></h2><p id="docPeriode"></p></div>
+        <div><span id="docFiab" class="doc-badge"></span> <span id="docUnite" class="note"></span></div>
+      </div>
+      <div id="docCartes" class="doc-cards"></div>
+
+      <div class="panel" style="padding:20px">
+        <h3 style="margin-top:0">Ce qu'il faut retenir</h3>
+        <div id="docResume" class="doc-resume"></div>
+        <p id="docSource" class="note" style="margin-top:12px"></p>
+      </div>
+
+      <details class="doc-more">
+        <summary>Voir tous les chiffres du rapport</summary>
+        <div class="doc-row" style="margin-top:10px"><a id="docCsv" class="btn btn-ghost btn-sm" href="#">Télécharger ces chiffres (Excel / CSV)</a></div>
+        <div class="doc-table-wrap"><table class="doc-table" id="docTable"></table></div>
+      </details>
+      <details class="doc-more">
+        <summary>Voir comment l'outil a lu la page</summary>
+        <p class="note" style="margin-top:10px">Chaque cadre coloré montre ce que le modèle a reconnu :</p>
+        <div class="doc-leg" id="docLegende"></div>
+        <img id="docImage" class="doc-img" alt="Page du rapport annotée par le modèle">
+      </details>
+      <details class="doc-more">
+        <summary>Pour les curieux : la même page lue sans IA</summary>
+        <p class="note" style="margin-top:10px">Des règles fixes, sans intelligence artificielle : elles se trompent dès que la présentation du tableau change.</p>
+        <div class="doc-table-wrap"><table class="doc-table" id="docTableRegles"></table></div>
+      </details>
+      <p class="note" style="margin-top:18px">InvestIQ informe, il ne conseille pas. Vérifiez toujours les chiffres dans le document officiel.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="footer"></footer>
+
+<script src="/static/commun.js?v=12"></script>
+<script src="/static/documents.js?v=1"></script>
+</body>
+</html>

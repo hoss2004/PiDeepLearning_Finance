@@ -32,6 +32,7 @@ import risk_router  # noqa: E402
 import macro_router  # noqa: E402
 import liquidite_router  # noqa: E402
 import ownership_router  # noqa: E402  (module 3 : contagion par l'actionnariat)
+import documents_router  # noqa: E402  (module 1 : lire les rapports trimestriels)
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -45,6 +46,7 @@ app.include_router(risk_router.router)
 app.include_router(macro_router.router)
 app.include_router(liquidite_router.router)
 app.include_router(ownership_router.router)
+app.include_router(documents_router.router)
 
 
 # --------------------------------------------------------------------------- #
@@ -552,3 +554,8 @@ def page_macro():
 @app.get("/actionnariat")
 def page_actionnariat():
     return _page("actionnariat.html")
+
+
+@app.get("/documents")
+def page_documents():
+    return _page("documents.html")
