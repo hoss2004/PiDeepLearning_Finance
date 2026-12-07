@@ -1,0 +1,54 @@
+{
+  "modele": "Gradient boosting (sklearn)",
+  "critere_de_choix": "écart de rendement (points)",
+  "score": 0.013561724703502032,
+  "variables": [
+    "rentabilite_cp",
+    "marge_nette",
+    "croissance_benefice",
+    "croissance_revenus",
+    "solidite",
+    "tresorerie_actifs",
+    "flux_sur_benefice",
+    "taille",
+    "perte",
+    "distribution_prec",
+    "dpa_prec",
+    "evolution_dpa_prec",
+    "dpa_sur_bpa",
+    "annees_de_dividende"
+  ],
+  "signification_des_variables": {
+    "rentabilite_cp": "bénéfice ÷ capitaux propres (ROE)",
+    "marge_nette": "bénéfice ÷ revenus",
+    "croissance_benefice": "évolution du bénéfice sur un an",
+    "croissance_revenus": "évolution des revenus sur un an",
+    "solidite": "capitaux propres ÷ total des actifs",
+    "tresorerie_actifs": "liquidités ÷ total des actifs",
+    "flux_sur_benefice": "flux d'exploitation ÷ bénéfice",
+    "taille": "log du total des actifs",
+    "perte": "1 si l'exercice est en perte",
+    "distribution_prec": "dividendes versés dans l'année ÷ bénéfice de l'année précédente",
+    "dpa_prec": "dividende par action de l'année précédente",
+    "evolution_dpa_prec": "évolution du dividende l'année précédente",
+    "dpa_sur_bpa": "dividende précédent ÷ bénéfice par action",
+    "annees_de_dividende": "années de dividende d'affilée avant N"
+  },
+  "classes": [
+    "aucun",
+    "baisse",
+    "stable",
+    "hausse"
+  ],
+  "variation_habituelle_par_classe": {
+    "aucun": -1.0,
+    "baisse": -0.40893213572854287,
+    "hausse": 0.20761494252873558,
+    "stable": 0.0
+  },
+  "appris_sur_les_exercices": [
+    2016,
+    2025
+  ],
+  "nombre_exemples": 246
+}

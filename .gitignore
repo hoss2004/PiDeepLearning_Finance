@@ -31,7 +31,10 @@ RA_2025_fr.pdf
 scratch/
 results/*_dryrun/
 worshop/
-data/
+data/*
+# dividendes et modèle retenu (13 Mo) : versionnés pour que le site marche dès le clone
+!data/dividende-final/
+data/dividende-final.lien
 data/gmu_dataset_cache.pt
 data/candlesticks_repo.zip
 data/candlesticks_repo/

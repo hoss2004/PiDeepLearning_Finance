@@ -116,7 +116,7 @@
 
   /* ---------------- En-tête et pied de page ---------------- */
   const PAGES = [['/', 'Accueil'], ['/marche', 'Marché'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/documents', 'Rapports'], ['/actionnariat', 'Actionnariat'], ['/macro', 'Économie'], ['/#plateforme', 'Plateforme']];
+                 ['/documents', 'Rapports'], ['/actionnariat', 'Actionnariat'], ['/risk', 'Risque IA'], ['/macro', 'Économie'], ['/#plateforme', 'Plateforme']];
   function entete() {
     const h = $('#header'); if (!h) return;
     const ici = location.pathname.replace(/\/$/, '') || '/';
@@ -124,7 +124,7 @@
     h.innerHTML = `
       <a href="/" class="logo" aria-label="InvestIQ, accueil">${logo} InvestIQ</a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        ${PAGES.map(([u, t, m]) => `<a href="${u}" class="${u === ici || (u.startsWith('/#') && (ici.startsWith('/module') || ici === '/risk')) || (u === '/marche' && ici.startsWith('/action/')) ? 'on' : ''}">${t}${m ? `<span class="m">${m}</span>` : ''}</a>`).join('')}
+        ${PAGES.map(([u, t, m]) => `<a href="${u}" class="${u === ici || (u.startsWith('/#') && ici.startsWith('/module')) || (u === '/marche' && ici.startsWith('/action/')) ? 'on' : ''}">${t}${m ? `<span class="m">${m}</span>` : ''}</a>`).join('')}
       </nav>
       <div class="cta">
         <a href="/portefeuille" class="btn btn-ghost btn-sm panier-btn" style="display:none" aria-label="Ma sélection">Sélection <span class="n" id="panierN">0</span></a>

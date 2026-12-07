@@ -426,7 +426,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .nav a{padding:7px 8px;font-size:12px}
   .nav a .m{display:none}
 }
-@media (max-width:900px){
+@media (max-width:960px){
   .header{grid-template-columns:1fr auto;padding:14px 18px}
   .nav{display:none}
   .header .cta .btn-solid{display:none}
@@ -946,3 +946,7 @@ html.theme-anim,html.theme-anim *{transition:background-color .35s ease,color .3
 /* En haut de l'accueil, l'en-tête flotte sur la vidéo sombre : il garde les couleurs sombres tant qu'on n'a pas défilé */
 html[data-theme=light] body[data-page=accueil] .header:not(.scrolled){--fg:#f4f2fa;--fg2:rgba(244,242,250,.86);--muted:#c9c6d6;--hi:#fff;--on-hi:#0b0912;
   --ink:255,255,255;--paper1:13,11,20;--paper2:17,15,25;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.2);color:var(--fg)}
+/* Menu : libellés sur une ligne, plus serrés sur écrans moyens */
+.nav a{white-space:nowrap}
+@media (max-width:1080px){ .nav a{padding:6px 7px;font-size:12px} .nav{gap:0} }
+@media (max-width:1100px){ #hdrAsk{display:none} .header{padding-inline:18px} }
