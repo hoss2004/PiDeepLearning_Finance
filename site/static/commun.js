@@ -116,7 +116,7 @@
 
   /* ---------------- En-tête et pied de page ---------------- */
   const PAGES = [['/', 'Accueil'], ['/marche', 'Marché'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/documents', 'Rapports'], ['/actionnariat', 'Actionnariat'], ['/risk', 'Risque IA'], ['/macro', 'Économie'], ['/#plateforme', 'Plateforme']];
+                 ['/risk', 'Risque IA'], ['/documents', 'Rapports'], ['/actionnariat', 'Actionnariat'], ['/macro', 'Économie'], ['/#plateforme', 'Plateforme']];
   function entete() {
     const h = $('#header'); if (!h) return;
     const ici = location.pathname.replace(/\/$/, '') || '/';
