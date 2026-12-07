@@ -63,6 +63,8 @@ SYSTEM_QA = (
     "RÈGLES IMPORTANTES :\n"
     "- Ne confonds pas date de décision, date d'application et niveau atteint.\n"
     "- Dans les tableaux, sélectionne impérativement la colonne de l'année demandée.\n"
+    "- Prends le chiffre sur la ligne ou la phrase qui nomme exactement l'indicateur demandé : "
+    "ne confonds pas croissance du PIB, inflation, chômage ou taux directeur.\n"
     "- Ne confonds pas 'Dette publique de l'État' et 'Endettement total de l'économie'.\n"
     "- Si l'information est absente, réponds exactement : Information absente des passages.\n"
     "- Si on te demande un conseil financier, réponds exactement : Je ne donne pas de conseil d'investissement."
@@ -482,13 +484,103 @@ def norm_text(s: str) -> str:
     return re.sub(r"\s+", " ", s.replace("’", "'").replace("\xa0", " ")).strip().lower()
 
 
-def validate_factual_grounding(reponse: str, quote: str, shown_chunks) -> tuple[bool, str, dict, str]:
+# Mots trop généraux pour désigner l'indicateur demandé (« taux », « Tunisie », l'année…).
+_GENERIQUES = {
+    "taux", "tunisie", "tunisien", "tunisienne", "tunisiens", "niveau", "total", "totale", "montant",
+    "valeur", "annee", "an", "ans", "part", "evolution", "chiffre", "pays", "economie", "etat",
+    "fin", "cours", "moyenne", "variation", "hausse", "baisse", "atteint", "etabli", "etablie",
+    "selon", "bct", "banque", "centrale", "rapport", "annuel", "quoi", "comment", "ete", "est",
+}
+
+
+def _sans_accents(s: str) -> str:
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(ch) != "Mn")
+
+
+def termes_sujet(question: str) -> list[str]:
+    """Racines (6 lettres max) des mots qui désignent l'indicateur demandé : inflation, chômage, PIB…"""
+    out = []
+    for t in tokenize_fr(_sans_accents(question)):
+        if t in _GENERIQUES or t.isdigit() or len(t) < 3:
+            continue
+        r = t[:6]
+        if r not in out:
+            out.append(r)
+    return out
+
+
+def _unites(text: str) -> list[str]:
+    """Phrases d'un texte et lignes d'un tableau : l'unité où un chiffre et son indicateur doivent cohabiter."""
+    return [u.strip() for u in re.split(r"(?<=[.!?;])\s+|\n", text) if len(u.strip()) > 8]
+
+
+def _parle_de(unite: str, sujet: list[str]) -> int:
+    mots = set(re.findall(r"[a-z0-9]+", _sans_accents(unite)))
+    return sum(1 for r in sujet if any(m.startswith(r) for m in mots))
+
+
+def unite_justificative(nums: set[str], sujet: list[str], chunks) -> Optional[tuple[dict, str]]:
+    """Phrase ou ligne de tableau qui contient TOUS les chiffres de la réponse ET l'indicateur demandé."""
+    best, best_sc = None, 0
+    for c in chunks:
+        for u in _unites(c["text"]):
+            u_norm = norm_text(u).replace(" ", "")
+            if not all(n.replace(" ", "") in u_norm for n in nums):
+                continue
+            sc = _parle_de(u, sujet)
+            if sc > best_sc:
+                best, best_sc = (c, u), sc
+    return best
+
+
+def meilleur_extrait(question: str, chunks) -> tuple[dict, str]:
+    """Repli sans LLM : la phrase (ou ligne) qui parle le plus de l'indicateur demandé et porte un chiffre,
+    de préférence de l'année demandée."""
+    sujet = termes_sujet(question)
+    annees = set(re.findall(r"\b20\d\d\b", question))
+    q_toks = set(tokenize_fr(_sans_accents(question)))
+    best, best_sc = None, -1.0
+    for rang, c in enumerate(chunks):
+        for u in _unites(c["text"]):
+            a_chiffre = bool(re.search(r"\d+(?:[.,]\d+)?\s*(?:%|MDT|milliards|points|millions|MD)", u))
+            sc = (3.0 * _parle_de(u, sujet)
+                  + 0.5 * len(q_toks & set(tokenize_fr(_sans_accents(u))))
+                  + (1.5 if a_chiffre else 0.0)
+                  + (1.0 if annees and any(a in u for a in annees) else 0.0)
+                  # une prévision d'une année plus tardive passe après le chiffre de l'année demandée
+                  - (1.5 if annees and any(int(a) > max(map(int, annees)) for a in re.findall(r"\b20\d\d\b", u)) else 0.0)
+                  - 0.1 * rang)
+            if sc > best_sc:
+                best, best_sc = (c, u), sc
+    if best is None:
+        c = chunks[0]
+        return c, extract_best_sentence(question, c["text"], kind=c["kind"])
+    c, u = best
+    if c["kind"] == "chart_estimated":
+        return c, extract_best_sentence(question, c["text"], kind=c["kind"])
+    # Une mention de source collée en tête de phrase par l'OCR (« Source : Ministère des Finances En 2025, … »)
+    u = re.sub(r"^Sources?\s*:\s*.{0,60}?\s+(?=(?:En|Le|La|Les|L['’]|Au|À)\b)", "", u)
+    return c, _clip_clean(u, 360)
+
+
+def validate_factual_grounding(reponse: str, quote: str, shown_chunks, question: str = "") -> tuple[bool, str, dict, str]:
     all_ctx = "\n".join(c["text"] for c, _ in shown_chunks)
     ctx_norm = norm_text(all_ctx).replace(" ", "")
     nums_in_ans = {n for n in NUM_RE.findall(CITE_RE.sub(" ", reponse)) if not re.fullmatch(r"(19|20)\d\d", n)}
     missing_nums = [n for n in sorted(nums_in_ans) if n.replace(" ", "") not in ctx_norm]
     if missing_nums:
         return False, f"Chiffres non retrouvés dans les passages ({', '.join(missing_nums)})", shown_chunks[0][0], quote
+
+    # Le chiffre doit être sur la phrase ou la ligne de l'indicateur demandé : sinon le modèle a pu
+    # prendre la mauvaise ligne d'un tableau (ex. 2,5 % = croissance du PIB, pas l'inflation).
+    sujet = termes_sujet(question)
+    if nums_in_ans and sujet:
+        trouve = unite_justificative(nums_in_ans, sujet, [c for c, _ in shown_chunks])
+        if trouve is None:
+            return False, "Chiffre absent de la ligne de l'indicateur demandé", shown_chunks[0][0], quote
+        c, u = trouve
+        return True, "Vérifié", c, _clip_clean(u, 360)
 
     q_words = tokenize_fr(norm_text(quote))
     best_chunk = shown_chunks[0][0]
@@ -712,11 +804,11 @@ def api_macro_ask(question: str = Body(..., embed=True)):
                 }
 
             ans, proof = parse_qa(raw)
-            ok, why, src_chunk, proof_clean = validate_factual_grounding(ans, proof, shown[:4]) if ans else (False, "Réponse vide", top_c, "")
+            ok, why, src_chunk, proof_clean = validate_factual_grounding(ans, proof, shown[:4], q) if ans else (False, "Réponse vide", top_c, "")
 
             if not ok:
-                # Repli propre sur l'extrait vérifié BCT plutôt qu'une réponse non vérifiée
-                best = extract_best_sentence(q, src_chunk["text"], kind=src_chunk["kind"])
+                # Repli propre sur l'extrait BCT qui parle de l'indicateur demandé plutôt qu'une réponse non vérifiée
+                src_chunk, best = meilleur_extrait(q, [c for c, _ in shown])
                 return {
                     "question": q,
                     "reponse": best,
@@ -748,7 +840,7 @@ def api_macro_ask(question: str = Body(..., embed=True)):
             pass
 
     # 4. Repli sûr hors-ligne si Ollama est arrêté
-    best = extract_best_sentence(q, top_c["text"], kind=top_c["kind"])
+    top_c, best = meilleur_extrait(q, [c for c, _ in shown])
     return {
         "question": q,
         "reponse": best,

@@ -807,6 +807,23 @@ def _flux_llm(prompt, max_jetons=320, lang="fr", sys_=None):
         yield _ev(type="erreur", t=f"LLM : {e}")
 
 
+def _question_fr(q0: str, lang: str, repli: str) -> str:
+    """Le module Macro cherche dans un rapport en français : on lui passe la question traduite en français."""
+    if lang == "fr":
+        return q0
+    sys_ = ("Tu traduis des questions vers le français. Réponds uniquement par la question traduite, "
+            "en une seule phrase, sans guillemets ni commentaire. Garde les chiffres et les années.")
+    morceaux = []
+    for ev in _flux_llm(f"Question : {q0}", max_jetons=80, lang=lang, sys_=sys_):
+        e = json.loads(ev)
+        if e.get("type") == "texte":
+            morceaux.append(e["t"])
+        elif e.get("type") == "erreur":
+            return repli
+    t = re.sub(r"^\s*(question\s*:\s*)", "", "".join(morceaux).strip(), flags=re.I).strip(' "«»')
+    return t if 5 < len(t) < 300 else repli
+
+
 MODULE_NOM = {"dividende": "Dividendes", "liquidite": "Liquidité", "actionnariat": "Actionnariat",
               "contagion": "Contagion", "chocs": "Chocs de cours", "risque": "Risque IA", "cours": "Marché",
               "macro": "Macro BCT", "portefeuille": "Portefeuille", "synthese": "Fiche 360°",
@@ -851,7 +868,7 @@ def api_chat(question: str = Body(..., embed=True), focus: str | None = Body(Non
         if mod == "macro":
             yield _ev(type="etape", t="Recherche dans le Rapport annuel 2025 de la BCT…")
             try:
-                r = s.macro_router.api_macro_ask(q)
+                r = s.macro_router.api_macro_ask(_question_fr(q0, lang, q))
             except Exception as e:
                 yield _ev(type="erreur", t=f"Module macro : {e}")
                 return
