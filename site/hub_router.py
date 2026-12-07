@@ -523,6 +523,14 @@ def api_hub_controle(lignes: list[dict] = Body(..., embed=True), risque: bool = 
 # --------------------------------------------------------------------------- #
 # L'assistant unique
 # --------------------------------------------------------------------------- #
+# Questions d'économie (Rapport annuel de la BCT) : elles ne visent pas une société cotée.
+_MACRO = (r"\b(inflation|chomage|chômage|pib|bct|banque centrale|taux directeur|tmm|budg|dette publique|"
+          r"endettement|finances publiques|ressources de l etat|recettes fiscales|deficit|déficit|"
+          r"balance commerciale|balance courante|transactions courantes|exportation|importation|tourisme|"
+          r"transport aérien|transport aerien|dinar|devise|taux de change|masse monétaire|masse monetaire|"
+          r"croissance economique|croissance économique|reserves|réserves|bitcoin|tunindex|indice boursier|"
+          r"capitalisation boursière|capitalisation boursiere|economie|économie|macro)")
+
 INTENTIONS = [   # (module, motif) — l'ordre compte : le premier qui correspond gagne
     ("portefeuille", r"\b(portefeuille|construi|compose|repartir|répartir|diversifi|investir \d|placer \d|j ai \d|avec \d[\d\s.,]*(k|000|mille|dinars?|dt))"),
     ("contagion", r"\b(contagion|si .{0,30}(chute|baisse|tombe|s effondre)|effet domino|transmet|expose|exposition)"),
@@ -532,7 +540,7 @@ INTENTIONS = [   # (module, motif) — l'ordre compte : le premier qui correspon
     ("liquidite", r"\b(liquidit|revendre|vendre|sortir|seances?|séances?|combien de temps|facile a vendre)"),
     ("dividende", r"\b(dividende|coupon|distribu|rendement|dpa|assemblee|assemblée|verse|versé)"),
     ("cours", r"\b(cours|prix|cote|vaut|bougie|evolution|évolution|performance|graphique)"),
-    ("macro", r"\b(inflation|chomage|chômage|pib|bct|banque centrale|taux directeur|tmm|budget|dette publique|exportation|importation|tourisme|dinar|devise|croissance economique|croissance économique|reserves|réserves|bitcoin|tunindex .{0,10}20\d\d|economie|économie|macro)"),
+    ("macro", _MACRO),
     ("synthese", r"\b(parle|presente|présente|analyse|que penses|avis|resume|résume|fiche|360|tout sur|bonne action|interessant|intéressant)"),
 ]
 
@@ -848,7 +856,9 @@ def api_chat(question: str = Body(..., embed=True), focus: str | None = Body(Non
     q = pivot(q0, lang)                                # mots-clés français ajoutés pour le routage
     isin = resoudre(q)
     cite = bool(isin)
-    if not isin and focus and re.search(_PRONOMS, q0.lower()):
+    macro_q = re.search(_MACRO, " " + q.lower().replace("'", " ").replace("’", " ") + " ")
+    # « s'est-il renforcé » contient « il » : une question d'économie ne reprend pas la société en cours
+    if not isin and focus and not macro_q and re.search(_PRONOMS, q0.lower()):
         isin = focus                                   # « et son dividende ? » : on reste sur la société en cours
     mod = intention(q, isin)
     plusieurs = resoudre_tous(q)
