@@ -6,8 +6,8 @@
   const STATUT = {now: 'en cours', current: 'en cours', unknown: 'inconnu', ended: 'terminé'};
   const TYPE = {listed: 'Société cotée', company: 'Société', person: 'Personne', fund: "Fonds d'investissement",
                 issuer: 'Émetteur (non coté)', delisted: 'Société radiée', state: "L'État"};
-  const nb = (v, d = 2) => v == null || v === '' || isNaN(+v) ? '—' : (+v).toLocaleString('fr-FR', {maximumFractionDigits: d});
-  const sgn = (v, d = 2) => v == null || isNaN(+v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(+v).toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d}) + ' %';
+  const nb = (v, d = 2) => v == null || v === '' || isNaN(+v) ? '—' : (+v).toLocaleString((window.IQ_LOC||'fr-FR'), {maximumFractionDigits: d});
+  const sgn = (v, d = 2) => v == null || isNaN(+v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(+v).toLocaleString((window.IQ_LOC||'fr-FR'), {minimumFractionDigits: d, maximumFractionDigits: d}) + ' %';
   const dtf = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
   let etat = {};
 
@@ -73,13 +73,13 @@
 
   /* ---------- onglets ---------- */
   function onglet(t, push = true) {
-    $$('.ac-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    $$('.ac-tabs button[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
     $$('.ac-pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
     if (push) history.replaceState(null, '', location.pathname + location.search + '#' + t);
     if (t === 'chocs' && !chocs.charge) chocs.charger();
     if (t === 'assistant' && !chat.charge) chat.init();
   }
-  $$('.ac-tabs button').forEach(b => b.addEventListener('click', () => onglet(b.dataset.t)));
+  $$('.ac-tabs button[data-t]').forEach(b => b.addEventListener('click', () => onglet(b.dataset.t)));
 
   /* ---------- fiche ---------- */
   const ficheBox = suggest($('#ficheSugg'), r => fiche(r.id));
@@ -118,7 +118,7 @@
          <div class="meta">${esc(s.cause_txt || s.cause || '')}${s.summary ? ' — ' + esc(s.summary) : ''}${preuves(s.evidence)}</div></li>`).join('')}</ul></div>`);
       if (e.dividendes && e.dividendes.length) cote.push(`<div class="panel ac-card"><h3>Dividendes</h3><table class="ac-tbl"><tr><th>Détachement</th><th style="text-align:right">DT / action</th></tr>${e.dividendes.map(d =>
         `<tr><td>${dtf(d.ex_date)}</td><td class="num">${nb(d.amount_tnd_per_share, 3)}</td></tr>`).join('')}</table>
-        <a class="note" href="/dividendes" style="display:inline-block;margin:10px 0;color:var(--accent2)">Prévoir le prochain dividende →</a></div>`);
+        <a class="note" href="/dividendes?isin=${encodeURIComponent(id)}" style="display:inline-block;margin:10px 0;color:var(--accent2)">Prévoir le prochain dividende →</a></div>`);
       if (e.publications && e.publications.recent) cote.push(`<div class="panel ac-card"><h3>Publications officielles</h3><ul class="ac-rows">${e.publications.recent.slice(0, 5).map(p =>
         `<li><div class="who" style="font-size:13.5px">${esc(p.title || p.what)}</div><div class="val" style="font-size:12px">${dtf(p.published)}</div></li>`).join('')}</ul></div>`);
       if (g && g.members && g.members.length > 1) cote.push(`<div class="panel ac-card"><h3>Groupe ${esc(g.top)} <span class="n">${g.n_members}</span></h3><ul class="ac-rows">${g.members.slice(0, 14).map(m =>
@@ -128,7 +128,7 @@
       zone.innerHTML = `
         <div class="panel ac-head"><div><span class="tag"><i></i>${esc(TYPE[o.kind] || o.kind)}${o.sector ? ' · ' + esc(o.sector) : ''}</span>
           <h2>${esc(o.name)}</h2><div class="sub">${[o.ticker && 'Mnémonique ' + esc(o.ticker), o.registry_name && esc(o.registry_name), o.registry_id && 'RNE ' + esc(o.registry_id), o.created && 'créée en ' + esc(o.created)].filter(Boolean).join(' · ')}</div></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">${o.kind === 'listed' ? `<button class="btn btn-ghost btn-sm" data-go="contagion">Si elle chute, qui suit ?</button><a class="btn btn-ghost btn-sm" href="/marche">Voir le cours</a>` : ''}<button class="btn btn-ghost btn-sm" data-go="liens">Lien avec…</button></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">${o.kind === 'listed' ? `<button class="btn btn-ghost btn-sm" data-go="contagion">Si elle chute, qui suit ?</button><a class="btn btn-solid btn-sm" href="/action/${encodeURIComponent(id)}">Fiche 360°</a><button class="btn btn-ghost btn-sm" data-ask="Qui contrôle ${esc(o.name)} et qui est exposé si elle chute ?">Demander à l'assistant</button>` : ''}<button class="btn btn-ghost btn-sm" data-go="liens">Lien avec…</button></div></div>
         <div class="ac-kpis">${kpis.map(([a, b, c]) => `<div class="ac-kpi"><small>${a}</small><strong>${b}</strong>${c ? `<small style="margin:4px 0 0">${c}</small>` : ''}</div>`).join('')}</div>
         <div class="ac-grid"><div>${e.rubriques.map(rubrique).join('') || '<div class="panel empty"><b>Aucun lien connu</b></div>'}</div><div>${cote.join('')}</div></div>`;
       zone.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
@@ -235,7 +235,7 @@
             <td class="num ${s.direction === 'up' ? 'up' : 'down'}">${sgn(+s.move * 100)}</td><td>${esc(s.cause_txt || s.cause || '—')}</td>
             <td style="max-width:520px">${esc(s.summary || '')}${s.quote ? `<div class="ac-ev">« ${esc(s.quote.slice(0, 200))} »${s.doc_date ? ' · ' + dtf(s.doc_date) : ''}${s.verified === '1' ? ' · citation vérifiée' : ''}</div>` : ''}</td></tr>`).join('')
             || '<tr><td colspan="5">Aucun choc pour ces filtres.</td></tr>');
-        $('#chocN').textContent = `${r.total.toLocaleString('fr-FR')} chocs · ${r.total ? chocs.off + 1 : 0}–${Math.min(r.total, chocs.off + chocs.lim)}`;
+        $('#chocN').textContent = `${r.total.toLocaleString((window.IQ_LOC||'fr-FR'))} chocs · ${r.total ? chocs.off + 1 : 0}–${Math.min(r.total, chocs.off + chocs.lim)}`;
         $('#chocPrev').disabled = chocs.off === 0; $('#chocNext').disabled = chocs.off + chocs.lim >= r.total;
       } catch (err) { tbl.innerHTML = `<tr><td>${esc(err.message)}</td></tr>`; }
     }};

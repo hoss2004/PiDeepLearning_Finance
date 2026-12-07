@@ -109,7 +109,7 @@
     const amounts = new Map();
     const getAction = isin => actions.find(action => action.isin === isin);
     const fmt = (value, digits = 1) => value == null || !Number.isFinite(Number(value))
-      ? '—' : Number(value).toLocaleString('fr-FR', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+      ? '—' : Number(value).toLocaleString((window.IQ_LOC||'fr-FR'), {minimumFractionDigits: digits, maximumFractionDigits: digits});
     const fmtPct = value => `${fmt(value)} %`;
     const fmtTnd = (value, digits = 2) => value == null ? '—' : `${fmt(value, digits)} DT`;
     const regimeName = value => ({
@@ -161,7 +161,7 @@
         const data = await response.json();
         if (!response.ok) throw new Error(data.detail || 'Impossible de charger les actions.');
         actions = data.actions;
-        const modelDate = new Date(`${data.as_of_date}T00:00:00`).toLocaleDateString('fr-FR');
+        const modelDate = new Date(`${data.as_of_date}T00:00:00`).toLocaleDateString((window.IQ_LOC||'fr-FR'));
         $('#liqDate', root).textContent = modelDate;
         const footerDate = $('#dateCours');
         if (footerDate) footerDate.textContent = modelDate;
@@ -226,7 +226,7 @@
         <div class="liq-kpis">${bars}</div>
         <div class="liq-bottleneck"><small>Position la plus lente</small><b>${bottleneck ? `${esc(bottleneck.name)} (${esc(bottleneck.ticker)})` : '—'}</b><span>Délai prudent estimé : ${bottleneck ? (bottleneck.sessions_p90 == null ? 'au-delà de l’horizon estimé' : `${fmt(bottleneck.sessions_p90, 0)} séances`) : '—'}</span></div>
         <div class="liq-result-list">${positions}</div>
-        <p class="liq-context">${contextText ? `${esc(contextText)} · ` : ''}Contexte de marché au ${new Date(`${data.as_of_date}T00:00:00`).toLocaleDateString('fr-FR')}.</p>
+        <p class="liq-context">${contextText ? `${esc(contextText)} · ` : ''}Contexte de marché au ${new Date(`${data.as_of_date}T00:00:00`).toLocaleDateString((window.IQ_LOC||'fr-FR'))}.</p>
         <p class="liq-disclaimer">Les estimations dépendent du montant et du plafond choisis; elles ne constituent ni une promesse d’exécution ni un conseil en investissement.</p>
         <section class="liq-ai" aria-labelledby="liqAiTitle">
           <div class="liq-ai-heading"><div><span class="eyebrow">Interprétation assistée</span><h3 id="liqAiTitle">Analyse IA du portefeuille</h3></div>
@@ -284,7 +284,7 @@
 
       reportEl.innerHTML = `
         <div class="liq-ai-report-head"><span class="liq-ai-model">Rapport généré avec ${esc(modelName)}</span>
-          <small>Données du ${new Date(`${report.as_of_date}T00:00:00`).toLocaleDateString('fr-FR')}</small></div>
+          <small>Données du ${new Date(`${report.as_of_date}T00:00:00`).toLocaleDateString((window.IQ_LOC||'fr-FR'))}</small></div>
         <div class="liq-ai-overview">
           <div><small>Montant analysé</small><b>${fmtTnd(report.portfolio_total_tnd)}</b></div>
           <div><small>Part maximale du volume quotidien</small><b>${fmtPct(report.participation_cap_pct)}</b></div>

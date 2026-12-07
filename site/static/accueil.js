@@ -4,7 +4,7 @@
 
   /* ---------- Recherche du hero : ouvre la page Dividendes sur l'action ---------- */
   $('#heroSearch').innerHTML = htmlRecherche(innerWidth < 900 ? 'BNA, SFBT, Amen Bank…' : undefined);
-  recherche($('#heroSearch .search'), isin => { location.href = `/dividendes?isin=${encodeURIComponent(isin)}`; });
+  recherche($('#heroSearch .search'), isin => { location.href = `/action/${encodeURIComponent(isin)}`; });
   const hv = $('#heroVideo'); hv.addEventListener('loadeddata', () => hv.classList.add('ok'));
   if (hv.readyState >= 2) hv.classList.add('ok');
 
@@ -35,9 +35,9 @@
     $('#sActions').textContent = M.nb_actions_cotees; $('#sPrev').textContent = M.nb_previsions;
     $('#nbPrev').textContent = M.nb_previsions; $('#exPrevu').textContent = `l'exercice ${M.exercice_prevu}`;
     const pop = ['BNA', 'SFBT', 'AMEN BANK', 'BIAT', 'CIL', 'POULINA GP HOLDING'];
-    $('#heroChips').innerHTML = M.actions.filter(a => pop.includes(a.nom)).map(a => `<a class="chip" href="/dividendes?isin=${a.isin}">${esc(a.nom)}</a>`).join('');
+    $('#heroChips').innerHTML = M.actions.filter(a => pop.includes(a.nom)).map(a => `<a class="chip" href="/action/${a.isin}">${esc(a.nom)}</a>`).join('');
     const top = M.actions.filter(a => a.rendement != null && a.dividende_prevu > 0).slice(0, 14);
-    const carte = a => `<a class="tick" href="/dividendes?isin=${a.isin}"><span class="t1"><span>${esc(a.nom)}</span><span class="pill ${a.tendance}">${a.tendance}</span></span>
+    const carte = a => `<a class="tick" href="/action/${a.isin}"><span class="t1"><span>${esc(a.nom)}</span><span class="pill ${a.tendance}">${a.tendance}</span></span>
       <span class="t2 num">${pct(a.rendement)}</span><span class="t3 num">${fr(a.dernier_dividende)} → ${fr(a.dividende_prevu)} DT · confiance ${Math.round((a.confiance || 0) * 100)} %</span></a>`;
     $('#marquee').innerHTML = top.map(carte).join('') + top.map(carte).join('');   // deux fois : boucle sans couture
     if (anim.actif) {
@@ -116,7 +116,7 @@
          onComplete: () => $$('.io-card').forEach((c, i) => flotte.push(G.to(c, {y: i % 2 ? 10 : -10, duration: 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut'})))}, .15)
       // 2. Elles se remplissent : dividende qui compte, courbe, anneau, barres.
       .to(val, {v: cible, duration: 1.4, ease: 'power2.out',
-        onUpdate: () => { $('#ioVal').textContent = val.v.toLocaleString('fr-FR', {minimumFractionDigits: 3, maximumFractionDigits: 3}); }}, .6)
+        onUpdate: () => { const e = $('#ioVal'); if (e) e.textContent = val.v.toLocaleString((window.IQ_LOC||'fr-FR'), {minimumFractionDigits: 3, maximumFractionDigits: 3}); }}, .6)
       .fromTo(spark, {strokeDasharray: SL, strokeDashoffset: SL}, {strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut'}, .7)
       .to('#ioArcs circle', {attr: {'stroke-dasharray': (i, el) => `${el.dataset.l} ${C}`}, duration: 1.1, stagger: .1, ease: 'power2.out'}, .8)
       .from('#ioBars span', {scaleY: 0, duration: .8, stagger: .08, ease: 'back.out(2)'}, .9)

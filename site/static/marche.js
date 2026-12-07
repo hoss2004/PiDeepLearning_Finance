@@ -18,7 +18,7 @@
     timeScale: {borderColor: 'rgba(255,255,255,.1)', rightOffset: 4, barSpacing: 8},
     crosshair: {mode: LW.CrosshairMode.Normal, vertLine: {color: 'rgba(185,166,255,.5)', labelBackgroundColor: '#8b6cff'},
                 horzLine: {color: 'rgba(185,166,255,.5)', labelBackgroundColor: '#8b6cff'}},
-    localization: {locale: 'fr-FR', priceFormatter: p => p.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 3})},
+    localization: {locale: (window.IQ_LOC||'fr-FR'), priceFormatter: p => p.toLocaleString((window.IQ_LOC||'fr-FR'), {minimumFractionDigits: 2, maximumFractionDigits: 3})},
   });
   const bougies = chart.addCandlestickSeries({upColor: VERT, downColor: ROUGE, borderUpColor: VERT, borderDownColor: ROUGE, wickUpColor: VERT, wickDownColor: ROUGE});
   const ligne = chart.addLineSeries({color: '#b9a6ff', lineWidth: 2, lineStyle: LW.LineStyle.Dashed, priceLineVisible: false});
@@ -70,7 +70,7 @@
     const v = p && p.seriesData && p.seriesData.get(vol);
     const c = b.close >= b.open ? 'up' : 'down', f = x => fr(x, x >= 1000 ? 2 : 3);
     $('#ohlc').innerHTML = `<span>${esc(b.time)}</span><span>O <b class="${c}">${f(b.open)}</b></span><span>H <b class="${c}">${f(b.high)}</b></span>
-      <span>B <b class="${c}">${f(b.low)}</b></span><span>C <b class="${c}">${f(b.close)}</b></span>${v ? `<span>Vol <b>${Math.round(v.value).toLocaleString('fr-FR')}</b></span>` : ''}`;
+      <span>B <b class="${c}">${f(b.low)}</b></span><span>C <b class="${c}">${f(b.close)}</b></span>${v ? `<span>Vol <b>${Math.round(v.value).toLocaleString((window.IQ_LOC||'fr-FR'))}</b></span>` : ''}`;
   }
   chart.subscribeCrosshairMove(legende);
 
@@ -79,7 +79,7 @@
     const s = D.stats || {}, lc = (D.clotures || []).slice(-1)[0];
     const dernier = lc && (!s.date || lc.time > s.date.split('/').reverse().join('-')) ? lc.value : s.dernier;
     $('#cNom').textContent = D.nom;
-    $('#cSub').textContent = D.mnemo ? `${D.mnemo} · ${D.isin || ''} · ${s.nb ? `${s.nb.toLocaleString('fr-FR')} séances depuis ${s.debut}` : ''}` : `Indice · ${s.nb.toLocaleString('fr-FR')} séances depuis ${s.debut}`;
+    $('#cSub').textContent = D.mnemo ? `${D.mnemo} · ${D.isin || ''} · ${s.nb ? `${s.nb.toLocaleString((window.IQ_LOC||'fr-FR'))} séances depuis ${s.debut}` : ''}` : `Indice · ${s.nb.toLocaleString((window.IQ_LOC||'fr-FR'))} séances depuis ${s.debut}`;
     $('#cPrix').textContent = fr(dernier, dernier >= 1000 ? 2 : 3);
     const vj = s.variation_jour, viaPanel = dernier !== s.dernier;
     $('#cVar').className = 'num ' + (viaPanel || vj == null ? '' : vj >= 0 ? 'up' : 'down');
@@ -90,7 +90,7 @@
     $('#cStats').innerHTML = [
       cell('Plus haut 1 an', fr(s.haut_an, 2)), cell('Plus bas 1 an', fr(s.bas_an, 2)),
       cell('Variation 1 an', s.variation_an == null ? '—' : (s.variation_an >= 0 ? '+' : '') + pct(s.variation_an), s.variation_an >= 0 ? 'up' : 'down'),
-      cell('Volatilité annuelle', pct(s.volatilite)), cell('Volume moyen', s.volume_moyen == null ? '—' : Math.round(s.volume_moyen).toLocaleString('fr-FR')),
+      cell('Volatilité annuelle', pct(s.volatilite)), cell('Volume moyen', s.volume_moyen == null ? '—' : Math.round(s.volume_moyen).toLocaleString((window.IQ_LOC||'fr-FR'))),
       D.mnemo ? cell('Liquidité', liq == null ? '—' : `${liq}/100`) : ''].join('');
     $('#cNotes').innerHTML = (D.notes || []).map(n => `<p class="note warn" style="margin-top:10px">${esc(n)}</p>`).join('');
     const dv = D.dividende;
@@ -98,7 +98,7 @@
       <div class="mk-divcard"><div><small>Dividende prévu · exercice ${dv.exercice}</small>
         <b class="num">${fr(dv.prevu)} DT</b><span class="pill ${dv.tendance}">${esc(dv.tendance)}</span>
         <span class="note">dernier voté ${fr(dv.dernier)} DT${dernier ? ` · rendement ${pct(dv.prevu / dernier)}` : ''}</span></div>
-        <div class="actions-row"><a class="btn btn-solid btn-sm" href="/dividendes?isin=${D.isin}">Voir la prévision</a>
+        <div class="actions-row"><a class="btn btn-solid btn-sm" href="/action/${D.isin}">Fiche 360°</a><a class="btn btn-ghost btn-sm" href="/dividendes?isin=${D.isin}">Prévision du dividende</a>
         <button class="btn btn-ghost btn-sm" id="cAdd" type="button">${panier.contient(D.isin) ? icon.check + ' Dans ma sélection' : icon.plus + ' Ajouter au portefeuille'}</button></div></div>`
       : (D.mnemo ? '<p class="note" style="margin-top:12px">Pas de dividende prévu pour cette action (aucun dividende récent).</p>' : '');
     $('#cAdd')?.addEventListener('click', () => { panier.basculer(D.isin, D.nom); entete(D); });

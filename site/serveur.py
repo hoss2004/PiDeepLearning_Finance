@@ -23,6 +23,24 @@ from fastapi.staticfiles import StaticFiles
 
 warnings.filterwarnings("ignore")
 ICI = Path(__file__).resolve().parent
+
+
+def _charger_env():
+    """Lit site/.env puis .env à la racine (clés NOM=valeur) sans écraser l'environnement.
+    Les clés (GEMINI_API_KEY…) restent hors du code et hors de git (.env est dans .gitignore)."""
+    import os
+    for f in (ICI / ".env", ICI.parent / ".env"):
+        if not f.exists():
+            continue
+        for ligne in f.read_text(encoding="utf-8-sig").splitlines():
+            ligne = ligne.strip()
+            if not ligne or ligne.startswith("#") or "=" not in ligne:
+                continue
+            k, v = ligne.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_charger_env()
 sys.path.insert(0, str(ICI.parent / "demo"))
 import moteur as m  # noqa: E402
 import portefeuille_llm as pl  # noqa: E402
@@ -33,6 +51,7 @@ import macro_router  # noqa: E402
 import liquidite_router  # noqa: E402
 import ownership_router  # noqa: E402  (module 3 : contagion par l'actionnariat)
 import documents_router  # noqa: E402  (module 1 : lire les rapports trimestriels)
+import hub_router  # noqa: E402  (hub : relie les modules + assistant unique)
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -47,6 +66,7 @@ app.include_router(macro_router.router)
 app.include_router(liquidite_router.router)
 app.include_router(ownership_router.router)
 app.include_router(documents_router.router)
+app.include_router(hub_router.router)
 
 
 # --------------------------------------------------------------------------- #
@@ -531,7 +551,9 @@ def page_marche():
 
 @app.get("/assistant")
 def page_assistant():
-    return _page("assistant.html")
+    """L'assistant est désormais unique et présent sur toutes les pages : on l'ouvre sur l'accueil."""
+    from fastapi.responses import RedirectResponse
+    return RedirectResponse("/?chat=1")
 
 
 @app.get("/module/{n}")
@@ -549,6 +571,11 @@ def page_risk():
 @app.get("/macro")
 def page_macro():
     return _page("macro.html")
+
+
+@app.get("/action/{isin}")
+def page_action(isin: str):
+    return _page("action.html")
 
 
 @app.get("/actionnariat")

@@ -104,17 +104,19 @@ def api_liquidite_analyser_ia(payload: dict[str, Any] = Body(...)):
         from openai import APIConnectionError, APIStatusError, APITimeoutError
 
         from liquidite_ai.llm_analyst import analyze
-        from liquidite_ai.llm_client import BudgetExceeded, CallBudget, LLMAuthError
+        from liquidite_ai.llm_client import BudgetExceeded, CallBudget, LLMAuthError, get_api_key
     except ImportError as exc:
         raise HTTPException(
             status_code=503,
             detail="L'analyse IA est indisponible : installez les dépendances du module.",
         ) from exc
 
+    # Gemini si une clé est configurée (site/.env), sinon le modèle local Ollama.
+    prov = "gemini" if get_api_key("gemini") else "ollama"
     try:
         result = analyze(
             {"holdings": holdings, "participation_cap": cap},
-            provider="ollama",
+            provider=prov,
             budget=CallBudget(max_calls=2),
         )
     except APITimeoutError as exc:
@@ -144,7 +146,9 @@ def api_liquidite_analyser_ia(payload: dict[str, Any] = Body(...)):
     except RuntimeError as exc:
         raise HTTPException(
             status_code=502,
-            detail="Ollama n'a pas pu produire l'analyse. Vérifiez le modèle local puis réessayez.",
+            detail=("Gemini n'a pas pu produire l'analyse. Réessayez dans quelques instants."
+                    if prov == "gemini" else
+                    "Ollama n'a pas pu produire l'analyse. Vérifiez le modèle local puis réessayez."),
         ) from exc
 
     if not result["numeric_ok"]:

@@ -1,13 +1,15 @@
 /* InvestIQ — code partagé : en-tête, pied de page, recherche, sélection, animations GSAP */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const fr = (v, d = 3) => v == null ? '—' : v.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
-  const pct = (v, d = 1) => v == null ? '—' : (v * 100).toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d}) + ' %';
-  const dt = v => v == null ? '—' : Math.round(v).toLocaleString('fr-FR') + ' DT';
+  const fr = (v, d = 3) => v == null ? '—' : v.toLocaleString((window.IQ_LOC||'fr-FR'), {minimumFractionDigits: d, maximumFractionDigits: d});
+  const pct = (v, d = 1) => v == null ? '—' : (v * 100).toLocaleString((window.IQ_LOC||'fr-FR'), {minimumFractionDigits: d, maximumFractionDigits: d}) + ' %';
+  const dt = v => v == null ? '—' : Math.round(v).toLocaleString((window.IQ_LOC||'fr-FR')) + ' DT';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const G = window.gsap || null;
+  const I18N = window.IQ_I18N || {langue: 'fr', LANGS: {}, t: x => x, changer() {}};
+  const t = I18N.t;
   if (G && window.ScrollTrigger) G.registerPlugin(ScrollTrigger);
 
   const icon = {
@@ -77,7 +79,7 @@
      apporte: ['Savoir si une action est conforme, avec la raison', 'Le montant de dividende à purifier', 'Exclure ces actions du portefeuille en un clic'],
      nourrit: [7]},
     {n: 9, pilier: 'Conseiller', titre: 'Conseiller conversationnel en derja', court: 'Poser une question',
-     etat: 'part', etat_txt: 'RAG en français en ligne', lien: '/assistant',
+     etat: 'ok', etat_txt: 'Assistant multilingue en ligne', lien: '/?chat=1',
      objectif: 'Atteindre au moins 80 % de bonnes réponses sur 50 questions en derja, en moins de 5 secondes, d\'ici mai 2027.',
      modeles: ['Whisper pour la parole en derja', 'TunBERT ou AraBERT pour comprendre l\'intention', 'LLM avec RAG ancré dans les sorties des autres modules', 'Synthèse vocale en arabe'],
      apporte: ['Poser une question avec vos mots', 'Une réponse qui cite le bulletin officiel'],
@@ -113,9 +115,8 @@
   }
 
   /* ---------------- En-tête et pied de page ---------------- */
-  const PAGES = [['/', 'Accueil'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
-                 ['/marche', 'Marché'], ['/documents', 'Rapports'], ['/module/2', 'Liquidité'], ['/actionnariat', 'Actionnariat'], ['/assistant', 'Assistant'],
-                 ['/risk', 'Risque IA'], ['/macro', 'Macro BCT'], ['/#plateforme', 'Modules']];
+  const PAGES = [['/', 'Accueil'], ['/marche', 'Marché'], ['/dividendes', 'Dividendes'], ['/portefeuille', 'Portefeuille'],
+                 ['/documents', 'Rapports'], ['/actionnariat', 'Actionnariat'], ['/macro', 'Économie'], ['/#plateforme', 'Modules']];
   function entete() {
     const h = $('#header'); if (!h) return;
     const ici = location.pathname.replace(/\/$/, '') || '/';
@@ -123,27 +124,36 @@
     h.innerHTML = `
       <a href="/" class="logo" aria-label="InvestIQ, accueil">${logo} InvestIQ</a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        ${PAGES.map(([u, t, m]) => `<a href="${u}" class="${u === ici || (u.startsWith('/#') && ici.startsWith('/module') && ici !== '/module/2') ? 'on' : ''}">${t}${m ? `<span class="m">${m}</span>` : ''}</a>`).join('')}
+        ${PAGES.map(([u, t, m]) => `<a href="${u}" class="${u === ici || (u.startsWith('/#') && (ici.startsWith('/module') || ici === '/risk')) || (u === '/marche' && ici.startsWith('/action/')) ? 'on' : ''}">${t}${m ? `<span class="m">${m}</span>` : ''}</a>`).join('')}
       </nav>
       <div class="cta">
         <a href="/portefeuille" class="btn btn-ghost btn-sm panier-btn" style="display:none" aria-label="Ma sélection">Sélection <span class="n" id="panierN">0</span></a>
-        <a href="/dividendes" class="btn btn-solid btn-sm">Prévoir un dividende</a>
+        <div class="lang-sw" role="group" aria-label="Langue">${Object.entries(I18N.LANGS).map(([k, v]) => `<button type="button" data-lang="${k}" lang="${k}" class="${k === I18N.langue ? 'on' : ''}" title="${v.nom}" data-noi18n>${v.c}</button>`).join('')}</div>
+        <button type="button" class="btn btn-solid btn-sm" id="hdrAsk">${icon.chat} Demander</button>
         <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>`;
     majPanier();
+    $('#hdrAsk').addEventListener('click', () => IQ.chat && IQ.chat.ouvrir());
+    $$('.lang-sw button', h).forEach(b => b.addEventListener('click', () => I18N.changer(b.dataset.lang)));
     $('#burger').addEventListener('click', () => { const o = document.body.classList.toggle('menu'); $('#burger').setAttribute('aria-expanded', o); });
     addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('menu'); });
     if (document.body.dataset.page === 'accueil') {
       const f = () => h.classList.toggle('scrolled', scrollY > 40); f(); addEventListener('scroll', f, {passive: true});
     }
+    /* Barre de lecture : montre où l'on en est dans la page */
+    const barre = document.createElement('div'); barre.className = 'read-bar'; barre.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(barre);
+    const lu = () => { const max = document.documentElement.scrollHeight - innerHeight;
+      barre.style.setProperty('--lu', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0); };
+    lu(); addEventListener('scroll', lu, {passive: true}); addEventListener('resize', lu);
   }
   function pied() {
     const f = $('#footer'); if (!f) return;
     f.innerHTML = `<div class="wrap"><div class="cols">
       <div><a href="/" class="logo">${logo} InvestIQ</a><p style="margin-top:14px;max-width:30ch;color:var(--muted)">Comprendre la Bourse de Tunis avant d'investir. Projet Smart Investment.</p></div>
-      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/assistant">Interroger l'assistant</a></li><li><a href="/macro">Analyser la macro (BCT)</a></li><li><a href="/actionnariat">Explorer l'actionnariat</a></li><li><a href="/documents">Comprendre un rapport</a></li></ul></div>
+      <div><h5>En ligne</h5><ul><li><a href="/dividendes">Prévoir un dividende</a></li><li><a href="/portefeuille">Construire un portefeuille</a></li><li><a href="/marche">Suivre le marché</a></li><li><a href="/marche">Fiches 360° des actions</a></li><li><a href="/macro">Analyser la macro (BCT)</a></li><li><a href="/actionnariat">Explorer l'actionnariat</a></li><li><a href="/documents">Comprendre un rapport</a></li></ul></div>
       <div><h5>Modules</h5><ul>${MODULES.slice(0, 5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
       <div><h5>&nbsp;</h5><ul>${MODULES.slice(5).map(m => `<li><a href="${lienModule(m)}">${esc(m.court)}</a></li>`).join('')}</ul></div>
     </div><div class="base"><span>InvestIQ informe, il ne conseille pas. La décision d'investir vous appartient.</span><span>Sources : BVMT · CMF · BCT · cours au <span id="dateCours">31/12/2025</span></span></div></div>`;
@@ -226,7 +236,7 @@
     /* Compteurs : data-to="1727" data-dec="1" */
     compteurs(scope = document) {
       $$('[data-to]', scope).forEach(el => {
-        const fin = +el.dataset.to, dec = +(el.dataset.dec || 0), fmt = v => v.toLocaleString('fr-FR', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+        const fin = +el.dataset.to, dec = +(el.dataset.dec || 0), fmt = v => v.toLocaleString((window.IQ_LOC||'fr-FR'), {minimumFractionDigits: dec, maximumFractionDigits: dec});
         if (!anim.actif || !window.ScrollTrigger) { el.textContent = fmt(fin); return; }
         const o = {v: 0}; el.textContent = fmt(0);
         G.to(o, {v: fin, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v); },
@@ -268,10 +278,11 @@
     document.documentElement.classList.add('js');
     entete(); pied(); anim.transitions();
     if (document.body.dataset.page !== 'module') marche().catch(() => {});
+    const sc = document.createElement('script'); sc.src = '/static/chat.js?v=7'; sc.defer = true; document.body.appendChild(sc);
     document.addEventListener('DOMContentLoaded', () => {});
   }
 
   window.IQ = {$, $$, fr, pct, dt, esc, norm, icon, MODULES, lienModule, panier, toast, marche, recherche, htmlRecherche,
-               lireFlux, post, anim, reduit, G};
+               lireFlux, post, anim, reduit, G, t, langue: I18N.langue, i18n: I18N};
   init();
 })();

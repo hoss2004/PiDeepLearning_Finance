@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche 360° — InvestIQ</title>
+<meta name="description" content="Une action de la Bourse de Tunis vue par tous les modules d'InvestIQ : cours, dividende prévu, temps pour revendre, risque IA, actionnariat, contagion et chocs de cours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4' height='9' rx='2' fill='%238b6cff'/%3E%3Crect x='10' y='7' width='4' height='14' rx='2' fill='%23b9a6ff'/%3E%3Crect x='17' y='3' width='4' height='18' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/iq.css?v=17">
+<style>
+  .fx-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+  .fx-id{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .fx-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .fx-price b{font-size:clamp(40px,5vw,64px);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .fx-price span{font-size:15px}
+  .fx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .fx-mods{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+  .fx-mods span{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+  .fx-mods span.on{border-color:rgba(139,108,255,.55);color:#fff;background:var(--accent-soft)}
+  .fx-verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:22px}
+  .fx-v{position:relative;padding:14px 16px 14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--fg2);overflow:hidden}
+  .fx-v::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+  .fx-v.up::before{background:var(--up)}.fx-v.down::before{background:var(--down)}.fx-v.warn::before{background:var(--warn)}
+  .fx-v small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .fx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:16px}
+  .fx-c{padding:20px;display:flex;flex-direction:column;min-width:0}
+  .fx-c h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:8px}
+  .fx-c h3 i{font-style:normal;color:var(--accent2)}
+  .fx-c h3 a{margin-left:auto;letter-spacing:0;text-transform:none;font-size:12px;color:var(--accent2)}
+  .fx-c h3 a:hover{color:#fff}
+  .fx-c .big{font-size:30px;font-weight:500;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+  .fx-c .ask{margin-top:auto;padding-top:14px;font-size:12.5px;color:var(--accent2);text-align:left}
+  .fx-c .ask:hover{color:#fff}
+  .s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+  @media (max-width:980px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.fx-head{grid-template-columns:1fr}}
+  #fxChart{height:320px;margin-top:12px}
+  .fx-bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:16px}
+  .fx-bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px;color:var(--muted)}
+  .fx-bars i{width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:rgba(255,255,255,.14);position:relative}
+  .fx-bars i.prev{background:linear-gradient(180deg,var(--accent2),var(--accent))}
+  .fx-bars i em{position:absolute;left:0;right:0;border:1px dashed rgba(185,166,255,.5);border-radius:6px}
+  .fx-bars b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+  .fx-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .fx-row:last-child{border-bottom:0}
+  .fx-row span{flex:1;min-width:0;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fx-row b{font-weight:600;font-variant-numeric:tabular-nums}
+  .fx-row small{color:var(--dim);font-size:11.5px}
+  a.fx-row:hover span{color:#fff}
+  .fx-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.06);flex:0 0 32%;overflow:hidden}
+  .fx-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .fx-slider{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--muted)}
+  .fx-slider input{flex:1;accent-color:var(--accent)}
+  .fx-ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .fx-ladder div{padding:10px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);text-align:center}
+  .fx-ladder small{display:block;font-size:11px;color:var(--muted)}
+  .fx-ladder b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+  .fx-gauge{display:flex;align-items:center;gap:18px;margin-top:12px}
+  .fx-gauge svg{width:130px;height:78px;flex:none}
+  .fx-net{width:100%;height:auto;margin-top:6px}
+  .fx-net text{font:500 11px var(--sans);fill:var(--fg2)}
+  .fx-net .c text{font-size:13px;font-weight:600;fill:#fff}
+  .fx-net a:hover circle{stroke:#fff}
+  .fx-net a:hover text{fill:#fff}
+  .fx-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted);margin-top:6px}
+  .fx-legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:6px}
+  .fx-shock{display:grid;grid-template-columns:90px 70px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
+  .fx-shock:last-child{border-bottom:0}
+  .fx-shock p{color:var(--fg2)}
+  .fx-askbar{display:flex;gap:10px;align-items:center;padding:16px 18px;margin-top:16px;cursor:text}
+  #fxAskT{flex:1;color:var(--muted);text-align:left}
+  .fx-skel{min-height:120px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.07),rgba(255,255,255,.03));background-size:200% 100%;animation:fxSk 1.3s infinite;margin-top:12px}
+  @keyframes fxSk{to{background-position:-200% 0}}
+</style>
+</head>
+<body data-page="action" style="background:#07060b;color:#f4f2fa">
+<div class="grain" aria-hidden="true"></div>
+<header id="header" class="header solid"></header>
+
+<main>
+<div class="page-head" style="padding-bottom:10px">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="crumbs" data-in><a href="/">Accueil</a><span>/</span><a href="/marche">Marché</a><span>/</span><span class="mod-tag"><b>360°</b>Tous les modules sur une action</span></div>
+    <div class="fx-head">
+      <div>
+        <h1 data-in id="fxNom">Chargement…</h1>
+        <div class="fx-id" data-in id="fxId"></div>
+        <div class="fx-mods" data-in id="fxMods"></div>
+      </div>
+      <div data-in>
+        <div class="fx-price"><b id="fxPrix">—</b><span id="fxVar"></span></div>
+        <p class="note" id="fxDate"></p>
+        <div class="fx-actions" id="fxActions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:18px">
+  <div class="wrap">
+    <span class="eyebrow">Ce que disent les modules, ensemble</span>
+    <div class="fx-verdict" id="fxVerdict"><div class="fx-skel"></div><div class="fx-skel"></div><div class="fx-skel"></div></div>
+
+    <div class="fx-grid">
+      <div class="panel fx-c s8" data-reveal><h3><i>▮</i>Cours<a href="/marche" id="lnMarche">Graphique complet →</a></h3><div id="fxChart"></div></div>
+      <div class="panel fx-c s4" data-reveal id="cRisque"><h3><i>▲</i>Risque IA<button class="tip" type="button" data-tip="Probabilité, calculée par le modèle de risque IA, que l'action perde plus de 5 % en 20 séances." aria-label="Aide">?</button><a href="/risk">Rapport complet →</a></h3><div class="fx-skel"></div></div>
+
+      <div class="panel fx-c s6" data-reveal id="cDiv"><h3><i>◆</i>Dividende<button class="tip" type="button" data-tip="Le TMM est le taux du marché monétaire : ce que rapporte un placement sans risque. Un rendement au-dessus du TMM rapporte plus." aria-label="Aide">?</button><a id="lnDiv" href="/dividendes">Prévision détaillée →</a></h3><div class="fx-skel"></div></div>
+      <div class="panel fx-c s6" data-reveal id="cLiq"><h3><i>≋</i>Liquidité : le temps pour revendre<button class="tip" type="button" data-tip="Une séance est un jour de bourse : « 2 séances » ≈ 2 jours ouvrés pour revendre." aria-label="Aide">?</button><a href="/module/2">Module →</a></h3><div class="fx-skel"></div></div>
+
+      <div class="panel fx-c s7" data-reveal id="cNet"><h3><i>⇄</i>Réseau et contagion<button class="tip" type="button" data-tip="Effet moyen mesuré sur les chocs passés : de combien l'autre société a bougé quand celle-ci a chuté." aria-label="Aide">?</button><a id="lnOwn" href="/actionnariat">Graphe complet →</a></h3><div class="fx-skel"></div></div>
+      <div class="panel fx-c s5" data-reveal id="cOwn"><h3><i>◎</i>Qui la détient</h3><div class="fx-skel"></div></div>
+
+      <div class="panel fx-c s12" data-reveal id="cChocs"><h3><i>⚡</i>Chocs de cours et leur cause (lue par l'IA dans les documents)</h3><div class="fx-skel"></div></div>
+    </div>
+
+    <button class="panel fx-askbar" type="button" id="fxAsk"><span class="ia-orb sm" aria-hidden="true"></span><span id="fxAskT">Posez une question sur cette action…</span><kbd class="note">Ctrl K</kbd></button>
+  </div>
+</section>
+</main>
+
+<footer id="footer" class="footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="/static/i18n-dict.js?v=5"></script>
+<script src="/static/i18n.js?v=2"></script>
+<script src="/static/commun.js?v=20"></script>
+<script src="/static/action.js?v=5"></script>
+</body>
+</html>

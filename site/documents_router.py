@@ -32,6 +32,16 @@ if str(SRC) not in sys.path:
 import disclosure_moteur as moteur  # noqa: E402
 import redaction  # noqa: E402
 
+# Sans LLM_API_KEY, on reprend la clé Gemini du site (site/.env), comme l'assistant et la liquidité.
+if not redaction.CLE and "LLM_BASE_URL" not in os.environ:
+    try:
+        from liquidite_ai.llm_client import get_api_key
+        redaction.CLE = get_api_key("gemini") or ""
+        if redaction.CLE and "LLM_MODEL" not in os.environ:
+            redaction.MODELE = "gemini-3.6-flash"   # même modèle que l'assistant du site
+    except Exception:
+        pass
+
 MODELE_DIR = Path(os.environ.get("DISCLOSURE_MODELE", ROOT / "module1_disclosure" / "modele_disclosure_reader"))
 TAILLE_MAX = 20 * 1024 * 1024          # 20 Mo : largement assez pour un rapport trimestriel
 _analyse = threading.Lock()            # une analyse à la fois (le modèle tient en mémoire une seule fois)

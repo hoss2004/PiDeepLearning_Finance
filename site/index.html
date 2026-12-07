@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/iq.css?v=12">
+<link rel="stylesheet" href="/static/iq.css?v=17">
 <script>
   /* L'ouverture se joue quand on arrive sur le site, pas quand on revient d'une autre page du site,
      ni si l'utilisateur préfère réduire les animations. */
@@ -87,6 +87,38 @@
     <div class="stat" data-h><b class="num" id="sActions">75</b> actions de la BVMT suivies</div>
     <div class="stat" data-h><b class="num">33 637</b> extraits de bulletins CMF lus par l'IA</div>
     <div class="stat" data-h><b class="num" id="sPrev">44</b> dividendes prévus jusqu'en 2030</div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE : 3 gestes, tous les modules ============ -->
+<section id="guide" class="guide">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Comment ça marche</span>
+    <h2 class="title" data-reveal style="margin-top:10px">Trois gestes, tous les modules.</h2>
+    <div class="guide-grid">
+      <a class="guide-c panel" data-reveal href="/action/TN0001100254">
+        <span class="guide-n">1</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <h3>Cherchez une action</h3>
+        <p>Sa fiche 360° réunit cours, dividende prévu, temps pour revendre, risque IA, actionnaires et contagion.</p>
+        <span class="guide-go">Ouvrir la fiche SFBT</span>
+      </a>
+      <button class="guide-c panel" data-reveal type="button" onclick="IQ.chat && IQ.chat.ouvrir()">
+        <span class="guide-n">2</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        <h3>Posez votre question</h3>
+        <p>En français, en anglais, en arabe ou en derja : l'assistant choisit le bon module et cite ses sources.</p>
+        <span class="guide-go">Parler à l'assistant</span>
+        <span class="guide-langs" data-noi18n><i>FR</i><i>EN</i><i>عربي</i><i>Derja</i></span>
+      </button>
+      <a class="guide-c panel" data-reveal href="/portefeuille">
+        <span class="guide-n">3</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>
+        <h3>Construisez et vérifiez</h3>
+        <p>Le portefeuille est contrôlé par tous les modules : liquidité, groupes cachés, contagion, risque.</p>
+        <span class="guide-go">Construire mon portefeuille →</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -203,7 +235,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="/static/commun.js?v=12"></script>
-<script src="/static/accueil.js?v=12"></script>
+<script src="/static/i18n-dict.js?v=5"></script>
+<script src="/static/i18n.js?v=2"></script>
+<script src="/static/commun.js?v=20"></script>
+<script src="/static/accueil.js?v=14"></script>
 </body>
 </html>

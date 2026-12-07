@@ -11,7 +11,7 @@
   /* ---------- Formulaire ---------- */
   $$('#profil button').forEach(b => b.addEventListener('click', () => { $$('#profil button').forEach(x => x.classList.toggle('on', x === b)); S.profil = b.dataset.p; }));
   $$('#pfHorizon button').forEach(b => b.addEventListener('click', () => { $$('#pfHorizon button').forEach(x => x.classList.toggle('on', x === b)); S.pfH = +b.dataset.h; }));
-  $('#montant').addEventListener('input', e => { const v = e.target.value.replace(/\D/g, ''); e.target.value = v ? (+v).toLocaleString('fr-FR') : ''; });
+  $('#montant').addEventListener('input', e => { const v = e.target.value.replace(/\D/g, ''); e.target.value = v ? (+v).toLocaleString((window.IQ_LOC||'fr-FR')) : ''; });
   $('#build').addEventListener('click', () => construire());
 
   function panierRendu() {
@@ -48,7 +48,7 @@
       const R = await r.json();
       if (!r.ok) { toast(R.detail); return; }
       const p = R.parametres;
-      if (p.montant) $('#montant').value = Math.round(p.montant).toLocaleString('fr-FR');
+      if (p.montant) $('#montant').value = Math.round(p.montant).toLocaleString((window.IQ_LOC||'fr-FR'));
       S.profil = p.profil; $$('#profil button').forEach(x => x.classList.toggle('on', x.dataset.p === p.profil));
       S.pfH = p.horizon >= 4 ? 5 : p.horizon >= 2 ? 3 : 1; $$('#pfHorizon button').forEach(x => x.classList.toggle('on', +x.dataset.h === S.pfH));
       S.objectif = p.objectif; S.exclSect = p.exclure_secteurs; S.exclSoc = p.exclure_societes; S.inclSoc = p.inclure_societes;
@@ -77,6 +77,28 @@
     if (innerWidth < 1080) res.scrollIntoView({behavior: IQ.reduit ? 'auto' : 'smooth'});
   }
 
+  /* Les modules se vérifient entre eux : liquidité, groupes d'actionnaires, contagion, risque IA */
+  async function controle(P) {
+    const el = $('#ctl'); if (!el) return;
+    try {
+      const r = await post('/api/hub/portefeuille/controle', {lignes: P.lignes, risque: true});
+      const C = await r.json(); if (!r.ok) throw new Error(C.detail);
+      if (S.pf !== P) return;
+      const ton = t => ({pos: 'up', neg: 'down', neu: 'warn'}[t] || 'warn');
+      const L = C.liquidite;
+      el.innerHTML = (L ? `<div class="kpi-grid" style="margin-bottom:12px">
+          <div class="kcard"><small>Revendable en 1 séance</small><b class="num">${fr(L.vendu_1, 0)} %</b></div>
+          <div class="kcard"><small>en 5 séances</small><b class="num">${fr(L.vendu_5, 0)} %</b></div>
+          <div class="kcard"><small>en 10 séances</small><b class="num">${fr(L.vendu_10, 0)} %</b></div>
+          <div class="kcard"><small>Ligne la plus lente</small><b style="font-size:15px">${esc(L.goulot || '—')}</b><div class="note">${L.goulot_seances ?? '—'} séances</div></div></div>` : '') +
+        `<ul class="ia-verdict">${C.alertes.map(a => `<li class="${ton(a.ton)}"><b>${esc(a.module)}</b>${esc(a.texte)}</li>`).join('')}</ul>
+        <div class="ia-tags" style="margin-top:10px">${P.lignes.map(l => { const x = C.lignes[l.isin] || {};
+          return `<a class="tag" href="/action/${l.isin}">${esc(l.nom)}${x.seances != null ? ` · ${x.seances} séance${x.seances > 1 ? 's' : ''}` : ''}${x.risque ? ` · risque ${({LOW: 'faible', MODERATE: 'modéré', ELEVATED: 'élevé', MEDIUM: 'moyen', HIGH: 'élevé'})[x.risque]}` : ''}${x.groupe && x.groupe !== l.nom ? ` · groupe ${esc(x.groupe)}` : ''}</a>`; }).join('')}</div>
+        <button class="btn btn-ghost btn-sm" type="button" style="margin-top:12px" data-ask="Explique-moi les risques croisés de mon portefeuille : ${esc(P.lignes.slice(0, 6).map(l => l.nom).join(', '))}">${icon.chat} En parler à l'assistant</button>`;
+      anim.entree($$('#ctl li, #ctl .kcard'), {y: 10, stagger: .05});
+    } catch (e) { el.innerHTML = `<span class="note">Contrôle croisé indisponible : ${esc(e.message || '')}</span>`; }
+  }
+
   function donut(secteurs) {
     const E = Object.entries(secteurs).sort((a, b) => b[1] - a[1]);
     const R = 74, C = 2 * Math.PI * R; let off = 0;
@@ -100,9 +122,13 @@
       <div class="pf-split">${D.svg}<div><span class="eyebrow">Diversification par secteur</span><div class="sect-leg" style="margin-top:14px">${D.leg}</div></div></div>
       <div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline"><span class="eyebrow">Répartition et ordre d'achat</span><span class="note">« Retirer » une action que vous refusez, puis recalculer</span></div>
         <div class="alloc" style="margin-top:12px">${P.lignes.map(l => `<div class="al" data-nom="${esc(l.nom)}">
-          <span title="${esc(l.secteur)}">${esc(l.nom)}</span><span class="t"><span style="width:${l.poids / maxW * 100}%"></span></span>
-          <em class="num">${pct(l.poids)}</em><em class="num inv">${l.actions.toLocaleString('fr-FR')} × ${fr(l.cours, 2)}</em>
+          <a href="/action/${l.isin}" title="${esc(l.secteur)} · fiche 360°">${esc(l.nom)}</a><span class="t"><span style="width:${l.poids / maxW * 100}%"></span></span>
+          <em class="num">${pct(l.poids)}</em><em class="num inv">${l.actions.toLocaleString((window.IQ_LOC||'fr-FR'))} × ${fr(l.cours, 2)}</em>
           <button type="button" class="keep">Retirer</button></div>`).join('')}</div></div>
+      <div class="llm-block" id="ctlBlock">
+        <div class="hd"><span class="eyebrow">Contrôle croisé des modules</span><span class="note">Liquidité · Actionnariat · Contagion · Risque IA · Dividendes</span></div>
+        <div id="ctl"><span class="note"><span class="ia-dots"><i></i><i></i><i></i></span> Les autres modules vérifient vos lignes…</span></div>
+      </div>
       <div><span class="eyebrow">Dividendes prévus de ce portefeuille</span>
         <div class="rev">${P.revenus.map(x => `<div><b class="num">${dt(x.dividendes)}</b><span style="height:${Math.max(6, Math.round(x.dividendes / maxRev * 90))}px"></span>${x.exercice}</div>`).join('')}</div>
         <p class="note">Exercice ${P.revenus[0].exercice} = dividendes votés et versés au printemps ${P.revenus[0].exercice + 1}. Trajectoire centrale de chaque action.</p></div>
@@ -131,6 +157,7 @@
         </div>
         <div id="verdict"></div>
       </div>`;
+    controle(P);
     $('#explBtn').addEventListener('click', expliquer);
     $('#veilleBtn').addEventListener('click', veille);
     $$('.al .keep').forEach(b => b.addEventListener('click', () => retirer(b.closest('.al'))));

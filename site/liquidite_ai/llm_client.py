@@ -308,19 +308,32 @@ def generate_text(
     if budget is not None:
         budget.consume(f"{provider}:{model_name}")
     if provider == "gemini":
+        global _AUTH_DISABLED
         from google.genai import types
 
         client = _get_gemini_client()
-        response = client.models.generate_content(
-            model=model_name,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=0.0,
-                max_output_tokens=max_output_tokens,
-                system_instruction=system_instruction,
-            ),
+        # Un modèle saturé (503) ou retiré ne doit pas faire échouer l'analyse : on essaie le suivant.
+        # Marge de jetons : la « réflexion » des modèles récents compte dans max_output_tokens.
+        cfg = types.GenerateContentConfig(
+            temperature=0.0,
+            max_output_tokens=max_output_tokens + 3000,
+            system_instruction=system_instruction,
         )
-        return response.text or "", f"{provider}/{model_name}"
+        last_err: Exception | None = None
+        for m in _candidate_models("gemini", model):
+            try:
+                response = client.models.generate_content(model=m, contents=prompt, config=cfg)
+                return response.text or "", f"{provider}/{m}"
+            except Exception as err:
+                last_err = err
+                msg = str(err)
+                print(f"  [llm_client] gemini/{m} failed: {msg[:110]}", flush=True)
+                if _is_fatal_auth(msg):
+                    _AUTH_DISABLED = True
+                    raise LLMAuthError(f"Fatal auth error: {err}") from err
+                if _is_dead_error(msg):
+                    _DEAD_MODELS.add(m)
+        raise RuntimeError(f"All Gemini models failed: {last_err}")
 
     client = _get_oai_client(provider)
     messages = []
