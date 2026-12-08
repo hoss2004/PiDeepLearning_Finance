@@ -27,6 +27,7 @@
       <div class="ia-msgs" id="iaMsgs" aria-live="polite"></div>
       <form class="ia-ask" id="iaForm">
         <textarea id="iaQ" rows="1" placeholder="Posez n'importe quelle question : une action, un risque, l'économie, un portefeuille…" aria-label="Votre question"></textarea>
+        <button class="ia-mic" id="iaMic" type="button" title="Dicter votre question" aria-label="Dicter votre question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button>
         <button class="ia-send" id="iaGo" type="submit" aria-label="Envoyer">${icon.arrow}</button>
       </form>
       <p class="ia-legal">InvestIQ informe, il ne conseille pas. Chaque réponse vient des modules et cite ses sources.</p>
@@ -161,12 +162,13 @@
     bulle('moi', esc(texte)).dir = 'auto'; q.value = ''; q.style.height = '';
     const b = bulle('ia', `<div class="ia-route"><span class="ia-dots"><i></i><i></i><i></i></span> Je cherche le bon module…</div><div class="ia-zone"></div><div class="ia-txt" dir="auto"></div><div class="ia-foot"></div>`);
     const zone = $('.ia-zone', b), txt = $('.ia-txt', b), foot = $('.ia-foot', b), route = $('.ia-route', b);
-    let brut = '';
+    let brut = '', repLang = IQ.langue || 'fr';
     try {
       const r = await post('/api/chat', {question: texte, focus: focus && focus.isin, langue: IQ.langue || 'fr'});
       if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.detail || 'Le serveur ne répond pas.'); }
       await lireFlux(r, e => {
         if (e.type === 'route') {
+          if (e.langue) repLang = e.langue;
           route.innerHTML = `<span class="ia-badge"><i>${ROUTE_ICO[e.module] || '•'}</i>${esc(e.module_nom)}</span>${e.nom ? `<span class="ia-badge ghost">${esc(e.nom)}</span>` : ''}${e.langue && e.langue !== (IQ.langue || 'fr') ? `<span class="ia-badge lang" data-noi18n>${{fr: 'FR', en: 'EN', ar: 'عربي', tn: 'Derja'}[e.langue] || e.langue}</span>` : ''}<span class="ia-step"><span class="ia-dots"><i></i><i></i><i></i></span></span>`;
           if (e.isin) majFocus({isin: e.isin, nom: e.nom});
           if (anime) G.from($$('.ia-badge', route), {scale: .8, autoAlpha: 0, duration: .35, stagger: .08, ease: 'back.out(2)'});
@@ -198,10 +200,76 @@
       txt.innerHTML = `<p class="ia-err">${esc(err.message || 'Le serveur ne répond pas.')}</p>`;
     } finally {
       $('.ia-caret', txt)?.remove(); $('.ia-step', route)?.remove();
+      if ('speechSynthesis' in window && brut.trim()) {
+        const cleanSpeech = brut.replace(/\*\*/g, '').replace(/\[(\d+)\]/g, '').replace(/\s+/g, ' ').trim();
+        foot.insertAdjacentHTML('afterbegin', `<button type="button" class="ia-speak" data-lang="${esc(repLang)}" data-speech="${esc(cleanSpeech)}" title="Écouter la réponse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Écouter</span></button>`);
+      }
       occupe = false; $('#iaGo').disabled = false;
       const H = ss.get('ia-hist', []); H.push({q: texte, html: b.innerHTML}); ss.set('ia-hist', H.slice(-12));
     }
   }
+
+  /* ---------- Voix : dictée (STT) & lecture audio (TTS) ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = $('#iaMic');
+  let rec = null, listening = false;
+  const VOICE_LOC = {fr: 'fr-FR', en: 'en-US', ar: 'ar-TN', tn: 'fr-FR'};
+  if (SR && micBtn) {
+    micBtn.hidden = false;
+    micBtn.addEventListener('click', () => {
+      if (listening && rec) { rec.stop(); return; }
+      if (occupe) return;
+      rec = new SR();
+      rec.lang = VOICE_LOC[IQ.langue] || 'fr-FR';
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      let finalTxt = '';
+      rec.onstart = () => { listening = true; micBtn.classList.add('on'); q.placeholder = 'Parlez maintenant…'; };
+      rec.onresult = ev => {
+        let interim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalTxt += t; else interim += t;
+        }
+        q.value = (finalTxt + interim).trim();
+        q.style.height = ''; q.style.height = Math.min(q.scrollHeight, 140) + 'px';
+      };
+      rec.onerror = ev => {
+        if (ev.error !== 'aborted') toast?.('Micro indisponible (' + ev.error + ').');
+      };
+      rec.onend = () => {
+        listening = false; micBtn.classList.remove('on');
+        q.placeholder = "Posez n'importe quelle question : une action, un risque, l'économie, un portefeuille…";
+        if (finalTxt.trim()) demander(finalTxt.trim());
+      };
+      try { rec.start(); } catch (_) { listening = false; micBtn.classList.remove('on'); }
+    });
+  }
+
+  let activeSpeakBtn = null;
+  function stopSpeech() {
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    if (activeSpeakBtn) {
+      activeSpeakBtn.classList.remove('on');
+      const sp = $('span', activeSpeakBtn); if (sp) sp.textContent = 'Écouter';
+      activeSpeakBtn = null;
+    }
+  }
+  msgs.addEventListener('click', e => {
+    const btn = e.target.closest('.ia-speak');
+    if (!btn || !('speechSynthesis' in window)) return;
+    if (btn === activeSpeakBtn) { stopSpeech(); return; }
+    stopSpeech();
+    const u = new SpeechSynthesisUtterance(btn.dataset.speech || '');
+    u.lang = VOICE_LOC[btn.dataset.lang] || 'fr-FR';
+    activeSpeakBtn = btn;
+    btn.classList.add('on');
+    const sp = $('span', btn); if (sp) sp.textContent = 'Arrêter';
+    u.onend = u.onerror = () => { if (activeSpeakBtn === btn) stopSpeech(); };
+    speechSynthesis.speak(u);
+  });
+  $('#iaClose').addEventListener('click', stopSpeech);
+  $('#iaClear').addEventListener('click', stopSpeech);
   $('#iaForm').addEventListener('submit', e => { e.preventDefault(); demander(q.value); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); demander(q.value); } });
   q.addEventListener('input', () => { q.style.height = ''; q.style.height = Math.min(q.scrollHeight, 140) + 'px'; });
