@@ -105,14 +105,54 @@ flowchart TB
   style DATA fill:#0e1726,stroke:#53657a,color:#cad5e2
 ```
 
-The diagram is **logical**: everything runs in a single Django process (`site/manage.py`): `site/investiq/urls.py` turns each router's routes into Django URLs. The data are local files under `data/`; there is no database server. Gemini is the only external service, and it is optional.
+The diagram is **logical**: everything runs in a single Django process started by `site/manage.py`. The data are local files under `data/`; there is **no database** (`DATABASES = {}`) and no user account. Gemini is the only external service, and it is optional.
 
 | Boundary | Actual responsibility |
 | :--- | :--- |
 | **Browser** | Display, translation (FR / EN / AR dictionary), theme, stock selection. No keys, no model computation. |
+| **Django project** | URLs, parameter checks, JSON and streamed responses, static files, HTML pages, model preloading at startup. |
 | **Routers (Django views)** | All computation: forecasts, optimisation, simulations, graph, PDF reading. |
 | **`hub_router`** | Understands the question, picks the module, gathers its numbers, asks the LLM to write them up. |
 | **LLM** | Writing and language understanding. Never the source of a number. |
+
+### How Django serves a request
+
+```mermaid
+flowchart LR
+  subgraph A["1 · Route"]
+    RQ["HTTP request"] --> PU["investiq_site/urls.py"] --> IU["investiq/urls.py<br/>API · static/ · pages"]
+  end
+  subgraph B["2 · Bind and check"]
+    IU --> HT["investiq/http.py<br/>Routeur → Django view"] --> PA["path · query · JSON · multipart<br/>typed, bounded → 422"]
+  end
+  subgraph C["3 · Compute and answer"]
+    PA --> FN["module function<br/>serveur.py · *_router.py"]
+    FN --> JR["JsonResponse<br/>errors as {detail}"]
+    FN --> SR["StreamingHttpResponse<br/>NDJSON chat"]
+    FN --> FR["FileResponse<br/>PDF · PNG"]
+  end
+  A --> B --> C
+  classDef shell fill:#12243a,stroke:#758da8,color:#f1f5f9
+  classDef hub fill:#2a1f45,stroke:#b9a6ff,color:#f3efff
+  classDef docs fill:#303238,stroke:#d8d2c4,color:#f7f4eb
+  class RQ,PU,IU shell
+  class HT,PA hub
+  class FN,JR,SR,FR docs
+  style A fill:#0e1726,stroke:#53657a,color:#cad5e2
+  style B fill:#0e1726,stroke:#53657a,color:#cad5e2
+  style C fill:#0e1726,stroke:#53657a,color:#cad5e2
+```
+
+Each module declares its routes with `@router.get("/api/…")` or `@router.post(...)`. The function stays a plain Python function (the hub and the tests call it directly); `investiq/http.py` turns it into a Django view, reads its parameters from the URL, the query string, the JSON body or the uploaded form, converts them to the annotated type and enforces the declared bounds. A wrong or missing parameter returns **422** with a sentence in French; `HTTPException(404, "…")` returns `{"detail": "…"}` with that status.
+
+| Django file | Role |
+| :--- | :--- |
+| `site/manage.py` | Entry point: `runserver`, `check`. Adds `site/` to the Python path. |
+| `site/investiq_site/settings.py` | One app (`investiq`), the `*.html` pages of `site/` as templates, no database, no session or CSRF middleware, 25 MB upload limit. |
+| `site/investiq_site/urls.py` · `wsgi.py` · `asgi.py` | Root URLs and WSGI / ASGI entry points. |
+| `site/investiq/apps.py` | `ready()` preloads the dividend model, market, liquidity, bulletin RAG and Qwen, once, in the serving process. |
+| `site/investiq/urls.py` | All URLs in order: risk, macro, liquidity, ownership, reports, hub, dividend / portfolio / market API, `static/`, pages. |
+| `site/investiq/http.py` | `Routeur`, parameter binding and validation, JSON serialisation (NaN → `null`, numpy and pandas types), errors. |
 
 ### A question to the assistant
 
@@ -141,6 +181,11 @@ sequenceDiagram
 
 The number cards and the sources arrive **before** the AI's text: the answer stays readable even when the LLM is unavailable. `INVESTIQ_LLM=gemini` or `ollama` forces one engine for every language.
 
+| Engine | Policy |
+| :--- | :--- |
+| **Gemini** (Derja, Arabic) | Fast models first (`gemini-3.1-flash-lite`, then `gemini-2.5-flash`), then the last model that answered; **12 s** without news from a model moves to the next, with no automatic retry; **at most 2 models**, then Qwen. A model that just failed is tried last for 10 minutes. The answer is received in full before it is shown, so a broken stream never leaves a half sentence. |
+| **Qwen through Ollama** (French, English, fallback) | Streamed token by token from the local server. |
+
 ### Reading a quarterly report
 
 ```mermaid
@@ -164,7 +209,7 @@ Without an LLM key, the explanation is fully computed. With a key, the written t
 
 ## Run locally
 
-**Requirements**: Python **3.11** (tested with 3.11.0), Git LFS. Optional: [Ollama](https://ollama.com) for the offline assistant, a Gemini key for Derja and Arabic.
+**Requirements**: Python **3.11** (tested with 3.11.0), **Django 5.2** (tested with 5.2.19), Git LFS. Optional: [Ollama](https://ollama.com) for the offline assistant, a Gemini key for Derja and Arabic.
 
 From the repository root:
 
@@ -172,7 +217,11 @@ From the repository root:
 python site/manage.py runserver 8600 --noreload
 ```
 
-Then open **[http://127.0.0.1:8600](http://127.0.0.1:8600)**. The server loads the models at startup; the bulletin RAG is ready about a minute later. It downloads nothing and calls no service until someone asks the assistant a question.
+Then open **[http://127.0.0.1:8600](http://127.0.0.1:8600)**. The server preloads the models in the background; the bulletin RAG is ready about a minute later. It downloads nothing and calls no service until someone asks the assistant a question.
+
+`--noreload` keeps the models in memory while you work. Without it, Django restarts the site, and reloads every model, each time a `.py` file changes. `python site/manage.py check` should answer **"System check identified no issues"**.
+
+The data the site needs (`data/dividende-final`, `data/rag`, `data/trading`, `data/clean-data`, `data/ownership`, `site/liquidite_data`, the AI Risk models) **are in the repository**: after a clone and the install below, every page works. Only the LayoutLMv3 model of the Reports page and the Ollama models are downloaded separately.
 
 <details>
 <summary><strong>First install</strong></summary>
@@ -185,7 +234,11 @@ git lfs pull
 python -m pip install -r requirements.txt
 ```
 
-`requirements.txt` also covers the notebooks (torch, PaddleOCR…). For the site and the demo alone, `demo/requirements-demo.txt` is enough, plus `rapidfuzz`, `pymupdf`, `transformers`, `httpx` and `google-genai`.
+`requirements.txt` also covers the notebooks (torch, PaddleOCR…). For the site and the demo alone, `demo/requirements-demo.txt` is enough (it includes Django), plus `rapidfuzz`, `pymupdf`, `transformers`, `httpx` and `google-genai`. On an older install that still had FastAPI, add Django once:
+
+```powershell
+python -m pip install "django>=5.2,<6"
+```
 
 Local models, once:
 
@@ -216,13 +269,15 @@ python site/manage.py runserver 8600 --noreload
 
 On macOS or Linux, the same commands work in a bash terminal.
 
+`runserver` is Django's development server, which fits this local project. For another WSGI or ASGI server, the entry points are `site/investiq_site/wsgi.py` and `site/investiq_site/asgi.py`.
+
 </details>
 
 ### Ports
 
 | Service | Local port | Health or entry route |
 | :--- | :---: | :--- |
-| InvestIQ site (Django) | `8600` | `/`, `/api/assistant/etat` |
+| InvestIQ site (Django `runserver`) | `8600` | `/`, `/api/assistant/etat` |
 | Reports page | `8600` | `/api/documents/etat` |
 | Economy (BCT) | `8600` | `/api/macro/etat` |
 | Ownership | `8600` | `/api/actionnariat/etat` |
@@ -239,13 +294,17 @@ environment variable  >  site/.env  >  .env (root)  >  default in the code
 | Variable | Role |
 | :--- | :--- |
 | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Enables Gemini for Derja, Arabic, the AI liquidity analysis and report writing. |
-| `GEMINI_MODEL` | Gemini model tried first; the next ones are fallbacks when it is saturated. |
+| `GEMINI_MODEL` | Gemini model tried first by the assistant; the next ones are fallbacks when it is saturated (see the engine policy above). |
 | `INVESTIQ_LLM` | `gemini` or `ollama`: forces the assistant's engine for every language. |
 | `OLLAMA_MODEL` | Ollama model for the AI liquidity analysis (default `gemma3:4b`). |
 | `ASK_MODEL` · `OWNERSHIP_ASSISTANT_PROFILE` | Ownership assistant: Ollama model (default `qwen3.5:4b`) and profile `gpu`, `cloud` or `none`. |
 | `GROQ_API_KEY` | `cloud` profile of the Ownership assistant. |
 | `LLM_API_KEY` · `LLM_BASE_URL` · `LLM_MODEL` | Reports page: another OpenAI-compatible LLM. Without them, the site's Gemini key is used. |
 | `DISCLOSURE_MODELE` · `OWNERSHIP_DATA_DIR` · `BGE_M3_PATH` | Other locations for the LayoutLMv3 model, the ownership data and the bge-m3 model. |
+| `DJANGO_SECRET_KEY` | Fixed Django key. Default: a random key per launch, enough because the site has no session or signed cookie. |
+| `DJANGO_DEBUG` | `1` shows Django's debug pages. Default `0`. |
+| `DJANGO_ALLOWED_HOSTS` | Comma-separated host names. Default `127.0.0.1,localhost,[::1]`. |
+| `INVESTIQ_SANS_PRECHARGEMENT` | Any value skips the model preloading at startup (models then load on first use). |
 
 Keys stay on the server: the browser never sees them. `.env` is excluded from the repository by `.gitignore`.
 
@@ -258,7 +317,7 @@ Keys stay on the server: the browser never sees them. `.env` is excluded from th
 | `data/dividende-final/` | Voted dividends, selected model (gradient boosting), forecasts, LLM answers (13 MB). |
 | `data/rag/` | 33,637 extracts from CMF bulletins, FAISS index and vectors (110 MB). |
 | `data/trading/` · `data/clean-data/` | Prices and volumes 2010–2026, cleaned market panel. |
-| `data/ownership/` | Ownership graph, prices, shocks and contagion (79 MB). The full-text index `ask/docs.sqlite` (135 MB) goes through Git LFS. |
+| `data/ownership/` | Ownership graph, prices, shocks and contagion (79 MB). The full-text index `ask/docs.sqlite` (135 MB) is **not in the repository**: only its Git LFS pointer (`docs.sqlite.lfs-pointer`) is. |
 | `data/ownership_conversations/` | Saved conversations of the Ownership assistant. |
 | `site/liquidite_data/` | Liquidity model of 27 October 2026 (71 stocks). |
 | Browser | Language, theme, stock selection (`localStorage`) and chat history (`sessionStorage`). |
@@ -267,16 +326,20 @@ Keys stay on the server: the browser never sees them. `.env` is excluded from th
 
 ## Verification
 
-**Baseline recorded on 7 December 2026: 5 unit tests pass** (Liquidity module). This is neither a coverage measure nor a certification.
+**Baseline recorded on 8 December 2026, after the move to Django: 5 unit tests pass** (Liquidity module) and Django's system check reports no issue. This is neither a coverage measure nor a certification.
 
 | Check | Recorded result | Command |
 | :--- | :--- | :--- |
-| Site unit tests | **5 / 5 OK** (7 Dec 2026) | `python -m unittest discover -s site -p "test_*.py"` |
-| API route sweep | **38 / 38 returned 200** (7 Dec 2026, local script outside the repository) | — |
+| Site unit tests | **5 / 5 OK** (8 Dec 2026) | `python -m unittest discover -s site -p "test_*.py"` |
+| Django system check | **0 issues** (8 Dec 2026) | `python site/manage.py check` |
+| FastAPI → Django comparison | **50 requests** replayed on both servers (pages, `static/`, every API, error cases): **44 byte-identical**; 5 differ only by the validation message (same status code), now a French sentence; `/assistant` redirects with 302 instead of 307 (8 Dec 2026, local script outside the repository) | — |
+| Streamed and file routes on Django | Chat in FR / Derja / Arabic, portfolio watch, AI Risk run (BIAT, chart and PDF), PDF upload on the Reports page: **all answered** (8 Dec 2026) | — |
+| Assistant in Derja or Arabic | **2 to 10 s**, complete answers, on 5 questions (8 Dec 2026); before the Gemini fix, from 36 s to more than 4 min | `POST /api/chat` |
 | Reports page on a real PDF | **13 indicators read**, high reliability (SFBT, Q3 2026) | `POST /api/documents/analyser` |
 
 ```powershell
 python -m unittest discover -s site -p "test_*.py"
+python site/manage.py check
 python site/manage.py runserver 8600 --noreload
 ```
 
@@ -288,14 +351,22 @@ The repository has **no continuous integration**: these results come from local 
 - **Liquidity** — estimates from past volumes, with at most 15 % of the day's trading; not a guarantee of execution.
 - **AI Risk** — 15 liquid stocks only; a probability of decline, not a price forecast.
 - **Reports** — built for quarterly indicators; scanned reports and full financial statements are not read yet.
-- **Assistant** — Derja quality depends on Gemini; without a key, local Qwen answers less well in dialect.
+- **Assistant** — Derja quality depends on Gemini; without a key, or when Google is saturated, local Qwen answers less well in dialect.
+- **Ownership full-text search** — `/api/actionnariat/documents` answers 503 until `data/ownership/ask/docs.sqlite` is installed; the graph, contagion and shocks work without it.
+- **Server** — Django's `runserver` is a development server; the site has no database, no account, and no CSRF protection, because nothing is stored on behalf of a user.
 - **Coming** — media sentiment and Sharia / ESG screening are described on the platform but not computed yet.
 - **Across the project** — no investment advice, no orders placed, no link with the BVMT, the CMF or the BCT, and no authentication: the site is meant for local use.
 
 ## Repository map
 
 ```text
-site/                  web application: Django project (manage.py, investiq_site/, investiq/), routers, HTML pages, static/
+site/                  web application (Django)
+  manage.py            start and check the site
+  investiq_site/       Django settings, root URLs, WSGI / ASGI
+  investiq/            Django app: URLs, Routeur → views, model preloading
+  serveur.py           dividend, portfolio, market and page views
+  *_router.py          views of each module (hub, macro, liquidity, ownership, reports, risk)
+  *.html · static/     pages (Django templates), CSS, JS, translations
 demo/                  dividend and portfolio engine, original Streamlit demo
 module1_disclosure/    quarterly report reading (LayoutLMv3), training data
 module2_liquidity/     building the liquidity model
@@ -313,7 +384,7 @@ telecharger_*.py       scripts to (re)download the data and the LayoutLMv3 model
 
 | Read next | What it explains |
 | :--- | :--- |
-| [site/LISEZMOI.md](site/LISEZMOI.md) | Pages, routes and detailed behaviour of the site (liquidity, ownership, multi-year forecast). In French. |
+| [site/LISEZMOI.md](site/LISEZMOI.md) | Pages, routes, Django structure and detailed behaviour of the site (liquidity, ownership, multi-year forecast). In French. |
 | [module1_disclosure/README.md](module1_disclosure/README.md) | Reading quarterly reports: data, training, verification. |
 | [module2_liquidity/README.md](module2_liquidity/README.md) | Building the liquidity model. |
 | [docs/MACRO_BCT.md](docs/MACRO_BCT.md) | BCT macro assistant: report extraction, LLM choice, PDF summary. |
