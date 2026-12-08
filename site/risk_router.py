@@ -10,8 +10,9 @@ import sys
 from pathlib import Path
 from typing import Optional, Dict, Any
 
-from fastapi import APIRouter, HTTPException, Query
-from fastapi.responses import FileResponse
+from django.http import FileResponse
+
+from investiq.http import HTTPException, Routeur
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -19,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from main import run_full_analysis  # noqa: E402
 
-router = APIRouter(tags=["Multimodal Risk"])
+router = Routeur()      # Multimodal Risk
 
 # In-memory cache of the latest run per ticker so chart/PDF endpoints serve instantaneously
 _LATEST_RUNS: Dict[str, Dict[str, Any]] = {}
@@ -48,7 +49,7 @@ def api_risk_tickers():
 @router.get("/api/risk/{ticker}")
 def api_run_risk(
     ticker: str,
-    date: Optional[str] = Query(default=None, description="Optional EOD date YYYY-MM-DD"),
+    date: Optional[str] = None,  # date de clôture facultative, AAAA-MM-JJ
 ):
     tkr = ticker.upper().strip()
     cache_key = f"{tkr}::{date or 'latest'}"
@@ -129,40 +130,34 @@ def api_run_risk(
 @router.get("/api/risk/chart/{ticker}")
 def api_risk_chart(
     ticker: str,
-    date: Optional[str] = Query(default=None, description="Optional EOD date YYYY-MM-DD"),
+    date: Optional[str] = None,  # date de clôture facultative, AAAA-MM-JJ
 ):
     tkr = ticker.upper().strip()
     cache_key = f"{tkr}::{date or 'latest'}"
     res = _LATEST_RUNS.get(cache_key) or _LATEST_RUNS.get(tkr)
     if res and Path(res["annotated_chart_path"]).exists():
-        return FileResponse(res["annotated_chart_path"], media_type="image/png")
+        return FileResponse(open(res["annotated_chart_path"], "rb"), content_type="image/png")
 
     charts = sorted((ROOT / "reports" / "charts").glob(f"{tkr}_candlestick_*_annotated.png"))
     if charts:
-        return FileResponse(str(charts[-1]), media_type="image/png")
+        return FileResponse(open(charts[-1], "rb"), content_type="image/png")
     raise HTTPException(status_code=404, detail=f"No annotated chart found for {tkr}. Run /api/risk/{tkr} first.")
 
 
 @router.get("/api/risk/pdf/{ticker}")
 def api_risk_pdf(
     ticker: str,
-    date: Optional[str] = Query(default=None, description="Optional EOD date YYYY-MM-DD"),
+    date: Optional[str] = None,  # date de clôture facultative, AAAA-MM-JJ
 ):
     tkr = ticker.upper().strip()
     cache_key = f"{tkr}::{date or 'latest'}"
     res = _LATEST_RUNS.get(cache_key) or _LATEST_RUNS.get(tkr)
     if res and Path(res["pdf_path"]).exists():
-        return FileResponse(
-            res["pdf_path"],
-            media_type="application/pdf",
-            filename=f"{tkr}_BVMT_Risk_Memorandum.pdf",
-        )
+        return FileResponse(open(res["pdf_path"], "rb"), content_type="application/pdf",
+                            as_attachment=True, filename=f"{tkr}_BVMT_Risk_Memorandum.pdf")
 
     fallback_pdf = ROOT / "reports" / f"{tkr}_ui_report_{date or 'latest'}.pdf"
     if fallback_pdf.exists():
-        return FileResponse(
-            str(fallback_pdf),
-            media_type="application/pdf",
-            filename=f"{tkr}_BVMT_Risk_Memorandum.pdf",
-        )
+        return FileResponse(open(fallback_pdf, "rb"), content_type="application/pdf",
+                            as_attachment=True, filename=f"{tkr}_BVMT_Risk_Memorandum.pdf")
     raise HTTPException(status_code=404, detail=f"No PDF found for {tkr}. Run /api/risk/{tkr} first.")

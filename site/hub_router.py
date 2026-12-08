@@ -17,10 +17,11 @@ import threading
 import time
 from functools import lru_cache
 
-from fastapi import APIRouter, Body, HTTPException
-from fastapi.responses import StreamingResponse
+from django.http import StreamingHttpResponse
 
-router = APIRouter(tags=["Hub"])
+from investiq.http import HTTPException, Routeur
+
+router = Routeur()      # Hub
 
 
 def S():
@@ -414,7 +415,7 @@ def api_hub_recherche(q: str = ""):
 # Contrôle croisé d'un portefeuille
 # --------------------------------------------------------------------------- #
 @router.post("/api/hub/portefeuille/controle")
-def api_hub_controle(lignes: list[dict] = Body(..., embed=True), risque: bool = Body(False, embed=True)):
+def api_hub_controle(lignes: list[dict], risque: bool = False):
     """lignes : [{isin, investi}] (sortie de /api/portefeuille). Croise liquidité, actionnariat et risque."""
     s = S()
     lignes = [l for l in lignes if l.get("isin")][:15]
@@ -704,20 +705,61 @@ def _gemini_cle():
         return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
 
 
-def _gemini_flux(prompt: str, sys_: str, max_jetons: int = 900):
-    """Réponse de Gemini en flux (utilisée pour la derja et l'arabe quand une clé est configurée)."""
-    import os
+GEMINI_DELAI_S = 12          # sans aucune nouvelle d'un modèle pendant ce délai, on passe au suivant
+GEMINI_PAUSE_S = 600         # un modèle qui vient d'échouer n'est plus essayé en premier pendant 10 min
+GEMINI_ESSAIS = 2            # au-delà, on passe au LLM local (Ollama) au lieu de faire attendre
+_GEMINI = {"client": None, "cle": None, "ok": None, "echecs": {}}
+_GEMINI_VERROU = threading.Lock()
+
+
+def _gemini_client():
+    """Client Gemini partagé, avec un délai maximum et sans nouvel essai automatique : un modèle surchargé
+    chez Google (erreur 504 après de longues minutes) ne doit pas bloquer l'assistant."""
     from google import genai
     from google.genai import types
+    cle = _gemini_cle()
+    with _GEMINI_VERROU:
+        if _GEMINI["client"] is None or _GEMINI["cle"] != cle:
+            _GEMINI["client"] = genai.Client(api_key=cle, http_options=types.HttpOptions(
+                timeout=GEMINI_DELAI_S * 1000, retry_options=types.HttpRetryOptions(attempts=1)))
+            _GEMINI["cle"] = cle
+        return _GEMINI["client"]
+
+
+# Modèles rapides et stables essayés d'abord ; les plus récents de la liste du module Liquidité viennent ensuite
+# (en décembre 2026, gemini-3.5 à 3.8-flash répondaient souvent « 504 Deadline expired » au bout de 18 s).
+GEMINI_PREFERES = ["gemini-3.1-flash-lite", "gemini-2.5-flash"]
+
+
+def _gemini_modeles() -> list[str]:
+    """Ordre d'essai : modèle imposé (GEMINI_MODEL), dernier modèle qui a répondu, modèles rapides, puis la liste
+    par défaut ; ceux qui ont échoué récemment passent à la fin (retentés seulement si tout le reste échoue)."""
+    import os
     try:
         from liquidite_ai.llm_client import DEFAULT_GEMINI_MODELS as defaut
     except Exception:
         defaut = []
-    cl = genai.Client(api_key=_gemini_cle())
-    modeles = [m_ for m_ in [os.environ.get("GEMINI_MODEL"), *defaut, "gemini-2.5-flash", "gemini-2.0-flash"] if m_]
+    tous = [m_ for m_ in dict.fromkeys([os.environ.get("GEMINI_MODEL"), _GEMINI["ok"], *GEMINI_PREFERES, *defaut]) if m_]
+    maintenant = time.time()
+    recents = {m_ for m_, t in _GEMINI["echecs"].items() if maintenant - t < GEMINI_PAUSE_S}
+    return [m_ for m_ in tous if m_ not in recents] + [m_ for m_ in tous if m_ in recents]
+
+
+def _morceaux(texte: str):
+    """Redécoupe une réponse complète en petits morceaux, pour garder l'affichage progressif dans le chat."""
+    for m_ in re.finditer(r"\S+\s*|\s+", texte):
+        yield m_.group(0)
+
+
+def _gemini_flux(prompt: str, sys_: str, max_jetons: int = 900):
+    """Réponse de Gemini (utilisée pour la derja et l'arabe quand une clé est configurée).
+    La réponse d'un modèle est d'abord reçue en entier : si Gemini s'interrompt en cours de route, on n'envoie pas
+    une phrase coupée, on essaie le modèle suivant (puis le LLM local). Une réponse courte arrive en 1 à 3 s."""
+    from google.genai import types
+    cl = _gemini_client()
     derniere = None
-    for mo in dict.fromkeys(modeles):
-        recu = False
+    for mo in _gemini_modeles()[:GEMINI_ESSAIS]:
+        texte, fin = "", None
         try:
             # Les modèles Gemini récents « réfléchissent » avant de répondre et ces jetons de réflexion
             # comptent dans max_output_tokens : on ajoute une marge, sinon la réponse est coupée.
@@ -725,15 +767,22 @@ def _gemini_flux(prompt: str, sys_: str, max_jetons: int = 900):
                     model=mo, contents=prompt,
                     config=types.GenerateContentConfig(system_instruction=sys_, temperature=0.3,
                                                        max_output_tokens=max_jetons + 3000)):
-                if getattr(ch, "text", None):
-                    recu = True
-                    yield ch.text
-            if recu:
-                return
+                texte += getattr(ch, "text", None) or ""
+                if ch.candidates and ch.candidates[0].finish_reason:
+                    fin = str(ch.candidates[0].finish_reason)
         except Exception as e:
             derniere = e
-            if recu:
-                return
+            texte = ""
+        if texte.strip() and (fin is None or fin.endswith("STOP")):
+            _GEMINI["ok"] = mo
+            _GEMINI["echecs"].pop(mo, None)
+            yield from _morceaux(texte)
+            return
+        if texte.strip():
+            derniere = RuntimeError(f"réponse incomplète de {mo} ({fin})")
+        _GEMINI["echecs"][mo] = time.time()
+        if _GEMINI["ok"] == mo:
+            _GEMINI["ok"] = None
     raise RuntimeError(f"Gemini indisponible ({derniere})")
 
 
@@ -839,8 +888,7 @@ MODULE_NOM = {"dividende": "Dividendes", "liquidite": "Liquidité", "actionnaria
 
 
 @router.post("/api/chat")
-def api_chat(question: str = Body(..., embed=True), focus: str | None = Body(None, embed=True),
-             langue: str = Body("fr", embed=True)):
+def api_chat(question: str, focus: str | None = None, langue: str = "fr"):
     q0 = (question or "").strip()
     if not q0:
         raise HTTPException(400, "Question vide.")
@@ -852,7 +900,7 @@ def api_chat(question: str = Body(..., embed=True), focus: str | None = Body(Non
                       langue=lang, langue_nom=LANGUE_NOM.get(lang, lang))
             yield _ev(type="texte", t=_ACCUEIL.get(lang, _ACCUEIL["fr"]))
             yield _ev(type="fin", duree=0.0)
-        return StreamingResponse(accueil(), media_type="application/x-ndjson")
+        return StreamingHttpResponse(accueil(), content_type="application/x-ndjson")
     q = pivot(q0, lang)                                # mots-clés français ajoutés pour le routage
     isin = resoudre(q)
     cite = bool(isin)
@@ -1011,7 +1059,7 @@ def api_chat(question: str = Body(..., embed=True), focus: str | None = Body(Non
         yield _ev(type="lien", href=f"/action/{isin}", texte=f"Ouvrir la fiche 360° de {nom}")
         yield _ev(type="fin", duree=round(time.time() - t0, 1))
 
-    return StreamingResponse(flux(), media_type="application/x-ndjson")
+    return StreamingHttpResponse(flux(), content_type="application/x-ndjson")
 
 
 @router.get("/api/chat/suggestions")

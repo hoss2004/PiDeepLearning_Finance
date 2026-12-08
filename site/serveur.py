@@ -1,8 +1,8 @@
 """
-InvestIQ — serveur du site (FastAPI)
+InvestIQ — fonctions du site (servies par Django : voir manage.py et investiq/)
 Réutilise le moteur de la démo (demo/moteur.py) : modèle retenu au 06d, RAG du 06c, Black-Litterman du 07.
 
-Lancement :  python -m uvicorn serveur:app --app-dir site --port 8600
+Lancement :  python site/manage.py runserver 8600 --noreload
 Puis ouvrir http://127.0.0.1:8600
 """
 from __future__ import annotations
@@ -17,9 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from fastapi import Body, FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
+from django.http import HttpResponse, HttpResponseRedirect, StreamingHttpResponse
 
 warnings.filterwarnings("ignore")
 ICI = Path(__file__).resolve().parent
@@ -52,6 +50,7 @@ import liquidite_router  # noqa: E402
 import ownership_router  # noqa: E402  (module 3 : contagion par l'actionnariat)
 import documents_router  # noqa: E402  (module 1 : lire les rapports trimestriels)
 import hub_router  # noqa: E402  (hub : relie les modules + assistant unique)
+from investiq.http import HTTPException, Routeur  # noqa: E402
 
 TMM = 0.075                      # taux du marché monétaire 2025 (BCT) : ce que rapporte un placement sans risque
 PROFILS = {                      # profil de risque → réglages de l'optimiseur (notebook 07)
@@ -60,13 +59,8 @@ PROFILS = {                      # profil de risque → réglages de l'optimiseu
     "dynamique": {"aversion": 1.0, "poids_max": 0.25},
 }
 
-app = FastAPI(title="InvestIQ")
-app.include_router(risk_router.router)
-app.include_router(macro_router.router)
-app.include_router(liquidite_router.router)
-app.include_router(ownership_router.router)
-app.include_router(documents_router.router)
-app.include_router(hub_router.router)
+app = Routeur()        # API de ce fichier ; les URL Django sont assemblées dans investiq/urls.py
+pages = Routeur()      # pages HTML du site
 
 
 # --------------------------------------------------------------------------- #
@@ -92,8 +86,8 @@ def _charger_rag():
         _rag["erreur"] = str(exc)
 
 
-@app.on_event("startup")
 def _demarrage():
+    """Appelé au lancement par investiq.apps.InvestIQConfig.ready()."""
     for fn in (P, MK, futur, liquidite):
         _safe(fn)
     threading.Thread(target=_charger_rag, daemon=True).start()
@@ -200,8 +194,8 @@ def api_marche():
     }
 
 
-@app.get("/api/action/{isin}")
-def api_action(isin: str, horizon: int = Query(3, ge=1, le=5), croissance: float | None = Query(None, ge=-0.9, le=2)):
+@app.get("/api/action/{isin}", bornes={"horizon": (1, 5), "croissance": (-0.9, 2)})
+def api_action(isin: str, horizon: int = 3, croissance: float | None = None):
     if isin not in futur().index:
         raise HTTPException(404, "Pas de prévision pour cette action (aucun dividende récent connu).")
     ligne = P().base_futur()
@@ -272,10 +266,10 @@ def explications(l, traj, base, c):
 
 
 @app.post("/api/portefeuille")
-def api_portefeuille(montant: float = Body(100_000), profil: str = Body("equilibre"),
-                     panier: list[str] = Body(default=[]), horizon: int = Body(3), objectif: str = Body("equilibre"),
-                     exclure_secteurs: list[str] = Body(default=[]), exclure_societes: list[str] = Body(default=[]),
-                     inclure_societes: list[str] = Body(default=[])):
+def api_portefeuille(montant: float = 100_000, profil: str = "equilibre",
+                     panier: list[str] = [], horizon: int = 3, objectif: str = "equilibre",  # noqa: B006
+                     exclure_secteurs: list[str] = [], exclure_societes: list[str] = [],  # noqa: B006
+                     inclure_societes: list[str] = []):  # noqa: B006
     return calculer_portefeuille(montant, profil, panier, horizon, objectif, exclure_secteurs, exclure_societes,
                                  inclure_societes)
 
@@ -353,7 +347,7 @@ def _rag_pret():
 
 
 @app.post("/api/portefeuille/comprendre")
-def api_comprendre(demande: str = Body(..., embed=True)):
+def api_comprendre(demande: str):
     """① La phrase de l'investisseur → paramètres vérifiés (le calcul se fait ensuite par /api/portefeuille)."""
     noms = sorted(set(MK().noms.dropna()) | set(futur()["societe"]))
     res = pl.comprendre(_llm(), demande, noms)
@@ -362,7 +356,7 @@ def api_comprendre(demande: str = Body(..., embed=True)):
 
 
 @app.post("/api/portefeuille/expliquer")
-def api_expliquer(portefeuille: dict = Body(..., embed=True)):
+def api_expliquer(portefeuille: dict):
     """③ Explication du portefeuille calculé, avec extraits RAG et vérification des nombres (NDJSON)."""
     llm, R, N = _llm(), _rag_pret(), P().dernier_exercice
     extraits = pl.extraits_dividende(R, portefeuille, N)
@@ -385,11 +379,11 @@ def api_expliquer(portefeuille: dict = Body(..., embed=True)):
         yield json.dumps({"type": "controle", "fidelite": round(fid, 3), "non_verifies": non,
                           "cite_source": bool(re.search(r"\[\d\]", texte))}) + "\n"
 
-    return StreamingResponse(flux(), media_type="application/x-ndjson")
+    return StreamingHttpResponse(flux(), content_type="application/x-ndjson")
 
 
 @app.post("/api/portefeuille/veille")
-def api_veille(societes: list[str] = Body(..., embed=True)):
+def api_veille(societes: list[str]):
     """④ Veille des risques : une alerte par société, envoyée dès qu'elle est prête (NDJSON)."""
     llm, R = _llm(), _rag_pret()
 
@@ -401,7 +395,7 @@ def api_veille(societes: list[str] = Body(..., embed=True)):
                 yield json.dumps({"type": "alerte", "societe": nom, "niveau": "erreur", "resume": str(exc),
                                   "sources": []}, ensure_ascii=False) + "\n"
 
-    return StreamingResponse(flux(), media_type="application/x-ndjson")
+    return StreamingHttpResponse(flux(), content_type="application/x-ndjson")
 
 
 # --------------------------------------------------------------------------- #
@@ -461,8 +455,7 @@ def api_assistant_etat():
 
 
 @app.post("/api/assistant")
-def api_assistant(question: str = Body(..., embed=True), societe: str | None = Body(None, embed=True),
-                  annee: int | None = Body(None, embed=True)):
+def api_assistant(question: str, societe: str | None = None, annee: int | None = None):
     R = _rag["moteur"]
     if R is None:
         raise HTTPException(503, _rag["erreur"] or "L'assistant se charge encore (environ 1 minute).")
@@ -493,7 +486,7 @@ def api_assistant(question: str = Body(..., embed=True), societe: str | None = B
         except Exception as exc:
             yield json.dumps({"type": "erreur", "t": str(exc)}, ensure_ascii=False) + "\n"
 
-    return StreamingResponse(flux(), media_type="application/x-ndjson")
+    return StreamingHttpResponse(flux(), content_type="application/x-ndjson")
 
 
 @lru_cache(maxsize=1)
@@ -521,70 +514,70 @@ def detecter_annee_ag(question: str):
 # --------------------------------------------------------------------------- #
 # Pages du site
 # --------------------------------------------------------------------------- #
-app.mount("/static", StaticFiles(directory=ICI / "static"), name="static")
 _PAS_DE_CACHE = {"Cache-Control": "no-store"}                                    # toujours la dernière version
 
 
 def _page(nom):
-    return FileResponse(ICI / nom, headers=_PAS_DE_CACHE)
+    """Les pages sont des gabarits Django (dossier site/, voir TEMPLATES dans les réglages)."""
+    from django.template.loader import get_template
+    return HttpResponse(get_template(nom).render(), headers=_PAS_DE_CACHE)
 
 
-@app.get("/")
+@pages.get("/")
 def index():
     return _page("index.html")
 
 
-@app.get("/dividendes")
+@pages.get("/dividendes")
 def page_dividendes():
     return _page("dividendes.html")
 
 
-@app.get("/portefeuille")
+@pages.get("/portefeuille")
 def page_portefeuille():
     return _page("portefeuille.html")
 
 
-@app.get("/marche")
+@pages.get("/marche")
 def page_marche():
     return _page("marche.html")
 
 
-@app.get("/assistant")
+@pages.get("/assistant")
 def page_assistant(q: str = ""):
     """L'assistant est désormais unique et présent sur toutes les pages : on l'ouvre sur l'accueil,
     en gardant la question éventuelle (anciens liens /assistant?q=…)."""
     from urllib.parse import quote
-    from fastapi.responses import RedirectResponse
-    return RedirectResponse("/?chat=1" + (f"&q={quote(q)}" if q.strip() else ""))
+    return HttpResponseRedirect("/?chat=1" + (f"&q={quote(q)}" if q.strip() else ""))
 
 
-@app.get("/module/{n}")
+@pages.get("/module/{n}")
 def page_module(n: int):
     if not 1 <= n <= 9:
         raise HTTPException(404, "Module inconnu")
     return _page("module.html")
 
 
-@app.get("/risk")
+@pages.get("/risk")
 def page_risk():
     return _page("risk.html")
 
 
-@app.get("/macro")
+@pages.get("/macro")
 def page_macro():
     return _page("macro.html")
 
 
-@app.get("/action/{isin}")
+@pages.get("/action/{isin}")
 def page_action(isin: str):
     return _page("action.html")
 
 
-@app.get("/actionnariat")
+@pages.get("/actionnariat")
 def page_actionnariat():
     return _page("actionnariat.html")
 
 
-@app.get("/documents")
+@pages.get("/documents")
 def page_documents():
     return _page("documents.html")

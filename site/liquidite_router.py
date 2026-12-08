@@ -5,11 +5,11 @@ import math
 from functools import lru_cache
 from typing import Any
 
-from fastapi import APIRouter, Body, HTTPException
+from investiq.http import HTTPException, Routeur
 
 from liquidite_engine import LiquiditeDataError, LiquiditeEngine
 
-router = APIRouter(tags=["Liquidité"])
+router = Routeur()      # Liquidité
 CAPS = (0.05, 0.10, 0.15)
 
 
@@ -90,14 +90,14 @@ def _validated_portfolio(
 
 
 @router.post("/api/liquidite/analyser")
-def api_liquidite_analyser(payload: dict[str, Any] = Body(...)):
+def api_liquidite_analyser(payload: dict[str, Any]):
     engine = _ready_engine()
     holdings, cap = _validated_portfolio(payload, engine)
     return engine.analyze(holdings, cap)
 
 
 @router.post("/api/liquidite/analyser/ia")
-def api_liquidite_analyser_ia(payload: dict[str, Any] = Body(...)):
+def api_liquidite_analyser_ia(payload: dict[str, Any]):
     engine = _ready_engine()
     holdings, cap = _validated_portfolio(payload, engine)
     try:

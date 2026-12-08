@@ -19,13 +19,14 @@ from typing import Optional
 
 import numpy as np
 import requests
-from fastapi import APIRouter, Body, HTTPException
-from fastapi.responses import FileResponse, Response
+from django.http import FileResponse, HttpResponse
+
+from investiq.http import HTTPException, Routeur
 
 SITE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SITE_DIR.parent
 
-router = APIRouter(tags=["Macro BCT"])
+router = Routeur()      # Macro BCT
 
 TEXT_LABELS = {"text", "paragraph_title", "footnote", "figure_title", "vision_footnote", "doc_title", "content"}
 SKIP_LABELS = {"header", "footer", "number"}
@@ -689,7 +690,7 @@ def api_macro_etat():
 
 
 @router.post("/api/macro/ask")
-def api_macro_ask(question: str = Body(..., embed=True)):
+def api_macro_ask(question: str):
     q = (question or "").strip()
     if not q:
         raise HTTPException(400, "Question vide.")
@@ -861,12 +862,10 @@ def api_macro_rapport():
     """Sert exactement le rapport exécutif PDF 2025 généré par le module."""
     pdf_path = find_asset("rapport_macro_2025.pdf")
     if pdf_path and pdf_path.exists():
-        return FileResponse(
-            pdf_path,
-            media_type="application/pdf",
-            filename="rapport_macro_2025.pdf",
-            headers={"Cache-Control": "no-store"},
-        )
+        rep = FileResponse(open(pdf_path, "rb"), content_type="application/pdf",
+                           as_attachment=True, filename="rapport_macro_2025.pdf")
+        rep["Cache-Control"] = "no-store"
+        return rep
     # Secours : si le PDF n'est pas trouvé sur disque, compiler dynamiquement via app.py
     app_py = find_asset("app.py")
     if app_py and app_py.exists():
@@ -877,9 +876,9 @@ def api_macro_rapport():
             spec.loader.exec_module(mod)
             with tempfile.TemporaryDirectory() as td:
                 res = mod.compile_cpu_report(Path(td))
-                return Response(
-                    content=res["pdf_bytes"],
-                    media_type="application/pdf",
+                return HttpResponse(
+                    res["pdf_bytes"],
+                    content_type="application/pdf",
                     headers={"Content-Disposition": 'attachment; filename="rapport_macro_2025.pdf"'},
                 )
     raise HTTPException(404, "Rapport PDF BCT 2025 introuvable.")

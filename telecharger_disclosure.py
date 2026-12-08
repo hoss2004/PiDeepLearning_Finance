@@ -25,7 +25,7 @@ def main():
         return
     print(f"Téléchargement de {a.repo} ...")
     snapshot_download(repo_id=a.repo, local_dir=str(DOSSIER), token=a.token)
-    print(f"OK : {DOSSIER}\nLancer le site : python -m uvicorn serveur:app --app-dir site --port 8600  puis /documents")
+    print(f"OK : {DOSSIER}\nLancer le site : python site/manage.py runserver 8600 --noreload  puis /documents")
 
 
 if __name__ == "__main__":

@@ -5,12 +5,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
-from fastapi import HTTPException
 
 SITE = Path(__file__).resolve().parent
 if str(SITE) not in sys.path:
     sys.path.insert(0, str(SITE))
 
+from investiq.http import HTTPException
 from liquidite_engine import LiquiditeEngine, exit_card
 from liquidite_router import api_liquidite_analyser, api_liquidite_analyser_ia
 

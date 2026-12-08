@@ -21,8 +21,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
-from fastapi.concurrency import run_in_threadpool
+from investiq.http import HTTPException, Routeur
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "module1_disclosure" / "src"
@@ -46,7 +45,7 @@ MODELE_DIR = Path(os.environ.get("DISCLOSURE_MODELE", ROOT / "module1_disclosure
 TAILLE_MAX = 20 * 1024 * 1024          # 20 Mo : largement assez pour un rapport trimestriel
 _analyse = threading.Lock()            # une analyse à la fois (le modèle tient en mémoire une seule fois)
 
-router = APIRouter(tags=["Documents (Disclosure Reader)"])
+router = Routeur()      # Documents (Disclosure Reader)
 
 
 def _modele_present():
@@ -67,10 +66,11 @@ def _analyser(chemin, page):
 
 
 @router.post("/api/documents/analyser")
-async def analyser(fichier: UploadFile = File(...), page: int = Form(0)):
+def analyser(fichier, page: int = 0):
+    """fichier : le PDF envoyé en multipart (Django UploadedFile) ; page : 0 = toutes les pages."""
     if not _modele_present():
         raise HTTPException(503, "Le modèle n'est pas installé sur le serveur : lancez « python telecharger_disclosure.py ».")
-    contenu = await fichier.read()
+    contenu = fichier.read()
     if not contenu.startswith(b"%PDF"):
         raise HTTPException(400, "Ce fichier n'est pas un PDF.")
     if len(contenu) > TAILLE_MAX:
@@ -79,7 +79,7 @@ async def analyser(fichier: UploadFile = File(...), page: int = Form(0)):
         tmp.write(contenu)
         chemin = tmp.name
     try:
-        resultat = await run_in_threadpool(_analyser, chemin, max(0, page))
+        resultat = _analyser(chemin, max(0, page))
     except moteur.ErreurAnalyse as exc:
         raise HTTPException(422, str(exc))
     finally:
@@ -87,5 +87,5 @@ async def analyser(fichier: UploadFile = File(...), page: int = Form(0)):
             os.unlink(chemin)
         except OSError:
             pass
-    resultat["fichier"] = fichier.filename
+    resultat["fichier"] = fichier.name
     return resultat

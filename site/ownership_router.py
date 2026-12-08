@@ -12,13 +12,14 @@ from __future__ import annotations
 import math
 import re
 
-from fastapi import APIRouter, Body, HTTPException, Query
-from fastapi.responses import Response
+from django.http import HttpResponse
+
+from investiq.http import HTTPException, Routeur
 
 from ownership import assistant, data
 from ownership.labels import plain as _plain
 
-router = APIRouter(tags=["Actionnariat"])
+router = Routeur()      # Actionnariat
 P = "/api/actionnariat"
 
 SECTIONS = [("owners", "Qui la détient"), ("funds", "Fonds qui détiennent ses actions"),
@@ -95,8 +96,8 @@ def etat():
 
 
 # ---- sociétés, personnes, fonds --------------------------------------------------------------------------------------
-@router.get(f"{P}/recherche")
-def recherche(q: str = "", kind: str = "", limit: int = Query(12, ge=1, le=60)):
+@router.get(f"{P}/recherche", bornes={"limit": (1, 60)})
+def recherche(q: str = "", kind: str = "", limit: int = 12):
     """Recherche par nom, mnémonique ou n° RNE (les fautes de frappe passent)."""
     if not q.strip():
         return {"results": []}
@@ -137,8 +138,8 @@ def entite(id: str, date: str = "", ended: bool = False):
     return clean(fr(out))
 
 
-@router.get(f"{P}/entite/liens")
-def entite_liens(id: str, section: str, date: str = "", ended: bool = False, limit: int = Query(40, ge=1, le=1000)):
+@router.get(f"{P}/entite/liens", bornes={"limit": (1, 1000)})
+def entite_liens(id: str, section: str, date: str = "", ended: bool = False, limit: int = 40):
     if section not in dict(SECTIONS):
         raise HTTPException(404, f"Rubrique inconnue ({', '.join(dict(SECTIONS))})")
     res = _st().section(id, section, date=date or None, include_ended=ended, limit=limit)
@@ -157,8 +158,8 @@ def entite_cours(id: str, start: str = "", end: str = ""):
     return clean({"id": id, "rows": rows})
 
 
-@router.get(f"{P}/entite/registre")
-def entite_registre(id: str, type: str = "", status: str = "", offset: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=500)):
+@router.get(f"{P}/entite/registre", bornes={"offset": (0, None), "limit": (1, 500)})
+def entite_registre(id: str, type: str = "", status: str = "", offset: int = 0, limit: int = 100):
     """Chaque enregistrement de lien d'une entité, un par document (avec la citation)."""
     st = data.store()
     if not data.ready() or id not in st.by_node:
@@ -185,14 +186,14 @@ def entite_registre(id: str, type: str = "", status: str = "", offset: int = Que
 
 
 # ---- à travers les sociétés ------------------------------------------------------------------------------------------
-@router.get(f"{P}/connexions")
-def connexions(a: str, b: str, people: bool = True, funds: bool = False, max_steps: int = Query(6, ge=1, le=8)):
+@router.get(f"{P}/connexions", bornes={"max_steps": (1, 8)})
+def connexions(a: str, b: str, people: bool = True, funds: bool = False, max_steps: int = 6):
     """Les plus courtes chaînes de liens entre deux entités."""
     return clean(_st().connections(a, b, max_steps=max_steps, people=people, funds=funds))
 
 
-@router.get(f"{P}/paires")
-def paires(link: str = "", status: str = "", offset: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=2000)):
+@router.get(f"{P}/paires", bornes={"offset": (0, None), "limit": (1, 2000)})
+def paires(link: str = "", status: str = "", offset: int = 0, limit: int = 100):
     """Paires de sociétés cotées liées directement ou par une partie commune."""
     _st()
     rows = data.listed_pairs()
@@ -201,9 +202,9 @@ def paires(link: str = "", status: str = "", offset: int = Query(0, ge=0), limit
     return clean({"liens": [{"code": l, "txt": plain(l)} for l in liens], **_page(rows, offset, limit)})
 
 
-@router.get(f"{P}/chocs")
+@router.get(f"{P}/chocs", bornes={"offset": (0, None), "limit": (1, 1000)})
 def chocs(direction: str = "", cause: str = "", year: str = "", q: str = "",
-          offset: int = Query(0, ge=0), limit: int = Query(60, ge=1, le=1000)):
+          offset: int = 0, limit: int = 60):
     """Chocs de cours (hausse ou baisse brutale) et leur cause lue par l'IA dans les documents de ces jours-là."""
     _st()
     rows = data.all_shocks()
@@ -251,9 +252,9 @@ def exposition(company: str, direction: str = "down", date: str = ""):
         raise HTTPException(400, f"{type(e).__name__}: {e}") from e
 
 
-@router.get(f"{P}/documents")
+@router.get(f"{P}/documents", bornes={"k": (1, 50)})
 def documents(q: str, company: str = "", year_from: int | None = None, year_to: int | None = None,
-              k: int = Query(8, ge=1, le=50)):
+              k: int = 8):
     """Recherche plein texte dans les documents (bulletins BVMT, JORT, états financiers)."""
     from ownership.engine.ask.tools import call
     if not data.documents_ready():
@@ -273,8 +274,8 @@ def conversations():
                   "profil_defaut": assistant.default_profile()})
 
 
-@router.post(f"{P}/conversations", status_code=201)
-def nouvelle(payload: dict = Body(default={})):
+@router.post(f"{P}/conversations", statut=201)
+def nouvelle(payload: dict = {}):  # noqa: B006 (copié à chaque requête)
     """{"profile": "none|gpu|cloud", "question": "..."} : démarre une conversation (et pose la question)."""
     try:
         c = assistant.start(payload.get("profile") or None)
@@ -295,7 +296,7 @@ def conversation(cid: str):
 
 
 @router.post(f"{P}/conversations/{{cid}}")
-def question(cid: str, payload: dict = Body(...)):
+def question(cid: str, payload: dict):
     try:
         return clean(assistant.ask(cid, payload.get("question", "")))
     except assistant.AssistantError as e:
@@ -309,5 +310,5 @@ def conversation_pdf(cid: str):
     except assistant.AssistantError as e:
         raise HTTPException(400, f"PDF non créé : {e}") from e
     nom = re.sub(r"[^0-9A-Za-z-]", "", cid)
-    return Response(contenu, media_type="application/pdf",
+    return HttpResponse(contenu, content_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="conversation_{nom}.pdf"'})

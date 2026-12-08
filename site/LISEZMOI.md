@@ -9,10 +9,29 @@ avec une fourchette, lire le signal et ses raisons, construire un portefeuille e
 2. Depuis le dossier `pi_finance` :
 
 ```powershell
-python -m uvicorn serveur:app --app-dir site --port 8600
+python site/manage.py runserver 8600 --noreload
 ```
 
 3. Ouvrir http://127.0.0.1:8600 (l'assistant est prêt environ 1 minute après le démarrage).
+
+`--noreload` évite de recharger les modèles à chaque modification d'un fichier ; sans cette option, Django
+redémarre le site dès qu'un fichier `.py` change (pratique en développement, plus lent).
+
+## Structure Django
+
+| Fichier | Rôle |
+|---|---|
+| `manage.py` | Commandes Django (`runserver`, `check`…). |
+| `investiq_site/settings.py` | Réglages : application `investiq`, gabarits (les pages `*.html` de `site/`), pas de base de données. |
+| `investiq_site/urls.py`, `wsgi.py`, `asgi.py` | Point d'entrée des URL et des serveurs WSGI / ASGI. |
+| `investiq/apps.py` | `ready()` : charge les modèles au démarrage (prévision, marché, liquidité, RAG, Qwen). |
+| `investiq/urls.py` | Assemble les URL de tous les modules, les fichiers `static/` et les pages. |
+| `investiq/http.py` | `Routeur` : chaque module déclare `@router.get("/api/…")` ; la fonction devient une vue Django (lecture et contrôle des paramètres, réponse JSON, erreurs `{"detail": …}`). |
+| `serveur.py`, `*_router.py` | Les vues de chaque module (dividendes, portefeuille, marché, macro, liquidité, actionnariat, documents, risque, hub / assistant). |
+
+Les réponses en flux (assistant, explication du portefeuille, veille) sont des `StreamingHttpResponse` NDJSON ;
+les PDF et graphiques sont des `FileResponse`. Le site n'utilise ni comptes ni base de données :
+`python site/manage.py check` doit répondre « no issues ».
 
 ## Les pages
 
@@ -57,7 +76,7 @@ local `gemma3:4b`; il peut être remplacé avec la variable d'environnement `OLL
 
 ## Module 3 — contagion par l'actionnariat
 
-Ce module vient de l'app Django `bourse_web/ownership` (branche Amine), portée en FastAPI : le moteur
+Ce module vient de l'app Django `bourse_web/ownership` (branche Amine), intégrée au projet Django du site : le moteur
 (`site/ownership/engine/`, Python pur) est repris tel quel ; les vues, modèles et templates Django sont remplacés par
 `site/ownership_router.py` (routes JSON sous `/api/actionnariat/…`) et la page `actionnariat.html`
 (+ `static/actionnariat.js`). Les conversations de l'assistant, autrefois en base Django, sont des fichiers JSON dans

@@ -8,7 +8,7 @@
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.11-3b5b7a?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-local%20site-2f6f62?logo=fastapi&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2-0c4b33?logo=django&logoColor=white)
 ![LLM](https://img.shields.io/badge/LLM-Gemini%20%C2%B7%20Qwen%20(Ollama)-5b4a8a)
 ![Languages](https://img.shields.io/badge/Languages-FR%20%C2%B7%20EN%20%C2%B7%20AR%20%C2%B7%20Derja-6b5a3a)
 
@@ -61,7 +61,7 @@ The site's interface is in French by default; English and Arabic are one click a
 ```mermaid
 flowchart TB
   U["Browser<br/>HTML pages + static/*.js<br/>FR · EN · AR · light / dark"]:::shell
-  S["serveur.py<br/>FastAPI · uvicorn · port 8600"]:::shell
+  S["Django · manage.py runserver<br/>investiq/urls.py · port 8600"]:::shell
 
   subgraph R["Routers"]
     H["hub_router<br/>/api/chat · /api/hub/*<br/>single assistant"]:::hub
@@ -105,12 +105,12 @@ flowchart TB
   style DATA fill:#0e1726,stroke:#53657a,color:#cad5e2
 ```
 
-The diagram is **logical**: everything runs in a single Python process (`site/serveur.py`) that mounts each router. The data are local files under `data/`; there is no database server. Gemini is the only external service, and it is optional.
+The diagram is **logical**: everything runs in a single Django process (`site/manage.py`): `site/investiq/urls.py` turns each router's routes into Django URLs. The data are local files under `data/`; there is no database server. Gemini is the only external service, and it is optional.
 
 | Boundary | Actual responsibility |
 | :--- | :--- |
 | **Browser** | Display, translation (FR / EN / AR dictionary), theme, stock selection. No keys, no model computation. |
-| **FastAPI routers** | All computation: forecasts, optimisation, simulations, graph, PDF reading. |
+| **Routers (Django views)** | All computation: forecasts, optimisation, simulations, graph, PDF reading. |
 | **`hub_router`** | Understands the question, picks the module, gathers its numbers, asks the LLM to write them up. |
 | **LLM** | Writing and language understanding. Never the source of a number. |
 
@@ -169,7 +169,7 @@ Without an LLM key, the explanation is fully computed. With a key, the written t
 From the repository root:
 
 ```powershell
-python -m uvicorn serveur:app --app-dir site --port 8600
+python site/manage.py runserver 8600 --noreload
 ```
 
 Then open **[http://127.0.0.1:8600](http://127.0.0.1:8600)**. The server loads the models at startup; the bulletin RAG is ready about a minute later. It downloads nothing and calls no service until someone asks the assistant a question.
@@ -211,7 +211,7 @@ ollama serve
 **Terminal 2** — the site:
 
 ```powershell
-python -m uvicorn serveur:app --app-dir site --port 8600
+python site/manage.py runserver 8600 --noreload
 ```
 
 On macOS or Linux, the same commands work in a bash terminal.
@@ -222,7 +222,7 @@ On macOS or Linux, the same commands work in a bash terminal.
 
 | Service | Local port | Health or entry route |
 | :--- | :---: | :--- |
-| InvestIQ site (FastAPI) | `8600` | `/`, `/api/assistant/etat` |
+| InvestIQ site (Django) | `8600` | `/`, `/api/assistant/etat` |
 | Reports page | `8600` | `/api/documents/etat` |
 | Economy (BCT) | `8600` | `/api/macro/etat` |
 | Ownership | `8600` | `/api/actionnariat/etat` |
@@ -277,7 +277,7 @@ Keys stay on the server: the browser never sees them. `.env` is excluded from th
 
 ```powershell
 python -m unittest discover -s site -p "test_*.py"
-python -m uvicorn serveur:app --app-dir site --port 8600
+python site/manage.py runserver 8600 --noreload
 ```
 
 The repository has **no continuous integration**: these results come from local runs.
@@ -295,7 +295,7 @@ The repository has **no continuous integration**: these results come from local 
 ## Repository map
 
 ```text
-site/                  web application: FastAPI server, routers, HTML pages, static/ (CSS, JS, translations)
+site/                  web application: Django project (manage.py, investiq_site/, investiq/), routers, HTML pages, static/
 demo/                  dividend and portfolio engine, original Streamlit demo
 module1_disclosure/    quarterly report reading (LayoutLMv3), training data
 module2_liquidity/     building the liquidity model
