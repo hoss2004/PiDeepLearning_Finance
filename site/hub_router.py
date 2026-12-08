@@ -143,6 +143,10 @@ def resoudre_tous(texte: str) -> list:
     return [i for i, _ in sorted(trouves.items(), key=lambda x: x[1])]
 
 
+# Mots portés par plusieurs sociétés cotées : celle qu'on désigne quand le mot est employé seul
+_PAR_DEFAUT = {"ATTIJARI": "ATTIJARI BANK", "ATTUARI": "ATTIJARI BANK", "MAGHREBIA": "ASSURANCES MAGHREBIA"}
+
+
 def resoudre(texte: str):
     """Nom, mnémonique ou ISIN cité dans un texte -> ISIN (le nom le plus long gagne)."""
     if not texte:
@@ -162,10 +166,14 @@ def resoudre(texte: str):
     for nn, isin in sorted(noms, key=lambda x: -len(x[0])):
         if f" {nn} " in t and (len(nn) >= 3 or nn in ("BH", "AB", "BT", "AL")):
             return isin
-    mots = _mots_distinctifs()                        # « Poulina » -> POULINA GP HOLDING, « Attijari » -> ...
+    mots = _mots_distinctifs()                        # « Poulina » -> POULINA GP HOLDING, « Délice » -> ...
     for mot in t.split():
         if mot in mots:
             return mots[mot]
+        if mot in _PAR_DEFAUT:                        # mot partagé : « Attijari » seul désigne la banque
+            for isin, a in A.items():
+                if a.get("nom") == _PAR_DEFAUT[mot]:
+                    return isin
     nom = s.detecter_societe(texte)
     if nom:
         for isin, a in A.items():
@@ -221,6 +229,20 @@ def bloc_liquidite(isin, montants=(10_000, 50_000, 200_000)):
     return {"ticker": tk, "scenarios": out} if out else None
 
 
+def contagion_de(isin, pct=-10.0, st=None) -> list:
+    """Sociétés cotées touchées quand `isin` bouge de `pct` % de plus que le marché (effets moyens sur 6 séances)."""
+    s = S()
+    try:
+        st = st or s.ownership_router.data.view_store()
+        f = st.forecast(isin, shock_pct=float(pct))
+        return [{"nom": x.get("company"), "id": x.get("id"), "effet": x.get("expected_move_pct_6_days"),
+                 "bas": (x.get("range_95_pct") or [None, None])[0], "haut": (x.get("range_95_pct") or [None, None])[1],
+                 "lien": s.ownership_router.plain(x.get("tie") or x.get("tie_used") or "")}
+                for x in f.get("forecasts", [])][:6]
+    except Exception:
+        return []
+
+
 def bloc_actionnariat(isin):
     s = S()
     try:
@@ -242,14 +264,7 @@ def bloc_actionnariat(isin):
     liees = [{"nom": c.get("company"), "id": c.get("id"),
               "lien": s.ownership_router.plain((c.get("reasons") or [{}])[0].get("link", ""))}
              for c in ties.get("listed_companies", [])][:8]
-    try:
-        f = st.forecast(isin, shock_pct=-10.0)
-        contagion = [{"nom": x.get("company"), "id": x.get("id"), "effet": x.get("expected_move_pct_6_days"),
-                      "bas": (x.get("range_95_pct") or [None, None])[0], "haut": (x.get("range_95_pct") or [None, None])[1],
-                      "lien": s.ownership_router.plain(x.get("tie") or x.get("tie_used") or "")}
-                     for x in f.get("forecasts", [])][:6]
-    except Exception:
-        contagion = []
+    contagion = contagion_de(isin, -10.0, st)
     try:
         chocs = s.ownership_router.fr(st.shocks(isin).get("shocks", [])[:4])
         chocs = [{"date": c["date"], "sens": c["direction"], "ecart": c.get("move_vs_market_pct"),
@@ -260,7 +275,7 @@ def bloc_actionnariat(isin):
         "secteur": ov.get("sector"), "groupe": {"tete": g.get("top"), "tete_id": g.get("top_id"),
                                                "membres": g.get("n_members"), "cotees": g.get("listed_members")},
         "proprietaires": proprietaires, "liees": liees, "nb_liees": len(ties.get("listed_companies", [])),
-        "contagion": contagion, "chocs": chocs, "prochaine_publication": ov.get("next_official_publication"),
+        "contagion": contagion, "choc_pct": -10.0, "chocs": chocs, "prochaine_publication": ov.get("next_official_publication"),
         "liens_par_rubrique": ov.get("ties_now_by_section")})
 
 
@@ -534,9 +549,9 @@ _MACRO = (r"\b(inflation|ipc|indice des prix|chomage|chômage|emploi|marche du t
 
 INTENTIONS = [   # (module, motif) — l'ordre compte : le premier qui correspond gagne
     ("portefeuille", r"\b(portefeuille|construi|compose|repartir|répartir|diversifi|investir \d|placer \d|j ai \d|avec \d[\d\s.,]*(k|000|mille|dinars?|dt))"),
-    ("contagion", r"\b(contagion|si .{0,30}(chute|baisse|tombe|s effondre)|effet domino|transmet|expose|exposition)"),
     ("actionnariat", r"\b(actionnai|detient|détient|proprietaire|propriétaire|controle|contrôle|groupe|filiale|administrateur|conseil d administration|dirigeant|qui possede|qui possède|lien|lie a|liée|lié)"),
-    ("chocs", r"\b(pourquoi .{0,40}(baisse|chute|hausse|monte|bouge)|choc|a bondi|a chute|a chuté)"),
+    ("chocs", r"\b((pourquoi|why|3lech|3lach|alech) .{0,40}(baiss|chut|hausse|mont|boug|perd|recul|plong|grimp|bondi|"
+              r"effondr|tomb|drop|fall|fell|rose|rise|jump|ta7|tla3|habt)|choc|a bondi|a chute|a chuté)"),
     ("risque", r"\b(risqu|volatil|drawdown|danger|perte|regime|régime)"),
     ("liquidite", r"\b(liquidit|revendre|vendre|sortir|seances?|séances?|combien de temps|facile a vendre)"),
     ("dividende", r"\b(dividende|coupon|distribu|rendement|dpa|assemblee|assemblée|verse|versé)"),
@@ -546,8 +561,50 @@ INTENTIONS = [   # (module, motif) — l'ordre compte : le premier qui correspon
 ]
 
 
+def plat(texte: str) -> str:
+    """Minuscules sans accents ni apostrophes (« baissé » = « baisse ») ; l'arabe garde ses lettres."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (texte or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return " " + re.sub(r"['’`´]", " ", t) + " "
+
+
+# Contagion : « si X baisse de 10 %, qui est touché ? » dans toutes ses formes (fautes et langues comprises)
+_CHOC = (r"([-−]\s*\d+(?:[.,]\d+)?\s*(?:%|٪|pour ?cent|percent)|chut|bai?ss?e|baiss|tomb|perd|perte|recul|plong|effondr|degringol|devisse|crash|drop|fall|fell|los[et]|declin|"
+         r"decreas|go(es|ing)? down|plummet|tank|sink|slump|collaps|hausse|monte|grimp|bondi|rise|jump|surge|soar|"
+         r"ta7|t7at|habt|hbat|tay7|sa9t|طاح|طيح|هبط|انخفض|ينخفض|تنخفض|سقط|انهار|خسر|تراجع|ارتفع)")
+_SI = r"(\bsi\b|\bif\b|\bken\b|\bkan\b|\blw\b|\blou\b|suppos|imagin|en cas|in case|scenari|hypoth|إذا|اذا|لو|في حال)"
+_EFFET = (r"(affect|impact|effets? sur|effects? on|happens? to|arrive (a|aux)|touch|consequen|repercu|propag|domino|contagi|contamin|entrain|spill|knock.?on|ripple|"
+          r"feel (it|the)|which (compan|stock|share|firm|other)|who (will|would|else|gets?)|qui (d autre|sera|seront|"
+          r"va|vont|est|sont)|quelles? (societe|entreprise|action)|les autres|other (compan|stock)|expos|transmet|"
+          r"t?a2ath|ta2ather|yt2ather|yta2ather|yetda5al|tetda5al|chkoun ytaa|تتأثر|يتأثر|متأثر|تأثير|عدوى|من سيت)")
+
+
+def est_contagion(q: str) -> bool:
+    t = plat(q)
+    if re.search(r"\b(pourquoi|why|3lech|3lach|alech|لماذا|علاش)\b", t):
+        return False                               # « pourquoi a-t-elle chuté ? » : ce sont les chocs passés
+    if re.search(r"contagi|domino|عدوى|ripple|knock.?on|spill.?over", t):
+        return True
+    choc = re.search(_CHOC, t)
+    return bool(choc and (re.search(_EFFET, t) or re.search(_SI + r".{0,80}" + _CHOC, t)))
+
+
+def choc_pct(q: str) -> float:
+    """Ampleur du choc demandée (en %, négative pour une baisse) ; -10 % par défaut."""
+    t = plat(q)
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(%|٪|pour ?cent|pourcent|percent|per cent|pc\b|في المئة|بالمئة|بالمائة)", t)
+    v = float(m.group(1).replace(",", ".")) if m else 10.0
+    v = min(max(v, 1.0), 90.0)
+    hausse = re.search(r"(hausse|monte|grimp|bondi|\brise|jump|surge|soar|\bup\b|tla3|tal3|ارتفع|يرتفع|صعد)", t)
+    baisse = re.search(r"(chut|baiss|tomb|perd|recul|plong|effondr|crash|drop|fall|fell|los|declin|ta7|habt|هبط|انخفض|سقط|طاح)", t)
+    return v if hausse and not baisse else -v
+
+
 def intention(q: str, isin):
-    t = " " + q.lower().replace("'", " ").replace("’", " ") + " "
+    t = plat(q)
+    if isin and est_contagion(q):
+        return "contagion"
     for mod, motif in INTENTIONS:
         if re.search(motif, t):
             if mod == "risque" and not re.search(r"risqu|volatil|drawdown|danger|perte|r[ée]gime", t):
@@ -823,7 +880,9 @@ def _faits_fiche(f: dict, focus: str) -> str:
             L.append("[Actionnariat] Sociétés cotées liées : " + "; ".join(f"{x['nom']} ({x['lien']})" for x in o["liees"]) + ".")
         if focus in ("contagion", "synthese"):
             if o["contagion"]:
-                L.append("[Contagion] Si elle baisse de 10 % de plus que le marché, effets moyens mesurés sur 6 séances : " + "; ".join(
+                pc = o.get("choc_pct", -10.0)
+                L.append(f"[Contagion] Si elle {'baisse' if pc < 0 else 'monte'} de {abs(pc):g} % de plus que le marché, "
+                         "effets moyens mesurés sur 6 séances : " + "; ".join(
                     f"{c['nom']} {_v(c['effet'])} % (intervalle {_v(c['bas'])} à {_v(c['haut'])} %, lien : {c['lien']})" for c in o["contagion"]) + ".")
             else:
                 L.append(f"[Contagion] {o['nb_liees']} société(s) cotée(s) liée(s), mais aucun effet de contagion mesurable sur les chocs passés.")
@@ -887,6 +946,26 @@ MODULE_NOM = {"dividende": "Dividendes", "liquidite": "Liquidité", "actionnaria
               "bulletins": "Bulletins CMF", "controle": "Contrôle croisé"}
 
 
+def aiguiller(q0: str, lang: str, focus: str | None = None):
+    """Question → (question enrichie pour le routage, ISIN visé, module, sociétés citées)."""
+    q = pivot(q0, lang)                                # mots-clés français ajoutés pour le routage
+    isin = resoudre(q)
+    cite = bool(isin)
+    macro_q = re.search(_MACRO, plat(q))
+    # « s'est-il renforcé » contient « il » : une question d'économie ne reprend pas la société en cours
+    if not isin and focus and not macro_q and re.search(_PRONOMS, q0.lower()):
+        isin = focus                                   # « et son dividende ? » : on reste sur la société en cours
+    mod = intention(q, isin)
+    plusieurs = resoudre_tous(q)
+    multi = re.search(r"portefeuille|crois|ensemble|compar|entre| et |,|،| and | w ", q.lower())
+    construire = re.search(r"construi|compose|j ai \d|investir \d|placer \d", plat(q))
+    if len(plusieurs) >= 2 and multi and not construire and mod != "contagion":
+        mod = "controle"
+    if not cite and isin and mod in ("macro", "portefeuille", "bulletins"):
+        isin = None
+    return q, isin, mod, plusieurs
+
+
 @router.post("/api/chat")
 def api_chat(question: str, focus: str | None = None, langue: str = "fr"):
     q0 = (question or "").strip()
@@ -901,21 +980,7 @@ def api_chat(question: str, focus: str | None = None, langue: str = "fr"):
             yield _ev(type="texte", t=_ACCUEIL.get(lang, _ACCUEIL["fr"]))
             yield _ev(type="fin", duree=0.0)
         return StreamingHttpResponse(accueil(), content_type="application/x-ndjson")
-    q = pivot(q0, lang)                                # mots-clés français ajoutés pour le routage
-    isin = resoudre(q)
-    cite = bool(isin)
-    macro_q = re.search(_MACRO, " " + q.lower().replace("'", " ").replace("’", " ") + " ")
-    # « s'est-il renforcé » contient « il » : une question d'économie ne reprend pas la société en cours
-    if not isin and focus and not macro_q and re.search(_PRONOMS, q0.lower()):
-        isin = focus                                   # « et son dividende ? » : on reste sur la société en cours
-    mod = intention(q, isin)
-    plusieurs = resoudre_tous(q)
-    multi = re.search(r"portefeuille|crois|ensemble|compar|entre| et |,|،| and | w ", q.lower())
-    construire = re.search(r"construi|compose|j ai \d|investir \d|placer \d", q.lower().replace("'", " "))
-    if len(plusieurs) >= 2 and multi and not construire:
-        mod = "controle"
-    if not cite and isin and mod in ("macro", "portefeuille", "bulletins"):
-        isin = None
+    q, isin, mod, plusieurs = aiguiller(q0, lang, focus)
 
     def flux():
         t0 = time.time()
@@ -1043,6 +1108,11 @@ def api_chat(question: str, focus: str | None = None, langue: str = "fr"):
                     f["liquidite"] = bloc_liquidite(isin, (mt,)) or f["liquidite"]
                 except Exception:
                     pass
+        if mod == "contagion" and f.get("actionnariat"):
+            pc = choc_pct(q0)
+            if pc != -10.0:
+                f["actionnariat"]["contagion"] = contagion_de(isin, pc)
+            f["actionnariat"]["choc_pct"] = pc
         yield _ev(type="carte", carte=mod, data=f)
         manque = {"dividende": "dividende", "liquidite": "liquidite", "risque": "risque",
                   "actionnariat": "actionnariat", "contagion": "actionnariat", "chocs": "actionnariat"}.get(mod)

@@ -113,11 +113,13 @@
     let corps = '';
     if (o && ['actionnariat', 'synthese'].includes(mod) && o.proprietaires.length)
       corps += `<div class="ia-sub">Qui la détient</div><div class="ia-bars">${o.proprietaires.slice(0, 5).map(p => `<div><span>${esc(p.nom)}</span><i style="--w:${Math.min(100, p.pct || 0)}%"></i><b>${p.pct != null ? fr(p.pct, 1) + ' %' : '—'}</b></div>`).join('')}</div>`;
-    if (o && ['contagion', 'actionnariat'].includes(mod))
-      corps += `<div class="ia-sub">Si ${esc(f.nom)} chute de 10 %</div>` + (o.contagion.length
+    if (o && ['contagion', 'actionnariat'].includes(mod)) {
+      const pc = Number(o.choc_pct ?? -10);
+      corps += `<div class="ia-sub">Si ${esc(f.nom)} ${pc < 0 ? 'chute' : 'monte'} de ${String(Math.abs(pc)).replace('.', ',')} %</div>` + (o.contagion.length
         ? `<div class="ia-list">${o.contagion.map(c => `<a href="/action/${c.id}"><span>${esc(c.nom)}</span><small>${esc(c.lien)}</small><b class="down">${signe(c.effet)}</b></a>`).join('')}</div>`
         : `<p class="note">${o.nb_liees} société(s) cotée(s) liée(s), sans effet mesurable sur les chocs passés.</p>`) +
         (o.liees.length ? `<div class="ia-tags">${o.liees.map(x => `<a class="tag" href="/action/${x.id}">${esc(x.nom)}</a>`).join('')}</div>` : '');
+    }
     if (o && mod === 'chocs' && o.chocs.length)
       corps += `<div class="ia-sub">Derniers chocs de cours</div><div class="ia-list">${o.chocs.map(c => `<div><span>${esc(c.date)} · ${esc(c.cause || '')}</span><b class="${c.sens === 'up' ? 'up' : 'down'}">${signe(c.ecart)}</b></div>`).join('')}</div>`;
     if (l && mod === 'liquidite')
